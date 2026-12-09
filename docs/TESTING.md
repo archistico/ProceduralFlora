@@ -1,6 +1,6 @@
-# Collaudo R15
+# Collaudo R18
 
-Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. I 303 casi previsti rimangono invariati e devono essere rieseguiti.
+Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. R18 aggiunge otto casi Modulor ai 303 precedenti: 311 attesi, tutti da rieseguire.
 
 Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 
@@ -8,9 +8,9 @@ Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1
 ```
 
-Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R15-<stamp>-<id>/`. Il gate richiede esattamente 303 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
+Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R18-<stamp>-<id>/`. Il gate richiede esattamente 311 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
 
-303 casi previsti: 14 R12 + 7 R11 + 36 R01 + 27 R02 + 16 R03 + 30 R04 (22 clipping, 8 DXF) + 24 R05 + 19 R06 + 25 R07 + 27 R08 + 29 R09 + 45 R10 + 4 nuove righe di AllTypes R01. R02/R03/R04 passati secondo conferma utente, R03 approvata esteticamente. Il gate cumulativo R14 corretta B è stato eseguito dall’utente: 303/303. Le note di fase sottostanti sono storiche; non equivalgono a verifiche grafiche o GUI già effettuate.
+303 casi precedenti: 14 R12 + 7 R11 + 36 R01 + 27 R02 + 16 R03 + 30 R04 (22 clipping, 8 DXF) + 24 R05 + 19 R06 + 25 R07 + 27 R08 + 29 R09 + 45 R10 + 4 nuove righe di AllTypes R01. R02/R03/R04 passati secondo conferma utente, R03 approvata esteticamente. Il gate cumulativo R14 corretta B è stato eseguito dall’utente: 303/303. Le note di fase sottostanti sono storiche; non equivalgono a verifiche grafiche o GUI già effettuate.
 
 ## Gate R12 — preflight e consolidamento
 
@@ -122,3 +122,7 @@ dotnet run --project src/ProceduralFlora.App -c Release
 Sezione DRAWING, selezionare `Outline style`. Controllare Continuous silhouette con slider a 0, 0.5, 1: non devono apparire aperture artistiche sul perimetro esposto. Closed outlines disabilita lo slider; Artistic lost edges deve riprodurre lo stile originario. Verificare anche la pianta, assonometria, crescita (conifere scalate e latifoglie con crescita propria), vuoti interni, fiori, ombre, export SVG/DXF/PNG e composizioni con oggetti in primo piano. Una silhouette può essere composta da più polilinee contigue e può essere interrotta da occlusioni reali. Confrontare tempi e qualità con R01A.
 
 Stato: R02 e R03 test superati secondo conferma utente; R03 approvata esteticamente. R04 test ok su conferma utente. R05–R12 da compilare e collaudare cumulativamente. In caso di problemi inviare console, TRX e possibilmente SVG con seed e parametri. Lo script compare-outlines genera tavole dalla release effettivamente in esecuzione (la cartella conserva il nome storico outline-r02).
+
+## R18
+
+Otto nuovi Fact in ModulorTests: geometria/scala/aperture, bounds/traslazione, viste e checkbox, SVG, DXF, preset legacy, history legacy e Plotter. Verificare a schermo anche con ShadowFills attivo e disattivo, con una pianta bassa e in Sheet.

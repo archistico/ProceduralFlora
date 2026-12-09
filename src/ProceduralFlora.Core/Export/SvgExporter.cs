@@ -31,6 +31,8 @@ public sealed record SvgOptions
     public string? Paper { get; init; } = "#f6f2e8";
     /// <summary>Neutral fill colour used for all optional solid shadow regions, including cast shadows.</summary>
     public string ShadowFill { get; init; } = "#b8b8b8";
+    /// <summary>Fill colour of the optional architectural scale figure shown beside elevation views.</summary>
+    public string ScaleFigureFill { get; init; } = "#000000";
 
     /// <summary>Optional positive denominator of a fixed physical print scale; null fits the drawing to the page.</summary>
     public double? FixedScaleDenominator { get; init; }
@@ -128,12 +130,25 @@ public static class SvgExporter
             foreach (var f in plate.Fills)
             {
                 WorkCancellation.Check();
-                string color = f.Kind switch { FillKind.Surface => o.Paper ?? "#ffffff", FillKind.Shade => o.ShadowFill, _ => o.ShadowFill };
-                sb.Append("<path fill=\"").Append(XmlText(color)).Append("\" d=\"");
-                var pts = f.Shape.Points;
-                for (int i = 0; i < pts.Length; i++)
-                    sb.Append(i == 0 ? "M" : "L").Append(F(pts[i].X * scale + ox)).Append(',').Append(F(pts[i].Y * scale + oy));
-                sb.AppendLine("Z\"/>");
+                string color = f.Kind switch
+                {
+                    FillKind.Surface => o.Paper ?? "#ffffff",
+                    FillKind.Shade => o.ShadowFill,
+                    FillKind.CastShadow => o.ShadowFill,
+                    FillKind.ScaleFigure => o.ScaleFigureFill,
+                    _ => o.ShadowFill,
+                };
+                sb.Append("<path fill=\"").Append(XmlText(color)).Append('"');
+                if (f.Kind == FillKind.ScaleFigure) sb.Append(" fill-rule=\"evenodd\" data-kind=\"scale-figure\"");
+                sb.Append(" d=\"");
+                foreach (var ring in new[] { f.Shape }.Concat(f.Holes))
+                {
+                    var pts = ring.Points;
+                    for (int i = 0; i < pts.Length; i++)
+                        sb.Append(i == 0 ? "M" : "L").Append(F(pts[i].X * scale + ox)).Append(',').Append(F(pts[i].Y * scale + oy));
+                    sb.Append('Z');
+                }
+                sb.AppendLine("\"/>");
             }
             sb.AppendLine("</g>");
         }

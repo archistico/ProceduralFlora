@@ -72,7 +72,10 @@ public static class DxfExporter
         Pair(0, "ENDSEC");
 
         Pair(0, "SECTION"); Pair(2, "ENTITIES");
-        foreach (var s in plate.Strokes)
+        var figureContours = plate.Fills.Where(f => f.Kind == FillKind.ScaleFigure)
+            .SelectMany(f => new[] { f.Shape }.Concat(f.Holes))
+            .Select(ring => new Stroke(ring.ToClosedPolyline(), StrokeKind.Annotation));
+        foreach (var s in plate.Strokes.Concat(figureContours))
         {
             WorkCancellation.Check();
             if (s.Points.Count < 2 || s.Points.All(p => p == s.Points[0])) continue;

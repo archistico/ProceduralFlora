@@ -76,13 +76,13 @@ public sealed class Plate
         PaperScale = paperScale;
         if (bounds is { IsEmpty: false } fixedBounds)
         {
-            Bounds = fixedBounds;
+            _bounds = fixedBounds;
             return;
         }
         var b = BBox.Empty;
         foreach (var s in strokes) b = b.Union(s.Bounds);
         foreach (var l in Labels) b = b.Union(l.ApproxBounds());
-        Bounds = b.IsEmpty ? new BBox(0, 0, 1, 1) : b;
+        _bounds = b.IsEmpty ? new BBox(0, 0, 1, 1) : b;
     }
 
     /// <summary>Projected strokes in drawing order; do not mutate a published plate.</summary>
@@ -97,8 +97,18 @@ public sealed class Plate
     public string Subtitle { get; }
     /// <summary>Projection or multi-view arrangement represented by this plate.</summary>
     public ViewKind View { get; }
-    /// <summary>Fixed frame if supplied, otherwise the union of stroke and approximate label bounds.</summary>
-    public BBox Bounds { get; }
+    private readonly BBox _bounds;
+    /// <summary>Fixed or computed stroke/label frame, expanded to include the optional scale figure.</summary>
+    public BBox Bounds
+    {
+        get
+        {
+            var bounds = _bounds;
+            foreach (var fill in Fills)
+                if (fill.Kind == FillKind.ScaleFigure) bounds = bounds.Union(fill.Shape.Bounds);
+            return bounds;
+        }
+    }
     /// <summary>Size factor of the scene (1 ≈ an 11 m tree); used to size texts and annotations.</summary>
     public double PaperScale { get; }
 
@@ -112,7 +122,7 @@ public sealed class Plate
         Strokes.Select(s => new Stroke(s.Points.Select(p => p + d).ToList(), s.Kind, s.Boundary)).ToList(),
         Title, Subtitle, View, Labels.Select(l => l.Translate(d)).ToList(), PaperScale)
     {
-        Fills = Fills.Select(f => f with { Shape = f.Shape.Translate(d) }).ToList(),
+        Fills = Fills.Select(f => f with { Shape = f.Shape.Translate(d), Holes = f.Holes.Select(h => h.Translate(d)).ToArray() }).ToList(),
     };
 }
 
@@ -231,10 +241,24 @@ public static class SceneRenderer
                 foreach (var pg in polys) drawing.Fills.Add(new Fill(ProjectShadow(pg, camera), FillKind.CastShadow));
         }
 
+        Fill? figure = options.ShowScaleFigure && camera.Kind == ViewKind.Elevation && !content.IsEmpty
+            ? ModulorFigure.Place(content, paperScale) : null;
+
         if (options.ShowGround && camera.Kind == ViewKind.Elevation && !content.IsEmpty)
         {
             var groundBox = frame is { IsEmpty: false } f ? content.Union(new BBox(f.MinX, content.MinY, f.MaxX, content.MaxY)) : content;
-            drawing.AddRange(Ground.Elevation(groundBox, Rng.FromString(scene.Seed + "/ground"), paperScale));
+            var ground = Ground.Elevation(groundBox, Rng.FromString(scene.Seed + "/ground"), paperScale);
+            if (figure is not null)
+            {
+                // Extend only the baseline when needed, leaving the seeded ground texture unchanged.
+                var end = ground[0].Points[^1];
+                double right = figure.Shape.Bounds.MaxX + 2 * paperScale;
+                if (end.X < right) ground.Add(new Stroke([end, new Vec2(right, 0)], StrokeKind.Ground));
+                // Remove grass marks crossing the figure so the silhouette and its holes stay clear.
+                ground.RemoveAll(s => s.Kind == StrokeKind.Detail &&
+                    BoundaryGeometry.Intersects(s.Bounds, figure.Shape.Bounds));
+            }
+            drawing.AddRange(ground);
         }
 
         drawing.Compose(items, options.ShadowFills);
@@ -250,6 +274,7 @@ public static class SceneRenderer
             drawing.AddRange(strokes);
             labels.AddRange(texts);
         }
+        if (figure is not null) drawing.Fills.Add(figure);
         WorkCancellation.Check();
         return new Plate(drawing.Strokes, scene.Title, scene.Subtitle, camera.Kind, labels, paperScale, frame) { Fills = drawing.Fills };
     }
@@ -335,7 +360,7 @@ public static class SceneRenderer
         using var operation = WorkCancellation.Enter(cancellationToken);
         int n = Math.Clamp(options.SeriesStages, 2, 8);
         var camera = Camera.For(ViewKind.Elevation, azimuth);
-        var stageOptions = options with { Dimensions = false, ShowGround = false };
+        var stageOptions = options with { Dimensions = false, ShowGround = false, ShowScaleFigure = false };
         var plates = new Plate[n];
         var token = WorkCancellation.Token;
         Parallel.For(0, n, new ParallelOptions { CancellationToken = token, MaxDegreeOfParallelism = Math.Min(2, Environment.ProcessorCount) }, i =>

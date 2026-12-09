@@ -172,9 +172,10 @@ public static class PresetLibraryStore
             "WoodThickness", "Foliage", "MassSize", "Irregularity", "BranchDensity", "HeightScale", "LeafSizeScale",
             "Roughness", "Leafless", "Flowers", "Companions");
         var options = config.GetProperty("Options");
-        RequireFields(options, "Layout", "Light", "Lighting", "Hatch", "HatchAngle", "ShadowFills", "FillThreshold",
+        // The R17 additive field is optional for older v1 snapshots; its default is false.
+        CheckFields(options, ["Layout", "Light", "Lighting", "Hatch", "HatchAngle", "ShadowFills", "FillThreshold",
             "Shading", "Shadows", "HatchSpacing", "TextureDensity", "Leafless", "Season", "LostEdges", "OutlineStyle",
-            "ShowGround", "Dimensions", "Growth", "SeriesStages");
+            "ShowGround", "Dimensions", "Growth", "SeriesStages"], ["ShowScaleFigure"]);
         var light = options.GetProperty("Light");
         CheckFields(light, ["X", "Y", "Z"], allowComputedLight ? ["Length", "LengthSquared"] : []);
     }

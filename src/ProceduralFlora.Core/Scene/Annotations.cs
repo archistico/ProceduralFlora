@@ -20,6 +20,7 @@ public static class Annotations
     /// <returns>Annotation stroke with a new point list.</returns>
     private static Stroke S(params Vec2[] pts) => new([.. pts], StrokeKind.Annotation);
 
+
     /// <summary>Adds an oblique dimension tick centred at the supplied position.</summary>
     /// <param name="strokes">Destination stroke list.</param>
     /// <param name="p">Tick centre in drawing units.</param>

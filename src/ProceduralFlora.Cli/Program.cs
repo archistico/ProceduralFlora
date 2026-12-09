@@ -45,7 +45,7 @@ if (opts.ContainsKey("help"))
           --lost <0..1>            lost edges intensity (internal only by default; ignored in ClosedOutlines)
           --companions <n>         shrubs and rocks around the tree in a composition
           --season <Season>        Summer | Spring | Autumn | Winter (deciduous plants only)
-          --leafless --flowers --noshadows --noshading
+          --leafless --flowers --noshadows --noshading --figure
           --fills [--fillthreshold <0..1>]   solid ink in the darkest shadow zones (default threshold 0.84)
           --hatch Dashed|Engraving  dashed single-direction hatching (STANDARD) or engraving cross hatching
           --light Drafting|Sun      45° light from the upper left in every view, or one physical sun
@@ -91,6 +91,7 @@ var render = new RenderOptions
     LostEdges = GetD("lost", 0.5),
     OutlineStyle = Enum.Parse<OutlineStyle>(Get("outline", "ContinuousSilhouette"), true),
     Dimensions = !opts.ContainsKey("nodims"),
+    ShowScaleFigure = opts.ContainsKey("figure"),
     Growth = GetD("growth", 1),
     Season = Enum.Parse<Season>(Get("season", "Summer"), true),
     SeriesStages = (int)GetD("stages", 5),

@@ -1,5 +1,16 @@
 # Changelog
 
+## R18 — 2026-12-10
+
+- Replace R17 approximate scale figure with the exact polygon rings from the supplied SVG (one exterior, two apertures). Calibrate raised-hand height to 2.26 m; ground, black fill, bounds, sheet placement, PNG/SVG and DXF contours. Preserve old v1 histories and presets lacking ShowScaleFigure (defaults off). Plotter omits the figure.
+- Add eight regression cases (311 expected), synchronize validation release labels and record architectural drawing style design requirements. No botanical generator or shading algorithm changes. Runtime and visual validation pending.
+
+## R17 — 2026-12-09
+
+- Add an optional Le Corbusier / Modulor scale figure beside elevation views to give a human reference for tree height. The figure is toggled by a desktop checkbox, persisted in history and presets, and exposed in the CLI through `--figure`.
+- The figure is emitted as a dedicated black fill and appears only in elevation views and sheets; growth-series plates explicitly disable it to avoid repetition.
+- No changes to geometry generation, dimensions, clipping or export profiles.
+
 ## R16 — 2026-12-09
 
 - Visual-shadow adjustment only: keep every solid shadow fill under the linework and render it with a neutral grey instead of ink black. Apply the change consistently to the Avalonia preview/PNG path and to the SVG exporter.

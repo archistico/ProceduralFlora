@@ -89,7 +89,7 @@ public static class ExportProfiles
                 title = false;
                 break;
             case ExportProfile.Plotter:
-                options = options with { OutlineStyle = OutlineStyle.ContinuousSilhouette, ShadowFills = false, Dimensions = false };
+                options = options with { OutlineStyle = OutlineStyle.ContinuousSilhouette, ShadowFills = false, Dimensions = false, ShowScaleFigure = false };
                 svg = svg with { Paper = null, Ink = "#000000", ShowTitle = false, OptimizeForPlotter = true,
                     SortWithinLayers = true, UniformPenWidthMm = 0.25, IncludeFills = false };
                 title = false;

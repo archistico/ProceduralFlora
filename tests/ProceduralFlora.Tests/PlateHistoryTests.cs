@@ -11,7 +11,7 @@ public sealed class PlateHistoryTests : IDisposable
     private static PlateConfiguration Entry(string seed, ViewKind view = ViewKind.Elevation) => new(
         new GenerationSettings { Seed = seed, Type = ElementType.BroadleafTree, Variant = Variant.Round, HeightScale = 1.3 },
         view, 72, new RenderOptions { Growth = 0.55, OutlineStyle = OutlineStyle.ClosedOutlines, Season = Season.Autumn,
-            Lighting = LightMode.Sun, Hatch = HatchStyle.Engraving, Layout = SheetLayout.Stacked, ShadowFills = true, Dimensions = false });
+            Lighting = LightMode.Sun, Hatch = HatchStyle.Engraving, Layout = SheetLayout.Stacked, ShadowFills = true, ShowScaleFigure = true, Dimensions = false });
 
     /// <summary>Checks that an absent history file yields an empty history.</summary>
     [Fact]

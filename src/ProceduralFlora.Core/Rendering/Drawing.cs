@@ -122,10 +122,16 @@ public enum FillKind
     Shade,
     /// <summary>Shadow cast on the ground.</summary>
     CastShadow,
+    /// <summary>Solid black architectural scale figure shown next to elevation views.</summary>
+    ScaleFigure,
 }
 
 /// <summary>A filled polygon. Fills are painted in list order (painter's algorithm) under all the strokes.</summary>
-public sealed record Fill(Polygon Shape, FillKind Kind);
+public sealed record Fill(Polygon Shape, FillKind Kind)
+{
+    /// <summary>Optional interior rings excluded by the even-odd fill rule; used by the Modulor silhouette.</summary>
+    public IReadOnlyList<Polygon> Holes { get; init; } = [];
+}
 
 /// <summary>A flat list of strokes with vector hidden-line removal.</summary>
 public sealed class Drawing

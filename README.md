@@ -18,6 +18,14 @@ Every drawing is pure vector: polylines with hidden-line removal, ready for scre
 
 ![growth](docs/growth.gif)
 
+## R18 - accurate Modulor and architectural style study
+
+The optional elevation figure now preserves the supplied SVG silhouette and its two holes at real scale (2.26 m to the raised hand). Preview/PNG and SVG use black; DXF exports its three closed contours. The Plotter profile omits it. Pre-R17 presets/history remain readable. See [R18 audit](docs/AUDIT_R18.md) and [architectural drawing style study](docs/DRAWING_STYLES.md). 311 expected test cases; runtime and visual validation pending.
+
+## R17 - optional scale figure
+
+R17 adds an optional black Le Corbusier / Modulor scale figure beside elevation views so the user can read the scale of the plant immediately. The control is exposed as a desktop checkbox and a `--figure` CLI flag and is persisted with history and library presets. It is ignored in plan and axonometric views and disabled in growth-series plates.
+
 ## R16 - neutral solid shadows
 
 R16 changes only the visual treatment of solid shadows: fills remain below all linework and now use a dedicated neutral grey instead of ink black. The change is applied consistently to the Avalonia preview/PNG path and to SVG export. No geometry, hidden-line, seed or export-profile logic changes. Execution and visual approval remain pending.

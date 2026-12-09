@@ -55,7 +55,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private int _viewIndex;
     private double _azimuth;
     private double _hatchDensity = 1, _texture = 1;
-    private bool _shading = true, _shadows = true, _ground = true, _dimensions = true;
+    private bool _shading = true, _shadows = true, _ground = true, _dimensions = true, _showScaleFigure;
     private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex;
     private bool _shadowFills, _stackedSheet;
     private double _fillThreshold = 0.84;
@@ -274,6 +274,8 @@ public sealed partial class MainViewModel : ViewModelBase
     public int SeasonIndex { get => _seasonIndex; set { if (Set(ref _seasonIndex, value)) Refresh(false, 0); } }
     /// <summary>Whether dimension annotations are requested.</summary>
     public bool Dimensions { get => _dimensions; set { if (Set(ref _dimensions, value)) Refresh(false, 0); } }
+    /// <summary>Whether the Le Corbusier scale figure is shown next to elevation views.</summary>
+    public bool ShowScaleFigure { get => _showScaleFigure; set { if (Set(ref _showScaleFigure, value)) Refresh(false, 0); } }
     /// <summary>Hatch selector index; index 1 selects engraving, other values select dashed hatching.</summary>
     public int HatchStyleIndex { get => _hatchStyleIndex; set { if (Set(ref _hatchStyleIndex, value)) Refresh(false, 0); } }
     /// <summary>Lighting selector index; index 1 selects sun lighting, other values select drafting lighting.</summary>
@@ -357,6 +359,7 @@ public sealed partial class MainViewModel : ViewModelBase
         LostEdges = LostEdges,
         OutlineStyle = (OutlineStyle)OutlineStyleIndex,
         Dimensions = Dimensions,
+        ShowScaleFigure = ShowScaleFigure,
         Season = (Season)Math.Clamp(SeasonIndex, 0, Seasons.Count - 1),
         Growth = Growth,
         Hatch = HatchStyleIndex == 1 ? HatchStyle.Engraving : HatchStyle.Dashed,
@@ -564,6 +567,7 @@ public sealed partial class MainViewModel : ViewModelBase
             Shadows = o.Shadows;
             ShowGround = o.ShowGround;
             Dimensions = o.Dimensions;
+            ShowScaleFigure = o.ShowScaleFigure;
             HatchStyleIndex = (int)o.Hatch;
             LightingIndex = (int)o.Lighting;
             ShadowFills = o.ShadowFills;

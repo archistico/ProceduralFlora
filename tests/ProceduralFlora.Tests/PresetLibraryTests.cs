@@ -19,7 +19,7 @@ public sealed class PresetLibraryTests : IDisposable
     private static PlateConfiguration Configuration(ElementType type = ElementType.BroadleafTree) => new(
         new GenerationSettings { Type = type, Seed = "Quercolia ventosa", Variant = Variant.Auto, HeightScale = 1.3, Foliage = 0.21, Flowers = true },
         ViewKind.Axonometric, 72, new RenderOptions { Growth = 0.55, OutlineStyle = OutlineStyle.ClosedOutlines, Season = Season.Autumn,
-            Lighting = LightMode.Sun, Hatch = HatchStyle.Engraving, Layout = SheetLayout.Stacked, ShadowFills = true, Dimensions = false });
+            Lighting = LightMode.Sun, Hatch = HatchStyle.Engraving, Layout = SheetLayout.Stacked, ShadowFills = true, ShowScaleFigure = true, Dimensions = false });
 
     private static LibraryPreset Entry(string name, ElementType type = ElementType.BroadleafTree, bool favorite = false) =>
         PresetLibraryStore.Create(name, Configuration(type)) with { Favorite = favorite };

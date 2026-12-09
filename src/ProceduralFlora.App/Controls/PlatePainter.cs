@@ -27,6 +27,7 @@ public static class PlatePainter
     {
         FillKind.Surface => Paper,
         FillKind.Shade => ShadowFill,
+        FillKind.ScaleFigure => Brushes.Black,
         _ => ShadowFill,
     };
 
@@ -76,14 +77,18 @@ public static class PlatePainter
             var g = new StreamGeometry();
             using (var ctx = g.Open())
             {
-                ctx.SetFillRule(FillRule.NonZero);
+                ctx.SetFillRule(kind == FillKind.ScaleFigure ? FillRule.EvenOdd : FillRule.NonZero);
                 for (; i < fills.Count && fills[i].Kind == kind; i++)
                 {
-                    var pts = fills[i].Shape.Points;
-                    if (pts.Length < 3) continue;
-                    ctx.BeginFigure(new Point(pts[0].X, pts[0].Y), true);
-                    for (int k = 1; k < pts.Length; k++) ctx.LineTo(new Point(pts[k].X, pts[k].Y));
-                    ctx.EndFigure(true);
+                    foreach (var ring in new[] { fills[i].Shape }.Concat(fills[i].Holes))
+                    {
+                        var pts = ring.Points;
+                        if (pts.Length < 3) continue;
+                        ctx.BeginFigure(new Point(pts[0].X, pts[0].Y), true);
+                        for (int k = 1; k < pts.Length; k++) ctx.LineTo(new Point(pts[k].X, pts[k].Y));
+                        ctx.EndFigure(true);
+                    }
+                    if (kind == FillKind.ScaleFigure) { i++; break; }
                 }
             }
             runs.Add((kind, g));

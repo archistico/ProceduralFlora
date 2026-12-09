@@ -20,7 +20,16 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 | R14 | Affidabilità del gate e contratti XML | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
 | R15 | Stabilizzazione post-collaudo | Acquisita R14 corretta; Avalonia 11.3.23 fissata, log nativi separati; collaudo R15 pendente |
 | R16 | Ombre solide neutre | Fill delle ombre sotto ai tratti e in grigio neutro in preview/PNG e SVG; collaudo visivo e funzionale pendente |
-| R17 | Diagnostica e revisione grafica | Analisi warning reali, test GUI/CAD, galleria estesa e benchmark mirati; nessuna espansione indiscriminata |
+| R17 | Figura di scala opzionale | Aggiunta uomo di scala tipo Le Corbusier nelle elevazioni con checkbox/UI, persistenza e CLI; collaudo pendente |
+| R18 | Modulor fedele e studio grafico | Correzione figura, compatibilità, otto test; studio stili, collaudo pendente |
+| R19 | Gate e contratto Drawing Styles | Validare R18; definire gerarchia e astrazione senza cambiare il default |
+| R20 | Architectural Outline | Sintesi delle masse e scheletro principale, confronto visivo |
+| R21 | Organic Sketch | Ombre selettive e segni fogliari radi |
+| R22 | Architectural Engraving | Tratteggi orientati localmente e gerarchia tonale |
+| R23 | Faceted Sketch | Superfici irregolari e campiture locali |
+| R24 | Plan Symbols | Stili planimetrici indipendenti |
+| R25 | Livelli di dettaglio | Scala architettonica e confronto fra viste |
+| R26 | Collaudo grafico comparativo | Valutazione delle 18 famiglie; benchmark mirati |
 
 ## Vincoli
 

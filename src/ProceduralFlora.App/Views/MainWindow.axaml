@@ -104,6 +104,8 @@
           <Slider Minimum="0.05" Maximum="1" Value="{Binding Growth, Mode=TwoWay}"
                   ToolTip.Tip="Young plant to adult. Trees and shrubs regrow along their skeleton; other elements are scaled." />
           <CheckBox Content="Dimensions, scale bar, north" IsChecked="{Binding Dimensions, Mode=TwoWay}" />
+          <CheckBox Content="Scale figure (Le Corbusier, elevation)" IsChecked="{Binding ShowScaleFigure, Mode=TwoWay}"
+                    ToolTip.Tip="Adds a human scale figure next to the plant in elevation views and sheets. Ignored in plan, axonometric and growth-series views." />
 
           <TextBlock Classes="section" Text="FORM" />
           <TextBlock IsVisible="{Binding IsBotanical}" Text="Individual botanical organs · closed visible contours · uniform growth scaling" TextWrapping="Wrap" />

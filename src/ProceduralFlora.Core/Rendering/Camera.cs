@@ -171,6 +171,8 @@ public sealed record RenderOptions
     public OutlineStyle OutlineStyle { get; init; } = OutlineStyle.ContinuousSilhouette;
     /// <summary>Whether to include the architectural ground-line decoration.</summary>
     public bool ShowGround { get; init; } = true;
+    /// <summary>Whether to add the Le Corbusier scale figure next to the plant in elevation views.</summary>
+    public bool ShowScaleFigure { get; init; }
     /// <summary>Dimension lines (height, crown spread), scale bar and north arrow.</summary>
     public bool Dimensions { get; init; } = true;
     /// <summary>0..1 stage of growth (1 = adult). Space-colonization plants regrow along their skeleton, other elements are scaled.</summary>

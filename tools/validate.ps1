@@ -5,12 +5,25 @@ $root = Split-Path -Parent $PSScriptRoot
 $expectedTests = 303
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
 $results = Join-Path $root 'artifacts/test-results'
-$run = Join-Path $results "R14-$stamp"
+$run = Join-Path $results "R15-$stamp"
 New-Item -ItemType Directory -Path $run -Force | Out-Null
 $trx = Join-Path $run 'tests.trx'
 $stage = 'initialization'
 $status = 'Failed'
 $transcribing = $false
+# Keep the console visible while capturing native stdout/stderr independently of the transcript.
+function Invoke-DotnetLogged {
+    param([string]$LogName, [string[]]$DotnetArgs)
+    $previousPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & dotnet @DotnetArgs 2>&1 | ForEach-Object { $_.ToString() } | Tee-Object -FilePath (Join-Path $run $LogName) | Out-Host
+        $nativeExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousPreference
+    }
+    return $nativeExit
+}
 Push-Location $root
 try {
     Start-Transcript -LiteralPath (Join-Path $run 'validation.txt') | Out-Null
@@ -31,11 +44,11 @@ try {
         Write-Host "Manifest: $count/$count SHA-256 verified"
     } else { Write-Warning 'Manifest verification explicitly skipped.' }
     $stage = 'SDK'
-    & dotnet --info
-    if ($LASTEXITCODE -ne 0) { throw 'dotnet --info failed' }
+    $sdkExit = Invoke-DotnetLogged -LogName 'sdk.log' -DotnetArgs @('--info')
+    if ($sdkExit -ne 0) { throw 'dotnet --info failed' }
     $stage = 'restore'
-    & dotnet restore ProceduralFlora.sln
-    if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+    $restoreExit = Invoke-DotnetLogged -LogName 'restore.log' -DotnetArgs @('restore','ProceduralFlora.sln')
+    if ($restoreExit -ne 0) { throw 'Restore failed' }
     $stage = 'resolved dependencies'
     $projects = @(Get-ChildItem -LiteralPath (Join-Path $root 'src'), (Join-Path $root 'tests') -Recurse -Filter '*.csproj' -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' })
     $packages = foreach ($project in $projects) {
@@ -50,11 +63,10 @@ try {
     }
     $packages | Sort-Object Project,PackageVersion | Export-Csv -LiteralPath (Join-Path $run 'resolved-packages.csv') -NoTypeInformation -Encoding UTF8
     $stage = 'build'
-    & dotnet build ProceduralFlora.sln -c Release --no-restore
-    if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+    $buildExit = Invoke-DotnetLogged -LogName 'build.log' -DotnetArgs @('build','ProceduralFlora.sln','-c','Release','--no-restore','-t:Rebuild')
+    if ($buildExit -ne 0) { throw 'Build failed' }
     $stage = 'tests'
-    & dotnet test tests/ProceduralFlora.Tests/ProceduralFlora.Tests.csproj -c Release --no-build --no-restore --results-directory $run --logger 'trx;LogFileName=tests.trx'
-    $testExit = $LASTEXITCODE
+    $testExit = Invoke-DotnetLogged -LogName 'tests.log' -DotnetArgs @('test','tests/ProceduralFlora.Tests/ProceduralFlora.Tests.csproj','-c','Release','--no-build','--no-restore','--results-directory',$run,'--logger','trx;LogFileName=tests.trx')
     if (-not (Test-Path -LiteralPath $trx -PathType Leaf)) { throw "No TRX produced (exit $testExit)" }
     [xml]$testResult = Get-Content -LiteralPath $trx -Raw
     $counters = $testResult.SelectSingleNode("/*[local-name()='TestRun']/*[local-name()='ResultSummary']/*[local-name()='Counters']")
@@ -71,15 +83,15 @@ try {
     if ($XmlDocumentation) {
         $stage = 'XML documentation build'
         # Do not suppress missing-comment warnings; this is a coverage and binding audit.
-        & dotnet build ProceduralFlora.sln -c Release --no-restore -t:Rebuild -p:GenerateDocumentationFile=true
-        if ($LASTEXITCODE -ne 0) { throw 'XML documentation build failed' }
+        $xmlExit = Invoke-DotnetLogged -LogName 'build-xml.log' -DotnetArgs @('build','ProceduralFlora.sln','-c','Release','--no-restore','-t:Rebuild','-p:GenerateDocumentationFile=true')
+        if ($xmlExit -ne 0) { throw 'XML documentation build failed' }
         Write-Host 'XML documentation build completed. Review compiler warnings separately.'
     }
     $stage = 'complete'
     $status = 'Passed'
-    Write-Host 'R14 build and automated tests passed. Visual validation is separate.'
+    Write-Host 'R15 build and automated tests passed. Visual validation is separate.'
 } finally {
-    [pscustomobject]@{ Release = 'R14'; Status = $status; LastStage = $stage; ManifestSkipped = [bool]$SkipManifest; XmlDocumentationRequested = [bool]$XmlDocumentation } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'gate-status.json') -Encoding UTF8
+    [pscustomobject]@{ Release = 'R15'; Status = $status; LastStage = $stage; ManifestSkipped = [bool]$SkipManifest; XmlDocumentationRequested = [bool]$XmlDocumentation } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'gate-status.json') -Encoding UTF8
     Write-Host "Validation evidence: $run"
     if ($transcribing) { Stop-Transcript | Out-Null }
     Pop-Location

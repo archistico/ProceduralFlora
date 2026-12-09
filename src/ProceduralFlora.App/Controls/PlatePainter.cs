@@ -17,16 +17,17 @@ public static class PlatePainter
     /// <summary>Primary stroke and label brush.</summary>
     public static readonly IBrush Ink = new SolidColorBrush(Color.Parse("#1C1B19"));
     private static readonly IBrush InkSoft = new SolidColorBrush(Color.Parse("#6B665C"));
-    private static readonly IBrush CastShadow = new SolidColorBrush(Color.Parse("#D8D3C6"));
+    /// <summary>Neutral grey brush used for all solid shadow fills, both local shading and cast shadows.</summary>
+    private static readonly IBrush ShadowFill = new SolidColorBrush(Color.Parse("#B8B8B8"));
 
-    /// <summary>Maps a semantic fill kind to the shared paper, ink or cast-shadow brush.</summary>
+    /// <summary>Maps a semantic fill kind to the shared paper or neutral-shadow brush.</summary>
     /// <param name="kind">Fill category.</param>
     /// <returns>Shared brush for that category.</returns>
     private static IBrush FillBrush(FillKind kind) => kind switch
     {
         FillKind.Surface => Paper,
-        FillKind.Shade => Ink,
-        _ => CastShadow,
+        FillKind.Shade => ShadowFill,
+        _ => ShadowFill,
     };
 
     /// <summary>Line weights in device-independent pixels at zoom 1.</summary>

@@ -1,5 +1,15 @@
 # Changelog
 
+## R16 — 2026-12-09
+
+- Visual-shadow adjustment only: keep every solid shadow fill under the linework and render it with a neutral grey instead of ink black. Apply the change consistently to the Avalonia preview/PNG path and to the SVG exporter.
+- No geometry, hidden-line, seed, export-profile or test changes. Execution and visual approval pending.
+
+## R15 — 2026-12-09
+
+- Adopt user-corrected R14 B source and preserve original validation evidence (303/303 tests, XML build, 37 gallery cases and 74 verified vector hashes). Preserve all corrected C# source bytes, including the JSON exception test and XML documentation additions.
+- Pin the four direct Avalonia references to resolved version 11.3.23. Capture native SDK, restore, rebuild, test and XML rebuild logs separately from the transcript. No new tests or generator changes. R15 execution pending; warning-free status and visual review not established.
+
 ## R14 — 2026-12-09
 
 - Pre-validation only: strict TRX counter gate, per-run transcript and package-version inventory, incremental gallery CSV and final status; additional XML contracts for internal geometry records and small helpers. No executable C# or xUnit changes, 303 expected cases. PowerShell/.NET execution pending. Post-validation stabilization moves to R15.

@@ -25,12 +25,12 @@ public sealed record SvgOptions
     public bool Frame { get; init; } = false;
     /// <summary>Reorders strokes to reduce pen-up travel on plotters.</summary>
     public bool OptimizeForPlotter { get; init; } = true;
-    /// <summary>CSS colour used for strokes, labels and dark fills.</summary>
+    /// <summary>CSS colour used for strokes and labels.</summary>
     public string Ink { get; init; } = "#1c1b19";
     /// <summary>Background colour, or null for transparent paper.</summary>
     public string? Paper { get; init; } = "#f6f2e8";
-    /// <summary>Colour of the optional cast-shadow fills (shadow zones of the objects use <see cref="Ink"/>).</summary>
-    public string CastShadowFill { get; init; } = "#d8d3c6";
+    /// <summary>Neutral fill colour used for all optional solid shadow regions, including cast shadows.</summary>
+    public string ShadowFill { get; init; } = "#b8b8b8";
 
     /// <summary>Optional positive denominator of a fixed physical print scale; null fits the drawing to the page.</summary>
     public double? FixedScaleDenominator { get; init; }
@@ -123,12 +123,12 @@ public static class SvgExporter
 
         if (o.IncludeFills && plate.Fills.Count > 0)
         {
-            // painted in order (painter's algorithm): paper surfaces hide the fills of what is behind them
+            // painted in order (painter's algorithm): paper surfaces hide the fills of what is behind them; the entire fills layer stays below all stroke layers
             sb.AppendLine("<g inkscape:groupmode=\"layer\" inkscape:label=\"Fills\" id=\"fills\" stroke=\"none\">");
             foreach (var f in plate.Fills)
             {
                 WorkCancellation.Check();
-                string color = f.Kind switch { FillKind.Surface => o.Paper ?? "#ffffff", FillKind.Shade => o.Ink, _ => o.CastShadowFill };
+                string color = f.Kind switch { FillKind.Surface => o.Paper ?? "#ffffff", FillKind.Shade => o.ShadowFill, _ => o.ShadowFill };
                 sb.Append("<path fill=\"").Append(XmlText(color)).Append("\" d=\"");
                 var pts = f.Shape.Points;
                 for (int i = 0; i < pts.Length; i++)

@@ -8,17 +8,19 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 | R02 | Continuous Silhouette | Test cumulativi superati secondo conferma utente; valutazione estetica delle conifere negativa |
 | R03 | Conifere | Anticipata per feedback utente: rami curvi 3D, vegetazione distinta, aghi e illuminazione; test superati e resa estetica approvata dall’utente |
 | R04 | Robustezza geometrica | Clipping condiviso e DXF; 109 casi previsti superati secondo conferma utente (TRX non disponibile) |
-| R05 | Chiome delle latifoglie | Implementata: masse orientate sulle estremità, lobi 3D, gerarchia, dettagli interni e proiezioni; 133 casi previsti; collaudo e giudizio visivo pendenti |
-| R06 | Arbusti, rocce e documentazione XML | Implementata, 152 casi cumulativi previsti; collaudo R05/R06 differito su richiesta utente |
-| R07 | Stabilità applicazione | Implementata: richieste revisionate, cancellazione cooperativa, crescita, cronologia completa, XML; 177 casi previsti; collaudo cumulativo R05–R07 pendente |
-| R08 | Preset e libreria | Implementata: libreria permanente, preferiti, filtri, gestione e import/export JSON; 204 casi previsti; collaudo cumulativo R05–R08 pendente |
-| R09 | Export | Implementata: profili vettoriali, formati carta, scala SVG fissa/fit, CLI e UI; 233 casi previsti; collaudo cumulativo R05–R09 pendente |
-| R10 | Nuove famiglie | Implementata: felci, erbacee fiorite, agavi, cactus; 282 casi cumulativi previsti, collaudo R05–R10 pendente |
-| R11 | Consolidamento | Audit statico parziale, hardening export e cronologia, StrokeSorter, XML e gate unico; 289 test previsti; esecuzione e revisione visiva pendenti |
-| R12 | Consolidamento pre-collaudo | Controllo destinazioni CLI/App e schema history, documentazione XML, 303 casi previsti; collaudo differito |
-| R13 | Contratti XML e audit pre-collaudo | Solo documentazione, rischi G01–G07, gate cumulativo; 303 casi invariati |
-| R14 | Affidabilità del gate e contratti XML | Strumenti di collaudo e documentazione; 303 casi invariati, nessuna modifica eseguibile C#; esecuzione pendente |
-| R15 | Stabilizzazione post-collaudo | Solo dopo evidenze R14: correzioni dei risultati, documentazione XML residua e ottimizzazioni misurate; nessuna nuova funzionalità prima del gate |
+| R05 | Chiome delle latifoglie | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R06 | Arbusti, rocce e documentazione XML | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R07 | Stabilità applicazione | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R08 | Preset e libreria | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R09 | Export | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R10 | Nuove famiglie | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R11 | Consolidamento | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R12 | Consolidamento pre-collaudo | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R13 | Contratti XML e audit pre-collaudo | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R14 | Affidabilità del gate e contratti XML | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
+| R15 | Stabilizzazione post-collaudo | Acquisita R14 corretta; Avalonia 11.3.23 fissata, log nativi separati; collaudo R15 pendente |
+| R16 | Ombre solide neutre | Fill delle ombre sotto ai tratti e in grigio neutro in preview/PNG e SVG; collaudo visivo e funzionale pendente |
+| R17 | Diagnostica e revisione grafica | Analisi warning reali, test GUI/CAD, galleria estesa e benchmark mirati; nessuna espansione indiscriminata |
 
 ## Vincoli
 

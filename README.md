@@ -16,30 +16,32 @@ Every drawing is pure vector: polylines with hidden-line removal, ready for scre
 
 ![seasons](docs/seasons.png)
 
-![screenshot](screenshot.png)
-
 ![growth](docs/growth.gif)
 
-## R14 - validation evidence and documentation
+## R16 - neutral solid shadows
 
-The original R01–R10 roadmap is implemented. R13 adds XML contracts and a static geometric audit without changing executable code or tests. R05–R12 are pending cumulative local validation (R04 is the last user-confirmed test baseline). R14 leaves executable C# and tests unchanged and improves evidence collection: per-run transcript, resolved package versions, strict TRX counts and incremental gallery CSV. Start with [cumulative validation](docs/GATE_CUMULATIVO.md), [R13 audit](docs/AUDIT_R13.md) and [testing](docs/TESTING.md).
+R16 changes only the visual treatment of solid shadows: fills remain below all linework and now use a dedicated neutral grey instead of ink black. The change is applied consistently to the Avalonia preview/PNG path and to SVG export. No geometry, hidden-line, seed or export-profile logic changes. Execution and visual approval remain pending.
+
+## R15 - corrected baseline and validation logs
+
+The user-corrected R14 baseline passed 303/303 tests, an XML documentation rebuild, and the 37-case standard vector gallery. R15 preserves all corrected C# files, pins the four direct Avalonia references to 11.3.23, and records native build and test output separately. R15 itself has not yet been executed. Visual quality, GUI and CAD import checks remain separate. See [status](docs/STATUS.md), [R15 audit](docs/AUDIT_R15.md) and [cumulative validation](docs/GATE_CUMULATIVO.md).
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1 -XmlDocumentation
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-gallery.ps1
 ```
 
-Optional `-XmlDocumentation` on validate enables a documentation-generating rebuild; optional `-AllViews -AllSeeds` on review-gallery expands the visual matrix. The provided sample images are historical, not R14 renders.
+Optional `-AllViews -AllSeeds` expands the gallery. Historical evidence is preserved in `docs/evidence/R14_CORRETTO_B/`. The sample images above predate the current generator.
 
 ## R10 - individual botanical organs
 
-New families: `Fern` (Arching, Upright), `FloweringHerb` (Daisy, Clustered), `Agave` (OpenRosette, CompactRosette), `Cactus` (Columnar, Paddle). All also support seed-selected Auto. Individual 3D organs project into the existing vector pipeline. The UI shows applicable form controls, and history, preset library and export profiles accept the new families. Original compositions retain their R09 family distribution. See [R10 contract](docs/PIANO_R10.md) and [testing](docs/TESTING.md). R05–R12 require cumulative local validation.
+New families: `Fern` (Arching, Upright), `FloweringHerb` (Daisy, Clustered), `Agave` (OpenRosette, CompactRosette), `Cactus` (Columnar, Paddle). All also support seed-selected Auto. Individual 3D organs project into the existing vector pipeline. The UI shows applicable form controls, and history, preset library and export profiles accept the new families. Original compositions retain their R09 family distribution. See [R10 contract](docs/PIANO_R10.md) and [testing](docs/TESTING.md). R05–R12 are covered by the corrected R14 cumulative test run; visual checks remain separate.
 
 ## R09 - export profiles
 
 See [status](docs/STATUS.md), [roadmap](docs/ROADMAP.md), [testing](docs/TESTING.md),
 [continuous silhouette plan](docs/PIANO_R02.md), [conifer redesign](docs/PIANO_R03.md), [R04 geometry contract](docs/PIANO_R04.md), [R05 broadleaf contract](docs/PIANO_R05.md) and [changelog](CHANGELOG.md).
-Continuous silhouette remains the default. R03 replaces circular conifer tiers with individual curved branches. The original example images above are pre-R02 examples, not current renders. R02 and R03 tests passed according to the user; R03 conifer appearance was approved. R04 shares interval-based clipping throughout the Core and exports explicitly closed DXF polylines with group 70 bit 1. R04 tests passed according to user confirmation. R05 fits asymmetric lobed foliage to the branch-tip groups of broadleaf trees; conifer and other non-broadleaf generation paths are retained. R05 has not yet been validated. R06 applies the organic forms to shrubs and improves rock morphology, protected outlines and layers. R07 adds latest-request ownership, cooperative cancellation, bounded growth rendering, versioned full plate history and further XML documentation. R08 adds a collapsible PRESET LIBRARY panel with named snapshots, family/favorite filters, explicit load/update/remove and JSON merge/export. R09 adds export-only Custom, CAD, Plotter, Illustration and ArchitecturalPlate profiles, ISO SVG paper choices and fixed print scale; PNG stays the current preview. R05–R12 require cumulative local validation. See [R09 contract](docs/PIANO_R09.md). Dependencies remain unchanged. See [R08 contract](docs/PIANO_R08.md). See [R07 contract](docs/PIANO_R07.md), [R06 contract](docs/PIANO_R06.md) and [XML documentation standard](docs/XML_DOCUMENTATION.md).
+Continuous silhouette remains the default. R03 replaces circular conifer tiers with individual curved branches. The original example images above are pre-R02 examples, not current renders. R02 and R03 tests passed according to the user; R03 conifer appearance was approved. R04 shares interval-based clipping throughout the Core and exports explicitly closed DXF polylines with group 70 bit 1. R04 tests passed according to user confirmation. R05 fits asymmetric lobed foliage to the branch-tip groups of broadleaf trees; conifer and other non-broadleaf generation paths are retained. R05 is covered by the corrected R14 automated gate; visual review remains open. R06 applies the organic forms to shrubs and improves rock morphology, protected outlines and layers. R07 adds latest-request ownership, cooperative cancellation, bounded growth rendering, versioned full plate history and further XML documentation. R08 adds a collapsible PRESET LIBRARY panel with named snapshots, family/favorite filters, explicit load/update/remove and JSON merge/export. R09 adds export-only Custom, CAD, Plotter, Illustration and ArchitecturalPlate profiles, ISO SVG paper choices and fixed print scale; PNG stays the current preview. R05–R12 are covered by the corrected R14 cumulative test run; visual checks remain separate. See [R09 contract](docs/PIANO_R09.md). Direct Avalonia references are pinned in R15; no new dependencies. See [R08 contract](docs/PIANO_R08.md). See [R07 contract](docs/PIANO_R07.md), [R06 contract](docs/PIANO_R06.md) and [XML documentation standard](docs/XML_DOCUMENTATION.md).
 
 ## Solution layout
 

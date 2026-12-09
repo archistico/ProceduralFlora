@@ -1,0 +1,12 @@
+{
+  "original_archive_sha256": "c07868ef62d7b741509326df09b48cb8fb0083f8506d563650c82f628881546d",
+  "corrected_archive_sha256": "984a84bab3c9c027580c6f0dc0cd1f3a84e4b668561ec00086a83822499f82d7",
+  "source_manifest_entries": 125,
+  "source_manifest_verified": 125,
+  "files_changed_from_original": 27,
+  "source_files_changed": 26,
+  "gate": "Passed",
+  "tests_passed": 303,
+  "gallery_cases": 37,
+  "gallery_export_hashes_verified": 74
+}

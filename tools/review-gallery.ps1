@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj'
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $root "artifacts/gallery-r14-$stamp"
+$out = Join-Path $root "artifacts/gallery-r15-$stamp"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 # One entry per explicit variant, plus Auto for families without an explicit variant.
 $families = [ordered]@{

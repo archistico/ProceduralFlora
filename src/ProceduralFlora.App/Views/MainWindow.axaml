@@ -1,0 +1,296 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ProceduralFlora.App.ViewModels"
+        xmlns:c="using:ProceduralFlora.App.Controls"
+        xmlns:processing="using:ProceduralFlora.Processing"
+        x:Class="ProceduralFlora.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Procedural Flora"
+        Width="1380" Height="900" MinWidth="960" MinHeight="640"
+        Background="#ECE7DC">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#8A8274" />
+      <Setter Property="Margin" Value="0,14,0,2" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#3B3832" />
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#8A8274" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Slider">
+      <Setter Property="Margin" Value="0,-6,0,-4" />
+    </Style>
+    <Style Selector="ComboBox, Button.wide">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="330,*">
+
+    <!-- ================= controls ================= -->
+    <Border Grid.Column="0" Background="#F8F6F1" BorderBrush="#DDD6C8" BorderThickness="0,0,1,0">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20,18,20,24" Spacing="6">
+          <TextBlock Text="Procedural Flora" FontSize="22" FontWeight="SemiBold" Foreground="#1C1B19" />
+          <TextBlock Text="Trees, shrubs and rocks as plotter-ready line drawings."
+                     TextWrapping="Wrap" FontSize="12" Foreground="#8A8274" />
+
+          <TextBlock Classes="section" Text="ELEMENT" />
+          <ComboBox ItemsSource="{Binding ElementTypes}" SelectedIndex="{Binding TypeIndex, Mode=TwoWay}" />
+          <ComboBox ItemsSource="{Binding VariantNames}" SelectedIndex="{Binding VariantIndex, Mode=TwoWay}"
+                    IsVisible="{Binding HasVariants}"
+                    ToolTip.Tip="Variations of the STANDARD page: Round, Oval, Columnar · Conical, Spire, Tiered · Coconut, Date, Fan" />
+
+          <Grid ColumnDefinitions="*,6,Auto" Margin="0,4,0,0">
+            <TextBox Text="{Binding Seed, Mode=TwoWay}" Watermark="Seed (any text)" />
+            <Button Grid.Column="2" Content="Random" Command="{Binding RandomSeedCommand}"
+                    ToolTip.Tip="New random seed" />
+          </Grid>
+          <Button Classes="wide accent" Content="Generate a new plant" Command="{Binding GenerateCommand}"
+                  HorizontalContentAlignment="Center" Margin="0,4,0,0" />
+
+          <Expander Header="PRESET LIBRARY" HorizontalAlignment="Stretch" Margin="0,8,0,0">
+            <StackPanel Spacing="6">
+              <ComboBox ItemsSource="{Binding LibraryFamilies}" SelectedIndex="{Binding LibraryFamilyIndex, Mode=TwoWay}" />
+              <CheckBox Content="Favorites only" IsChecked="{Binding FavoritesOnly, Mode=TwoWay}" />
+              <ComboBox ItemsSource="{Binding VisiblePresets}" SelectedItem="{Binding SelectedPreset, Mode=TwoWay}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="processing:LibraryPreset">
+                    <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBox Text="{Binding PresetName, Mode=TwoWay}" Watermark="Preset name" MaxLength="100" />
+              <Grid ColumnDefinitions="*,6,*" IsEnabled="{Binding LibraryWritable}">
+                <Button Classes="wide" Content="Save new" Click="OnSavePreset" HorizontalContentAlignment="Center" />
+                <Button Grid.Column="2" Classes="wide" Content="Load selected" Click="OnLoadPreset" HorizontalContentAlignment="Center" />
+              </Grid>
+              <Grid ColumnDefinitions="*,6,*" IsEnabled="{Binding LibraryWritable}">
+                <Button Classes="wide" Content="Rename" Click="OnRenamePreset" HorizontalContentAlignment="Center" />
+                <Button Grid.Column="2" Classes="wide" Content="Toggle favorite" Click="OnFavoritePreset" HorizontalContentAlignment="Center" />
+              </Grid>
+              <Grid ColumnDefinitions="*,6,*" IsEnabled="{Binding LibraryWritable}">
+                <Button Classes="wide" Content="Update settings" Click="OnUpdatePreset" HorizontalContentAlignment="Center" ToolTip.Tip="Replace the selected preset with the current control values" />
+                <Button Grid.Column="2" Classes="wide" Content="Remove selected" Click="OnRemovePreset" HorizontalContentAlignment="Center" />
+              </Grid>
+              <Button Classes="wide" Content="Import JSON (merge)" Click="OnImportPresets" IsEnabled="{Binding LibraryWritable}" HorizontalContentAlignment="Center" />
+              <Grid ColumnDefinitions="*,6,*" IsEnabled="{Binding LibraryWritable}">
+                <Button Classes="wide" Content="Export selected" Click="OnExportPreset" HorizontalContentAlignment="Center" />
+                <Button Grid.Column="2" Classes="wide" Content="Export all" Click="OnExportLibrary" HorizontalContentAlignment="Center" />
+              </Grid>
+              <TextBlock Text="{Binding LibraryStatus}" TextWrapping="Wrap" FontSize="11" Foreground="#8A8274" />
+            </StackPanel>
+          </Expander>
+
+          <TextBlock Classes="section" Text="VIEW" />
+          <ComboBox ItemsSource="{Binding Views}" SelectedIndex="{Binding ViewIndex, Mode=TwoWay}" />
+          <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+            <TextBlock Classes="label" Text="Rotation" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding Azimuth, StringFormat={}{0:0}°}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="360" Value="{Binding Azimuth, Mode=TwoWay}" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="Growth stage" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding Growth, StringFormat={}{0:0%}}" />
+          </Grid>
+          <Slider Minimum="0.05" Maximum="1" Value="{Binding Growth, Mode=TwoWay}"
+                  ToolTip.Tip="Young plant to adult. Trees and shrubs regrow along their skeleton; other elements are scaled." />
+          <CheckBox Content="Dimensions, scale bar, north" IsChecked="{Binding Dimensions, Mode=TwoWay}" />
+
+          <TextBlock Classes="section" Text="FORM" />
+          <TextBlock IsVisible="{Binding IsBotanical}" Text="Individual botanical organs · closed visible contours · uniform growth scaling" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowLegacyForm}">
+            <TextBlock Classes="label" Text="Clear trunk" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding ClearTrunk, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="1" Value="{Binding ClearTrunk, Mode=TwoWay}" IsVisible="{Binding ShowLegacyForm}"
+                  ToolTip.Tip="Height of the bare trunk under the crown (palms: length of the trunk)" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="Crown width" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding CrownWidth, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="1" Value="{Binding CrownWidth, Mode=TwoWay}" />
+          <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowLegacyForm}">
+            <TextBlock Classes="label" Text="Wood thickness" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding WoodThickness, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="1" Value="{Binding WoodThickness, Mode=TwoWay}" IsVisible="{Binding ShowLegacyForm}"
+                  ToolTip.Tip="Thickness of the trunk and branches" />
+          <StackPanel IsVisible="{Binding IsPlant}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowFoliageControl}">
+              <TextBlock Classes="label" Text="Foliage" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding Foliage, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="1" Value="{Binding Foliage, Mode=TwoWay}" IsVisible="{Binding ShowFoliageControl}"
+                    ToolTip.Tip="Low: airy crown showing its limbs. High: full crown" />
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowLegacyForm}">
+              <TextBlock Classes="label" Text="Mass size" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding MassSize, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="1" Value="{Binding MassSize, Mode=TwoWay}" IsVisible="{Binding ShowLegacyForm}"
+                    ToolTip.Tip="Size of the foliage masses: few big masses or many small ones" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowIrregularityControl}">
+            <TextBlock Classes="label" Text="Irregularity" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding Irregularity, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="1" Value="{Binding Irregularity, Mode=TwoWay}" IsVisible="{Binding ShowIrregularityControl}"
+                  ToolTip.Tip="0 = textbook specimen, 1 = asymmetric, leaning, forked, wind-swept individuals" />
+          <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowBranchControl}">
+            <TextBlock Classes="label" Text="Branch density" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding BranchDensity, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="1" Value="{Binding BranchDensity, Mode=TwoWay}" IsVisible="{Binding ShowBranchControl}"
+                  ToolTip.Tip="Number of branches (conifers: tiers, palms: fronds)" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="Height" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding HeightScale, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0.5" Maximum="1.6" Value="{Binding HeightScale, Mode=TwoWay}" />
+          <StackPanel IsVisible="{Binding IsPlant}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowLeafSizeControl}">
+              <TextBlock Classes="label" Text="Leaf texture size" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding LeafSizeScale, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0.5" Maximum="2" Value="{Binding LeafSizeScale, Mode=TwoWay}" IsVisible="{Binding ShowLeafSizeControl}"
+                    ToolTip.Tip="Size of the scallops, needles, leaflets and texture marks" />
+            <CheckBox IsVisible="{Binding ShowLegacyPlantOptions}" Content="Leafless (winter)" IsChecked="{Binding Leafless, Mode=TwoWay}" />
+            <CheckBox IsVisible="{Binding ShowLegacyPlantOptions}" Content="Flowers / plumes" IsChecked="{Binding Flowers, Mode=TwoWay}" />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsRock}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Rock roughness" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding Roughness, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="1" Value="{Binding Roughness, Mode=TwoWay}" />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsComposition}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Shrubs and rocks around" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding Companions}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="14" TickFrequency="1" IsSnapToTickEnabled="True"
+                    Value="{Binding Companions, Mode=TwoWay}" />
+          </StackPanel>
+
+          <TextBlock Classes="section" Text="SEASON" IsVisible="{Binding ShowLegacyForm}" />
+          <ComboBox IsVisible="{Binding ShowLegacyForm}" ItemsSource="{Binding Seasons}" SelectedIndex="{Binding SeasonIndex, Mode=TwoWay}"
+                    ToolTip.Tip="Deciduous plants only: blossoms in spring, falling leaves in autumn, bare in winter" />
+
+          <TextBlock Classes="section" Text="DRAWING" />
+          <ComboBox ItemsSource="{Binding HatchStyles}" SelectedIndex="{Binding HatchStyleIndex, Mode=TwoWay}" />
+          <ComboBox ItemsSource="{Binding LightModes}" SelectedIndex="{Binding LightingIndex, Mode=TwoWay}" />
+          <CheckBox Content="Shading" IsChecked="{Binding Shading, Mode=TwoWay}" />
+          <CheckBox Content="Solid fills in the deepest shadows" IsChecked="{Binding ShadowFills, Mode=TwoWay}"
+                    ToolTip.Tip="Ink fills (screen, PNG, SVG). Not for pen plotters; the DXF keeps the hatching only." />
+          <StackPanel IsVisible="{Binding ShadowFills}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Fill threshold" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding FillThreshold, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0.6" Maximum="0.97" Value="{Binding FillThreshold, Mode=TwoWay}"
+                    ToolTip.Tip="Lower values fill more of the shadow" />
+          </StackPanel>
+          <CheckBox Content="Sheet: plan under the elevation" IsChecked="{Binding StackedSheet, Mode=TwoWay}" />
+          <CheckBox Content="Cast shadows (plan, axonometric)" IsChecked="{Binding Shadows, Mode=TwoWay}" />
+          <CheckBox Content="Ground line (elevation)" IsChecked="{Binding ShowGround, Mode=TwoWay}" />
+          <TextBlock Classes="label" Text="Outline style" IsVisible="{Binding ShowLegacyForm}" />
+          <ComboBox IsVisible="{Binding ShowLegacyForm}" ItemsSource="{Binding OutlineStyles}" SelectedIndex="{Binding OutlineStyleIndex, Mode=TwoWay}"
+                    ToolTip.Tip="Continuous silhouette protects the exterior; Closed outlines disables lost edges; Artistic lost edges retains the original style." />
+          <StackPanel IsVisible="{Binding ShowLegacyForm}" IsEnabled="{Binding HasLostEdges}" Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="label" Text="Lost edges intensity" />
+              <TextBlock Grid.Column="1" Classes="value" Text="{Binding LostEdges, StringFormat={}{0:0.00}}" />
+            </Grid>
+            <Slider Minimum="0" Maximum="1" Value="{Binding LostEdges, Mode=TwoWay}"
+                    ToolTip.Tip="In Continuous silhouette, only internal foliage contours may be interrupted." />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="Hatch density" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding HatchDensity, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0.4" Maximum="2" Value="{Binding HatchDensity, Mode=TwoWay}" />
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="label" Text="Texture marks" />
+            <TextBlock Grid.Column="1" Classes="value" Text="{Binding TextureDensity, StringFormat={}{0:0.00}}" />
+          </Grid>
+          <Slider Minimum="0" Maximum="2" Value="{Binding TextureDensity, Mode=TwoWay}" />
+          <Button Classes="wide" Content="Reset sliders" Command="{Binding ResetCommand}"
+                  HorizontalContentAlignment="Center" />
+
+          <TextBlock Classes="section" Text="EXPORT" />
+          <ComboBox ItemsSource="{Binding ExportProfileNames}" SelectedIndex="{Binding ExportProfileIndex, Mode=TwoWay}" />
+          <TextBlock Classes="label" Text="SVG paper / print scale" />
+          <Grid ColumnDefinitions="*,6,*">
+            <ComboBox ItemsSource="{Binding ExportPaperNames}" SelectedIndex="{Binding ExportPaperIndex, Mode=TwoWay}" />
+            <ComboBox Grid.Column="2" ItemsSource="{Binding ExportScaleNames}" SelectedIndex="{Binding ExportScaleIndex, Mode=TwoWay}" />
+          </Grid>
+          <Grid ColumnDefinitions="*,6,*,6,*">
+            <Button Grid.Column="0" Classes="wide" Content="SVG" Click="OnExportSvg" HorizontalContentAlignment="Center" />
+            <Button Grid.Column="2" Classes="wide" Content="DXF" Click="OnExportDxf" HorizontalContentAlignment="Center" />
+            <Button Grid.Column="4" Classes="wide" Content="PNG" Click="OnExportPng" HorizontalContentAlignment="Center" />
+          </Grid>
+          <TextBlock Text="Profiles affect SVG/DXF only. DXF: real scale in metres. PNG: current preview (A4 landscape)."
+                     TextWrapping="Wrap" FontSize="11" Foreground="#8A8274" />
+          <TextBlock Text="{Binding ExportStatus}" TextWrapping="Wrap" FontSize="11" Foreground="#8A8274" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- ================= plate ================= -->
+    <Grid Grid.Column="1" RowDefinitions="*,Auto">
+      <Border Margin="18,18,18,8" Background="#F6F2E8" BoxShadow="0 2 14 0 #22000000" CornerRadius="2">
+        <c:PlateCanvas x:Name="PlateView" Plate="{Binding CurrentPlate}" Progress="{Binding Progress}" />
+      </Border>
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" VerticalAlignment="Top"
+                   Margin="18,18,18,0" Height="3" MinHeight="3" />
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,30,32,0">
+        <Button Content="{Binding GrowLabel}" Command="{Binding GrowCommand}" ToolTip.Tip="Animate the growth of the plant (space colonization)" />
+        <Button Content="{Binding PlayLabel}" Command="{Binding PlayCommand}" ToolTip.Tip="Replay the drawing stroke by stroke" />
+        <Button Content="Fit" Click="OnResetView" ToolTip.Tip="Reset zoom (or double-click the drawing)" />
+      </StackPanel>
+      <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#8A8274"
+                 HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="30,0,0,16" />
+
+      <!-- latest plates -->
+      <Border Grid.Row="1" Background="#F8F6F1" BorderBrush="#DDD6C8" BorderThickness="0,1,0,0" Padding="12,8">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="6,0,0,6">
+            <TextBlock Text="LATEST PLATES" FontSize="11" FontWeight="SemiBold" Foreground="#8A8274" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="Clear" Command="{Binding ClearHistoryCommand}" FontSize="11" Padding="8,2" />
+          </Grid>
+          <ListBox ItemsSource="{Binding History}" SelectedItem="{Binding SelectedHistory, Mode=TwoWay}"
+                   Background="Transparent" Height="150"
+                   ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlateThumbnail">
+                <StackPanel Width="150" Spacing="2">
+                  <Border Height="100" CornerRadius="2" ClipToBounds="True">
+                    <c:PlateCanvas Plate="{Binding Plate}" ShowTitle="False" Interactive="False" IsHitTestVisible="False" />
+                  </Border>
+                  <TextBlock Text="{Binding Label}" FontSize="11" FontStyle="Italic" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Kind}" FontSize="10" Foreground="#8A8274" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

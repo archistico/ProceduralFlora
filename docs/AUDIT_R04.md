@@ -1,0 +1,6 @@
+# Audit R04
+
+- Baseline R03: 77/77 voci SHA-256 verificate all'estrazione. Test e resa estetica R03 confermati dall'utente, senza TRX allegato.
+- 4/42 file sorgente modificati: `Geometry/Clip.cs`, `Geometry/BoundaryGeometry.cs`, `Rendering/Drawing.cs`, `Export/DxfExporter.cs` (tutti nel Core). Restanti 38/42 identici byte per byte, inclusi tutti i generatori, interfaccia e CLI. I sei file del progetto test preesistenti e i 12 asset grafici/esempi sono identici. Nessun file originale rimosso. 7/7 file XML (progetti, AXAML, props) analizzati con successo. Nessuna modifica delle dipendenze.
+- Due file di test nuovi: 22 casi clipping + 8 DXF; 109 cumulativi attesi. Oracoli geometrici indipendenti: 13/13 coppie di lunghezze attese verificate con Shapely/GEOS (tangenza, attraversamento vertici, due bordi coincidenti, quattro casi estremi, concavità, duplicati, giunzione anello, quasi parallelismo, intervallo piccolo). È una verifica degli attesi, non dell'esecuzione dell'implementazione C#. Shapely non è una dipendenza del progetto.
+- SDK .NET e PowerShell non disponibili qui. Build, xUnit, esecuzione script, confronto grafico R03/R04, misure prestazionali e apertura DXF in CAD pendenti. Nessuna pretesa di identità grafica bit a bit. Vedere `PIANO_R04.md` per limiti numerici, tratti coincidenti, semplificazione e chiusura DXF.

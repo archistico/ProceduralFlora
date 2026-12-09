@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>ProceduralFlora</RootNamespace>
+    <Description>Procedural line drawings of trees, shrubs and rocks (no external dependencies).</Description>
+  </PropertyGroup>
+</Project>

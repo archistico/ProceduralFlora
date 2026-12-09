@@ -1,0 +1,90 @@
+# Changelog
+
+## R14 — 2026-12-09
+
+- Pre-validation only: strict TRX counter gate, per-run transcript and package-version inventory, incremental gallery CSV and final status; additional XML contracts for internal geometry records and small helpers. No executable C# or xUnit changes, 303 expected cases. PowerShell/.NET execution pending. Post-validation stabilization moves to R15.
+
+## R13 — 2026-12-09
+
+- Documentation-only consolidation: XML contracts for palm generation, spatial hash, shadows, annotations, hatching and view-model bindings. Static geometric audit G01–G07 and consolidated local gate. No executable source or test changes; 303 expected cases, cumulative execution pending. R14 reserved for post-validation stabilization.
+
+## R12 — 2026-12-09
+
+- Share lexical export path validation across desktop and CLI; reject duplicate SVG/DXF targets and active data files. Reject incomplete or duplicate-key version-one history snapshots; validate legacy entries before applying the existing display cap. Preserve the history schema and legacy defaults.
+- Extend XML documentation for the preview control, MVVM commands, startup, vector operators and preflight tests. Fourteen new regression cases (303 expected); R05–R12 cumulative validation pending. No new dependencies or generator changes.
+
+## R11 — 2026-12-09
+
+- Harden DXF group-value text and SVG XML escaping; bound history reads/writes; protect active data paths and handle desktop export overwrite/error cases. Perimeter-only plotter grid traversal with identical visitation order.
+- Extend XML documentation; add optional compiler XML audit and 37-configuration gallery with structural checks, hashes and timing logs. Seven new regression cases (289 expected); R05–R11 cumulative validation pending. No botanical morphology changes.
+
+## R10 — 2026-12-09
+
+- Four individual-organ botanical families: fern, flowering herb, agave and cactus; two explicit variants each. Three-dimensional organ geometry, protected projected outlines, vector details, shading and ground shadows. Existing enum ordinals and composition sampling preserved.
+- Factory, CLI help, desktop family filters and context-sensitive form controls; no new dependencies or persistence schema. XML documentation, 45 explicit new test cases and four additional existing AllTypes rows (282 expected). R05–R10 cumulative build and visual validation pending.
+
+## R09 — 2026-12-09
+
+- Shared export-only Custom, CAD, Plotter, Illustration and ArchitecturalPlate policies, ISO SVG page sizes, optional fixed print scale with overflow rejection, scale caption and per-pen plotter sorting. DXF remains real-scale R12; PNG unchanged.
+- CLI, batch, desktop export controls and snapshot-based asynchronous vector export, independent of history/presets. Cooperative cancellation during serialization.
+- XML documentation extended; 29 new xUnit cases (233 expected), comparison script and Custom/R08 hash gate. R05–R09 cumulative build, test, rendering and UI validation pending. No morphology changes.
+
+## R08 — 2026-12-09
+
+- Permanent named preset library with independent GUIDs, favorites, family filters, explicit save/load/update/rename/remove and a collapsible desktop panel.
+- Version-one portable JSON, complete field validation, bounded imports, merge without overwriting existing IDs, selected/all export, independent on-disk file and temporary-file replacement.
+- Extended XML documentation; 27 additional xUnit cases (204 expected). R05–R08 cumulative build, test and UI validation pending. No changes to geometry or rendering algorithms.
+
+## R07 — 2026-12-09
+
+- Latest-request-wins coordinator preserves pending geometry invalidation across drawing-only requests; cancellation checkpoints in Core and guarded UI commits. Foreground workers serialized, growth/series parallelism capped at two.
+- Versioned history stores generation, camera and drawing settings; legacy read, atomic replacement, update existing slots, pending-thumbnail guard, clear/close cancellation. No new layout or generator morphology.
+- Extended XML documentation; 25 additional cases (177 expected), R05–R07 cumulative validation pending.
+
+## R06 — 2026-12-09
+
+- R05 collaudo differito su richiesta utente; R04 ultima baseline con test confermati.
+- Organic foliage for three shrub families, smaller leaf marks and varied proportions. Weathered asymmetric rock hulls, protected projected outlines, secondary fractures and continuous per-facet strata.
+- XML documentation standard and first tranche across Core and App; no executable UI changes.
+- 19 additional xUnit cases (152 expected); one R05 activation assertion revised for shrub support. Cumulative build/tests, visual and performance checks pending.
+
+## R05 — 2026-12-09
+
+- R04 test ok secondo conferma utente (109 previsti).
+- Fit of broadleaf foliage from branch-tip groups: oriented ellipsoidal frames, asymmetric lobes, hierarchical size, varied leaf fringe, internal detail and projected shading. Skeleton and R02/R04 geometry engine retained.
+- New form enabled only for broadleaf factory; conifer R03 preserved. Broadleaf seed morphology changes across R04/R05; compositions containing broadleaf trees may change.
+- 24 new xUnit cases (133 expected), added comparison script and optional unchanged-family export hash gate. Build, tests, visual and performance checks pending.
+
+## R04 — 2026-12-09
+
+- R03 tests and conifer appearance approved by user.
+- Share interval-based clipping between ordinary strokes and classified foliage boundaries; resolve tangencies, collinear overlap, repeated vertices, near-parallel crossings and closed-path seam.
+- DXF R12 exports explicit closed paths with group 70 bit 1, omitting duplicate closing vertex; retain real gaps and increase coordinate precision to nine decimals in metres.
+- 30 new xUnit cases, 109 expected cumulatively. Added R03/R04 comparison script. No generator, UI or dependency changes. Local build, tests, visual and performance checks pending.
+
+## R03 — 2026-12-09
+
+- R02 tests all passed according to user confirmation. Prioritize conifer morphology after user visual feedback.
+- Replace ring tiers with curved 3D radial branches, lobed sprays, finer needles and visible supporting wood where exposed. All outline modes retained; other generators unchanged.
+- Add 16 xUnit cases (79 expected total) and a reproducible R02/R03 comparison script. R03 tests and visual approval subsequently confirmed by user.
+- Reorder roadmap: robustness/DXF R04, broadleaf crowns R05. Conifer seed geometry intentionally changes across R02/R03.
+
+## R02 — 2026-12-09
+
+- Implemented ContinuousSilhouette (default), ClosedOutlines and ArtisticLostEdges in Core/App/CLI.
+- Exact-edge foliage union boundary classification and robust occlusion for classified strokes only; no convex hull or rasterization.
+- Added 27 cases (63 expected overall), updated validation and three-style comparison script.
+- Original examples, generation settings and dependencies retained; build, xUnit, visual and performance validation pending.
+
+## R01A — 2026-12-09
+
+- Corretti due avvisi xUnit2031 usando Assert.Single con predicato; stessi criteri di verifica e 36 casi previsti.
+- Build R01 riuscita sul PC utente (2 avvisi, nessun errore); esito test non comunicato. R01A da ricompilare e collaudare.
+
+## R01 — 2026-12-09
+
+- Aggiunta suite xUnit con 36 casi previsti, integrata nella soluzione.
+- Aggiunti script PowerShell per integrità, build, test e confronti grafici originali.
+- Definita roadmap e specifica della modalità Continuous Silhouette.
+- Conservati integralmente i sorgenti applicativi e gli asset originali.
+- Collaudo .NET e visuale pendente; nessuna modifica al rendering o alle dipendenze Avalonia.

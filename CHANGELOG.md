@@ -1,5 +1,15 @@
 # Changelog
 
+## R20 — 2026-12-10
+
+- R19 tests passed per user confirmation (322 expected; TRX not supplied).
+- Add ArchitecturalOutline: complete-link world-space grouping of organic foliage and omission of same-group visible internal seams; preserve occluders, depths, silhouettes and morphology. No tonal shading, sparse adjustable texture, UI/CLI/gallery integration. 12 new Fact, 334 expected; R20 execution pending.
+
+## R19 — 2026-12-10
+
+- Add independent drawing-style selection (BotanicalDetailed default, experimental DepthStudy), shared shadow contrast curve and classified internal-boundary pen category. Preserve morphology, existing occlusion and generator code. Older snapshots default to BotanicalDetailed; CLI/UI/export profiles share style selection.
+- Add 11 xUnit cases (322 expected), gallery style parameter and depth/realism design contract. Static checks only; R14 corrected B remains the last executed gate.
+
 ## R18 — 2026-12-10
 
 - Replace R17 approximate scale figure with the exact polygon rings from the supplied SVG (one exterior, two apertures). Calibrate raised-hand height to 2.26 m; ground, black fill, bounds, sheet placement, PNG/SVG and DXF contours. Preserve old v1 histories and presets lacking ShowScaleFigure (defaults off). Plotter omits the figure.

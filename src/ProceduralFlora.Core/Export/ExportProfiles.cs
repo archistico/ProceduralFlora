@@ -77,6 +77,7 @@ public static class ExportProfiles
         if (scaleDenominator is double denominator && (!double.IsFinite(denominator) || denominator <= 0))
             throw new ArgumentOutOfRangeException(nameof(scaleDenominator));
         var options = source.Options;
+        DrawingStyles.Validate(options.DrawingStyle);
         var view = source.View;
         var svg = new SvgOptions();
         bool title = true;

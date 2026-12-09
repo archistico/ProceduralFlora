@@ -18,6 +18,14 @@ Every drawing is pure vector: polylines with hidden-line removal, ready for scre
 
 ![growth](docs/growth.gif)
 
+## R20 - architectural outline
+
+`ArchitecturalOutline` groups nearby organic foliage masses in world space while preserving their individual projected polygons, depth keys and occluders. Only the internal seam against the immediately visible rear member of the same group is omitted. Continuous silhouette, no tonal shading or cast shadows, 45% of the requested texture density, retained structural detail. Independent organs and non-organic families are not grouped. Use `--drawingstyle ArchitecturalOutline` or select it in DRAWING. R19 tests passed per user confirmation; 334 cumulative tests expected in R20. See [R20 audit](docs/AUDIT_R20.md).
+
+## R19 - drawing-style foundation and depth study
+
+`BotanicalDetailed` remains the default. The opt-in `DepthStudy` preserves generated geometry and explicitly distinguishes visible internal foliage borders from silhouettes (SVG 0.28 vs 0.35 mm), and strengthens partial shadows computed in world/light space. It does not impose a depth-based darkening, merge masses or suppress fine texture. Preview, SVG, DXF and PNG use the shared semantic stroke policy; Plotter may override pen widths and CAD may disable shading. History and presets read older snapshots as BotanicalDetailed. `--drawingstyle DepthStudy` selects the experimental style; `tools/review-gallery.ps1 -DrawingStyle DepthStudy` creates its comparison gallery. See [R19 audit](docs/AUDIT_R19.md) and [style contracts](docs/DRAWING_STYLES.md). 322 expected test cases; tests passed per user confirmation, visual validation pending.
+
 ## R18 - accurate Modulor and architectural style study
 
 The optional elevation figure now preserves the supplied SVG silhouette and its two holes at real scale (2.26 m to the raised hand). Preview/PNG and SVG use black; DXF exports its three closed contours. The Plotter profile omits it. Pre-R17 presets/history remain readable. See [R18 audit](docs/AUDIT_R18.md) and [architectural drawing style study](docs/DRAWING_STYLES.md). 311 expected test cases; runtime and visual validation pending.

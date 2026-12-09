@@ -136,6 +136,8 @@ public enum OutlineStyle
 /// <summary>Immutable drawing controls captured before paper-scale and camera-specific lighting adjustments.</summary>
 public sealed record RenderOptions
 {
+    /// <summary>Graphical interpretation of the generated geometry; defaults to the original botanical style.</summary>
+    public DrawingStyle DrawingStyle { get; init; } = DrawingStyle.BotanicalDetailed;
     /// <summary>Arrangement of the elevation and plan when rendering a sheet.</summary>
     public SheetLayout Layout { get; init; } = SheetLayout.SideBySide;
     /// <summary>Direction the light travels (from the sun towards the ground). Used as is in <see cref="LightMode.Sun"/>.</summary>
@@ -146,7 +148,7 @@ public sealed record RenderOptions
     public HatchStyle Hatch { get; init; } = HatchStyle.Dashed;
     /// <summary>Screen angle of the dashed hatching (radians, y down): -45° draws "/" lines.</summary>
     public double HatchAngle { get; init; } = -Math.PI / 4;
-    /// <summary>Solid ink fills in the darkest shadow zones (not plotter friendly: off by default).</summary>
+    /// <summary>Solid neutral-grey fills in the darkest shadow zones (not plotter friendly: off by default).</summary>
     public bool ShadowFills { get; init; }
     /// <summary>Tone above which a zone is filled when <see cref="ShadowFills"/> is on (0..1, lower fills more).</summary>
     public double FillThreshold { get; init; } = 0.84;
@@ -226,7 +228,8 @@ public sealed class RenderContext
     /// <param name="element">Owner of the sampling point.</param>
     /// <param name="index">Owner sub-element identifier to exclude self-shadowing.</param>
     /// <returns>Shadow strength, or zero when no caster registry is present.</returns>
-    public double ShadowAt(Vec3 p, object element, int index) => Casters?.Shadow(p, element, index) ?? 0;
+    public double ShadowAt(Vec3 p, object element, int index) =>
+        DrawingStyles.ShadowStrength(Options.DrawingStyle, Casters?.Shadow(p, element, index) ?? 0);
 
     /// <summary>World direction of a screen-space vector (screen y points down).</summary>
     /// <param name="d">Screen-space offset with Y increasing downward.</param>

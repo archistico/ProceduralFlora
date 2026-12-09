@@ -190,12 +190,15 @@
                     ToolTip.Tip="Deciduous plants only: blossoms in spring, falling leaves in autumn, bare in winter" />
 
           <TextBlock Classes="section" Text="DRAWING" />
-          <ComboBox ItemsSource="{Binding HatchStyles}" SelectedIndex="{Binding HatchStyleIndex, Mode=TwoWay}" />
+          <TextBlock Classes="label" Text="Drawing style" />
+          <ComboBox ItemsSource="{Binding DrawingStyleNames}" SelectedIndex="{Binding DrawingStyleIndex, Mode=TwoWay}"
+                    ToolTip.Tip="Depth study enhances computed shadows. Architectural outline joins nearby organic masses, keeps silhouettes and sparse fine detail, and suppresses shading." />
+          <ComboBox ItemsSource="{Binding HatchStyles}" IsEnabled="{Binding UsesManualTonalControls}" SelectedIndex="{Binding HatchStyleIndex, Mode=TwoWay}" />
           <ComboBox ItemsSource="{Binding LightModes}" SelectedIndex="{Binding LightingIndex, Mode=TwoWay}" />
-          <CheckBox Content="Shading" IsChecked="{Binding Shading, Mode=TwoWay}" />
-          <CheckBox Content="Solid fills in the deepest shadows" IsChecked="{Binding ShadowFills, Mode=TwoWay}"
-                    ToolTip.Tip="Ink fills (screen, PNG, SVG). Not for pen plotters; the DXF keeps the hatching only." />
-          <StackPanel IsVisible="{Binding ShadowFills}" Spacing="6">
+          <CheckBox Content="Shading" IsEnabled="{Binding UsesManualTonalControls}" IsChecked="{Binding Shading, Mode=TwoWay}" />
+          <CheckBox Content="Solid fills in the deepest shadows" IsEnabled="{Binding UsesManualTonalControls}" IsChecked="{Binding ShadowFills, Mode=TwoWay}"
+                    ToolTip.Tip="Neutral grey fills (screen, PNG, SVG). Not for pen plotters; the DXF keeps the hatching only." />
+          <StackPanel IsVisible="{Binding ShadowFills}" IsEnabled="{Binding UsesManualTonalControls}" Spacing="6">
             <Grid ColumnDefinitions="*,Auto">
               <TextBlock Classes="label" Text="Fill threshold" />
               <TextBlock Grid.Column="1" Classes="value" Text="{Binding FillThreshold, StringFormat={}{0:0.00}}" />
@@ -204,10 +207,10 @@
                     ToolTip.Tip="Lower values fill more of the shadow" />
           </StackPanel>
           <CheckBox Content="Sheet: plan under the elevation" IsChecked="{Binding StackedSheet, Mode=TwoWay}" />
-          <CheckBox Content="Cast shadows (plan, axonometric)" IsChecked="{Binding Shadows, Mode=TwoWay}" />
+          <CheckBox Content="Cast shadows (plan, axonometric)" IsEnabled="{Binding UsesManualTonalControls}" IsChecked="{Binding Shadows, Mode=TwoWay}" />
           <CheckBox Content="Ground line (elevation)" IsChecked="{Binding ShowGround, Mode=TwoWay}" />
           <TextBlock Classes="label" Text="Outline style" IsVisible="{Binding ShowLegacyForm}" />
-          <ComboBox IsVisible="{Binding ShowLegacyForm}" ItemsSource="{Binding OutlineStyles}" SelectedIndex="{Binding OutlineStyleIndex, Mode=TwoWay}"
+          <ComboBox IsVisible="{Binding ShowLegacyForm}" ItemsSource="{Binding OutlineStyles}" IsEnabled="{Binding UsesManualTonalControls}" SelectedIndex="{Binding OutlineStyleIndex, Mode=TwoWay}"
                     ToolTip.Tip="Continuous silhouette protects the exterior; Closed outlines disables lost edges; Artistic lost edges retains the original style." />
           <StackPanel IsVisible="{Binding ShowLegacyForm}" IsEnabled="{Binding HasLostEdges}" Spacing="6">
             <Grid ColumnDefinitions="*,Auto">
@@ -221,12 +224,12 @@
             <TextBlock Classes="label" Text="Hatch density" />
             <TextBlock Grid.Column="1" Classes="value" Text="{Binding HatchDensity, StringFormat={}{0:0.00}}" />
           </Grid>
-          <Slider Minimum="0.4" Maximum="2" Value="{Binding HatchDensity, Mode=TwoWay}" />
+          <Slider Minimum="0.4" Maximum="2" Value="{Binding HatchDensity, Mode=TwoWay}" IsEnabled="{Binding UsesManualTonalControls}" />
           <Grid ColumnDefinitions="*,Auto">
             <TextBlock Classes="label" Text="Texture marks" />
             <TextBlock Grid.Column="1" Classes="value" Text="{Binding TextureDensity, StringFormat={}{0:0.00}}" />
           </Grid>
-          <Slider Minimum="0" Maximum="2" Value="{Binding TextureDensity, Mode=TwoWay}" />
+          <Slider Minimum="0" Maximum="2" Value="{Binding TextureDensity, Mode=TwoWay}" ToolTip.Tip="Architectural outline uses 45% of this requested density; structural marks and individual organs remain." />
           <Button Classes="wide" Content="Reset sliders" Command="{Binding ResetCommand}"
                   HorizontalContentAlignment="Center" />
 

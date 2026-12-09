@@ -30,6 +30,7 @@ public static class DxfExporter
         [StrokeKind.Shadow] = 252,
         [StrokeKind.Ground] = 7,
         [StrokeKind.Annotation] = 140,
+        [StrokeKind.InternalOutline] = 7,
     };
 
     /// <summary>Maps a stroke kind to its DXF layer name.</summary>
@@ -61,7 +62,9 @@ public static class DxfExporter
         Pair(0, "TABLE"); Pair(2, "LTYPE"); Pair(70, "1");
         Pair(0, "LTYPE"); Pair(2, "CONTINUOUS"); Pair(70, "0"); Pair(3, "Solid line"); Pair(72, "65"); Pair(73, "0"); Pair(40, "0.0");
         Pair(0, "ENDTAB");
-        var kinds = Enum.GetValues<StrokeKind>();
+        // Preserve the original DXF layer table when the optional architectural pen is not used.
+        var kinds = Enum.GetValues<StrokeKind>().Where(kind => kind != StrokeKind.InternalOutline ||
+            plate.Strokes.Any(s => s.Kind == StrokeKind.InternalOutline)).ToArray();
         Pair(0, "TABLE"); Pair(2, "LAYER"); Pair(70, (kinds.Length + 1).ToString(CultureInfo.InvariantCulture));
         foreach (var kind in kinds)
         {

@@ -29,8 +29,9 @@ public static class FoliageOutlines
     /// <param name="noise">Coherent noise field.</param>
     /// <param name="frequency">Noise sampling frequency.</param>
     /// <param name="minLength">Minimum artistic fragment length in drawing units.</param>
+    /// <param name="volume">Optional world-space proximity proxy for architectural grouping.</param>
     public static void Add(DepthItem item, Polygon polygon, RenderOptions options, Vec2 center,
-        Vec2 towardLight, double amount, Func<Vec2, double>? tone, Perlin noise, double frequency, double minLength)
+        Vec2 towardLight, double amount, Func<Vec2, double>? tone, Perlin noise, double frequency, double minLength, FoliageVolume? volume = null)
     {
         if (options.OutlineStyle != OutlineStyle.ContinuousSilhouette)
         {
@@ -40,6 +41,7 @@ public static class FoliageOutlines
             return;
         }
         item.FoliageBoundary = polygon;
+        item.FoliageVolume = options.DrawingStyle == DrawingStyle.ArchitecturalOutline ? volume : null;
         item.FoliageKeep = Shapes.OutlinePredicate(center, towardLight, amount, tone, noise, frequency);
         item.FoliageMinLength = amount <= 0 ? 0 : minLength;
     }
@@ -49,11 +51,17 @@ public static class FoliageOutlines
     /// <param name="items">Projected depth items belonging to that element; modified in place.</param>
     public static void Resolve(IEnumerable<DepthItem> items)
     {
-        var sources = items.Select((item, index) => (item, index))
+        var original = items.ToArray();
+        var sources = original.Select((item, index) => (item, index))
             .Where(x => x.item.FoliageBoundary is { Count: >= 3 })
             .Select(x => new Source(x.item, x.item.FoliageBoundary!, x.index,
                 Math.Sign(x.item.FoliageBoundary!.SignedArea())))
             .OrderBy(x => x.Item.Depth).ThenBy(x => x.Order).ToArray();
+
+        // Group in original generator order, not the camera-sorted source order. Skip the work for legacy styles.
+        var groups = sources.Any(source => source.Item.FoliageVolume.HasValue)
+            ? FoliageVolume.Group(original.Select(item => item.FoliageBoundary is { Count: >= 3 }
+                ? item.FoliageVolume : null).ToArray()) : null;
 
         for (int i = 0; i < sources.Length; i++)
         {
@@ -78,21 +86,28 @@ public static class FoliageOutlines
                 {
                     var mid = Vec2.Lerp(p, q, 0.5);
                     bool external = true, hidden = false;
+                    int rear = -1; // nearest covering rear source, not a group-average depth
                     foreach (var (other, j) in neighbors)
                     {
                         if (BoundaryGeometry.TryBoundaryDirection(other.Polygon, mid, out var direction))
                         {
                             // Shared edge: the frontmost item owns it. Opposite-side interiors make it internal.
                             if (j > i) { hidden = true; break; }
-                            if ((direction.Perp * other.Winding).Dot(outward) > 0) external = false;
+                            if ((direction.Perp * other.Winding).Dot(outward) > 0) { external = false; rear = j; }
                         }
                         else if (other.Polygon.Contains(mid))
                         {
                             if (j > i) { hidden = true; break; }
                             external = false;
+                            rear = j;
                         }
                     }
                     if (hidden) { current = null; continue; }
+                    // Only the seam against the immediately visible rear mass can disappear.
+                    // Keep the actual polygons, occluders, silhouettes and depth ordering intact.
+                    if (groups is not null && !external && rear >= 0 && groups[source.Order] >= 0 &&
+                        groups[source.Order] == groups[sources[rear].Order])
+                    { current = null; continue; }
                     var role = external ? BoundaryRole.Silhouette : BoundaryRole.Internal;
                     if (current is null || current.Role != role || !BoundaryGeometry.Near(current.Points[^1], p))
                     {
@@ -135,6 +150,7 @@ public static class FoliageOutlines
                 strokes = Drawing.OccludeList(strokes, occ);
             source.Item.Strokes.InsertRange(0, strokes);
             source.Item.FoliageBoundary = null;
+            source.Item.FoliageVolume = null;
             source.Item.FoliageKeep = null;
             source.Item.FoliageLocalOccluders.Clear();
         }

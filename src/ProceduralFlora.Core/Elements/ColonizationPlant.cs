@@ -1020,7 +1020,10 @@ public sealed class ColonizationPlant : SceneElement
 
             // outline, left open on the bright side facing the light
             Func<Vec2, double>? toneFn = opt.Shading ? Tone : null;
-            FoliageOutlines.Add(item, poly, opt, c, light, opt.LostEdges, toneFn, _noise, 0.35 / Math.Max(0.5, s.LeafSize), s.LeafSize * 0.6);
+            FoliageVolume? volume = opt.DrawingStyle == DrawingStyle.ArchitecturalOutline && m.Form is not null
+                ? new FoliageVolume(c3, m.Radius * bloom * gs * m.Form.ShadowScale) : null;
+            FoliageOutlines.Add(item, poly, opt, c, light, opt.LostEdges, toneFn, _noise,
+                0.35 / Math.Max(0.5, s.LeafSize), s.LeafSize * 0.6, volume);
 
             // cauliflower: the lit edge of one or two front tufts inside the mass, so it does not read as a ball
             if (projection is not null && r > s.LeafSize * 2.2 && opt.TextureDensity > 0)

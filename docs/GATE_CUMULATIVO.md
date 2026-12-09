@@ -1,6 +1,6 @@
-# Gate cumulativo R18 — istruzioni operative
+# Gate cumulativo R20 — istruzioni operative
 
-Ultima baseline confermata: R14 corretta B (303/303 test, build e XML riusciti; galleria standard 37/37). R15 conserva tutti i sorgenti corretti e fissa Avalonia 11.3.23; modifica la raccolta dei log. R18 richiede nuovo collaudo; non è necessario installare le release intermedie.
+Ultima baseline automatizzata confermata dall’utente: R19 (322 casi attesi; TRX non ricevuto). Ultima evidenza TRX disponibile: R14 corretta B (303/303). R20 richiede nuovo collaudo; non è necessario installare le release intermedie.
 
 ## 1. Build, test, XML
 
@@ -10,7 +10,7 @@ Estrarre il pacchetto in una directory nuova. Dalla radice del progetto, con .NE
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1 -XmlDocumentation
 ```
 
-Ogni invocazione crea `artifacts/test-results/R18-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 311, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
+Ogni invocazione crea `artifacts/test-results/R20-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 334, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
 
 ## 2. Galleria
 
@@ -37,4 +37,8 @@ Usare tempi di CLI e `gallery.csv` solo come screening (includono avvio processo
 - Output di validate e TRX, anche in caso di fallimento; eventuale lista warning XML.
 - CSV e file della galleria che mostrano anomalie; screenshot della UI se necessario.
 - Per errori di persistenza usare dati sintetici o rimuovere dati personali.
-- Esito estetico separato dai test. Verificare il Modulor R18 (nero, due aperture, 2,26 m alla mano, interamente visibile). Non implementare nuovi stili prima della revisione del gate.
+- Esito estetico separato dai test. Verificare il Modulor R18 (nero, due aperture, 2,26 m alla mano, interamente visibile). Confrontare BotanicalDetailed e DepthStudy con la stessa geometria e gli stessi parametri; il nuovo stile è sperimentale. Prima di introdurre aggregazione delle masse, esaminare gate e confronto grafico.
+
+## Confronto R20
+
+Eseguire `tools/review-gallery.ps1 -DrawingStyle ArchitecturalOutline` e confrontare con `-DrawingStyle BotanicalDetailed` e `-DrawingStyle DepthStudy` a parità di vista, seed e scala fisica. Usare `-AllViews` per verificare le rotazioni/proiezioni; la galleria usa azimuth 31, provare 0/90/180 nella UI per verificare le sovrapposizioni.

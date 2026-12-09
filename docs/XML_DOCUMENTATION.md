@@ -31,3 +31,7 @@ R13: estesi i contratti privati delle palme, colonizzazione e indice spaziale, o
 R14: documentati i record interni di masse, fronde, palchi, ombre, contorni, hull, catene e piccoli metodi geometrici; aggiunti contratti a proprietà esposte. Nessuna modifica eseguibile. Copertura totale e binding del compilatore ancora da verificare.
 
 R15: acquisiti i commenti aggiunti dall’utente nella R14 corretta B, 1.172 blocchi XML sintatticamente ben formati (incremento +226). Build documentale R14 riuscita, ma diagnostiche non disponibili; nessuna dichiarazione di zero warning o copertura completa. R15 salva `build-xml.log` separato per individuare precisamente CS1591, errori di binding e altre diagnostiche.
+
+R19: documentati `DrawingStyle`, `DrawingStyles`, nuova categoria `StrokeKind.InternalOutline`, opzione di rendering, selettore desktop e test. La curva tonale non è un modello fisico; conservare espliciti dominio, precondizioni e limiti. Verifica sintattica statica, binding compilatore pendente.
+
+R20: contratti FoliageVolume (unità, proxy sferico, complete-link), opzione di stile e policy, registrazione dei proxy, UI e 12 nuovi test. Copertura non totale; compilazione XML pendente.

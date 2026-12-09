@@ -37,6 +37,7 @@ public static class PlatePainter
     public static double PenPixels(StrokeKind kind) => kind switch
     {
         StrokeKind.Outline => 1.15,
+        StrokeKind.InternalOutline => 0.92,
         StrokeKind.Ground => 1.3,
         StrokeKind.Detail => 0.85,
         StrokeKind.Hatch => 0.66,

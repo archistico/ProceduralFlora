@@ -1,10 +1,10 @@
 [CmdletBinding()]
-param([switch]$AllViews, [switch]$AllSeeds)
+param([switch]$AllViews, [switch]$AllSeeds, [ValidateSet("BotanicalDetailed", "DepthStudy", "ArchitecturalOutline")][string]$DrawingStyle = "BotanicalDetailed")
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj'
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $root "artifacts/gallery-r18-$stamp"
+$out = Join-Path $root "artifacts/gallery-r20-$DrawingStyle-$stamp"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 # One entry per explicit variant, plus Auto for families without an explicit variant.
 $families = [ordered]@{
@@ -48,7 +48,7 @@ foreach ($family in $families.Keys) {
                 $case = $name
                 $base = Join-Path $out $name
                 $watch = [Diagnostics.Stopwatch]::StartNew()
-                $messages = & dotnet run --project $project -c Release --no-build --no-restore -- --type $family --variant $variant --seed $seed --view $view --azimuth 31 --profile Custom --out "$base.svg" --dxf "$base.dxf" 2>&1
+                $messages = & dotnet run --project $project -c Release --no-build --no-restore -- --type $family --variant $variant --seed $seed --view $view --azimuth 31 --profile Custom --drawingstyle $DrawingStyle --out "$base.svg" --dxf "$base.dxf" 2>&1
                 $code = $LASTEXITCODE
                 $watch.Stop()
                 $messages | Out-File -LiteralPath "$base.log" -Encoding utf8
@@ -63,7 +63,7 @@ foreach ($family in $families.Keys) {
                     if (-not [int]::TryParse($dxf[$i], [ref]$group)) { throw "Invalid DXF group code: $name line $i" }
                 }
                 [pscustomobject]@{
-                    Family = $family; Variant = $variant; Seed = $seed; View = $view
+                    Family = $family; Variant = $variant; Seed = $seed; View = $view; DrawingStyle = $DrawingStyle
                     TotalMs = $watch.ElapsedMilliseconds
                     Svg = "$name.svg"; Dxf = "$name.dxf"
                     SvgSha256 = (Get-FileHash -LiteralPath "$base.svg" -Algorithm SHA256).Hash

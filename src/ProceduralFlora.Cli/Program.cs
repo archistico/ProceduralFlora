@@ -41,12 +41,13 @@ if (opts.ContainsKey("help"))
           --cleartrunk --crownwidth --wood --foliage --masssize --irregularity --branches
           --height/--leaf <scale>  height and leaf texture multipliers (default 1)
           --roughness <0..1>       rocks
+          --drawingstyle BotanicalDetailed|DepthStudy|ArchitecturalOutline  visual style (default BotanicalDetailed)
           --outline <style>        ContinuousSilhouette (default) | ClosedOutlines | ArtisticLostEdges
           --lost <0..1>            lost edges intensity (internal only by default; ignored in ClosedOutlines)
           --companions <n>         shrubs and rocks around the tree in a composition
           --season <Season>        Summer | Spring | Autumn | Winter (deciduous plants only)
           --leafless --flowers --noshadows --noshading --figure
-          --fills [--fillthreshold <0..1>]   solid ink in the darkest shadow zones (default threshold 0.84)
+          --fills [--fillthreshold <0..1>]   neutral-grey fills in the darkest shadow zones (default threshold 0.84)
           --hatch Dashed|Engraving  dashed single-direction hatching (STANDARD) or engraving cross hatching
           --light Drafting|Sun      45° light from the upper left in every view, or one physical sun
           --stacked                sheet with the plan under the elevation
@@ -90,6 +91,7 @@ var render = new RenderOptions
     Leafless = settings.Leafless,
     LostEdges = GetD("lost", 0.5),
     OutlineStyle = Enum.Parse<OutlineStyle>(Get("outline", "ContinuousSilhouette"), true),
+    DrawingStyle = Enum.Parse<DrawingStyle>(Get("drawingstyle", "BotanicalDetailed"), true),
     Dimensions = !opts.ContainsKey("nodims"),
     ShowScaleFigure = opts.ContainsKey("figure"),
     Growth = GetD("growth", 1),

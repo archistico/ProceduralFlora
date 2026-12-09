@@ -1,4 +1,4 @@
-# Stato del progetto — R18
+# Stato del progetto — R20
 
 Baseline acquisita: `ProceduralFlora_R14_CORRETTO_B.zip`, manifest 125/125. Il gate R14 corretto del 9 dicembre 2026 ha superato 303/303 test, build Release e rebuild XML; galleria standard 37/37 casi, 74/74 hash verificati. La correzione utente è conservata byte per byte nei sorgenti C#: 26 file modificati rispetto alla R14 consegnata, soprattutto documentazione XML, più `Assert.ThrowsAny<JsonException>` nel test del JSON malformato. Nessun generatore modificato. 1.172 blocchi XML ben formati (non percentuale di copertura). Le evidenze originali e il manifest sorgente sono in `docs/evidence/R14_CORRETTO_B/`.
 
@@ -11,3 +11,7 @@ R16: modifica grafica mirata alle ombre solide. Nessuna variazione al calcolo de
 R17: aggiunta figura di scala opzionale tipo Le Corbusier/Modulor nelle viste in elevazione. La figura viene renderizzata come fill nero dedicato, è attivabile da checkbox, viene salvata in cronologia e preset ed è disponibile anche nella CLI tramite `--figure`. Nelle viste planimetriche e assonometriche viene ignorata; nelle growth series è forzata a false per evitare ripetizioni. Esecuzione e collaudo visivo pendenti.
 
 R18: contorni Modulor ripresi dall’SVG utente, scala mano 2,26 m, due aperture, colore nero, bounds e appoggio. Compatibilità lettura snapshot v1 precedenti a R17. Otto nuovi test, 311 attesi; ultimo gate eseguito R14 corretta B (303/303). Studio stili architettonici documentato, non ancora implementato.
+
+R19: architettura Drawing Styles e primo esperimento DepthStudy. Default BotanicalDetailed; curva monotona sulle ombre parziali già calcolate e penna più leggera per i bordi interni classificati. Nessun generatore modificato; nessun nuovo algoritmo di aggregazione, ombra di contatto o z-buffer. Persistenza retrocompatibile in lettura, selettore UI e CLI, galleria per stile. 11 nuovi Fact, 322 attesi; R19: test superati secondo conferma utente; 322 casi attesi, TRX non ricevuto. Questo gate cumulativo copre anche le modifiche intermedie; giudizio visivo e warning non confermati. Vedere `AUDIT_R19.md` e `DRAWING_STYLES.md`.
+
+R20: ArchitecturalOutline, raggruppamento grafico delle masse organiche mediante proxy 3D e complete-link; nessuna modifica alle posizioni, ai poligoni di occlusione, alla generazione o ai caster. 12 nuovi Fact, 334 casi attesi. Collaudo R20 pendente; vedere AUDIT_R20.md e DRAWING_STYLES.md.

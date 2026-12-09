@@ -18,6 +18,8 @@ public enum StrokeKind
     Ground,
     /// <summary>Dimension lines, scale bar, north arrow.</summary>
     Annotation,
+    /// <summary>Visible classified interior foliage boundary, using a lighter architectural pen.</summary>
+    InternalOutline,
 }
 
 /// <summary>Classified geometric boundary; kept on the exact polygon rather than simplified.</summary>
@@ -82,6 +84,7 @@ public sealed class DepthItem
     /// <summary>Optional solid fills of the darkest shadow zones (see <see cref="RenderOptions.ShadowFills"/>).</summary>
     public List<Polygon> Fills { get; } = [];
     internal Polygon? FoliageBoundary { get; set; }
+    internal FoliageVolume? FoliageVolume { get; set; }
     internal Func<Vec2, bool>? FoliageKeep { get; set; }
     internal double FoliageMinLength { get; set; }
     internal List<Polygon> FoliageLocalOccluders { get; } = [];

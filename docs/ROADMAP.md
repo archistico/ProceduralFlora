@@ -22,9 +22,9 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 | R16 | Ombre solide neutre | Fill delle ombre sotto ai tratti e in grigio neutro in preview/PNG e SVG; collaudo visivo e funzionale pendente |
 | R17 | Figura di scala opzionale | Aggiunta uomo di scala tipo Le Corbusier nelle elevazioni con checkbox/UI, persistenza e CLI; collaudo pendente |
 | R18 | Modulor fedele e studio grafico | Correzione figura, compatibilità, otto test; studio stili, collaudo pendente |
-| R19 | Gate e contratto Drawing Styles | Validare R18; definire gerarchia e astrazione senza cambiare il default |
-| R20 | Architectural Outline | Sintesi delle masse e scheletro principale, confronto visivo |
-| R21 | Organic Sketch | Ombre selettive e segni fogliari radi |
+| R19 | Gate e contratto Drawing Styles | Fondazione implementata; DepthStudy sperimentale, gerarchia dei bordi e risposta tonale; 322 test attesi, superati secondo conferma utente (TRX non ricevuto) |
+| R20 | Architectural Outline | Implementata sintesi grafica mediante gruppi 3D, senza fondere i volumi; 334 casi attesi, collaudo e confronto visivo pendenti |
+| R21 | Organic Sketch | Ombre di contatto selettive e dettaglio fine contestuale, non rimozione indiscriminata |
 | R22 | Architectural Engraving | Tratteggi orientati localmente e gerarchia tonale |
 | R23 | Faceted Sketch | Superfici irregolari e campiture locali |
 | R24 | Plan Symbols | Stili planimetrici indipendenti |
@@ -41,3 +41,5 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 - Controllare le prestazioni e la parità fra modalità con lo stesso seed. Distinguere verifiche statiche, test effettivamente eseguiti e giudizio visivo dell'utente.
 
 - Direttiva R06: aggiungere e mantenere commenti XML ai sorgenti, secondo `XML_DOCUMENTATION.md`; completare progressivamente la copertura, senza descrizioni generiche o inventate.
+
+- R19: priorità utente a tridimensionalità mediante posizione relativa delle masse, ombre/occlusioni coerenti, qualità del dettaglio fine e del bordo. Non confondere profondità camera con direzione della luce, non appiattire le masse in fase di astrazione.

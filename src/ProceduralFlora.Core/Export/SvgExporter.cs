@@ -51,6 +51,7 @@ public sealed record SvgOptions
     public static double PenWidthMm(StrokeKind kind) => kind switch
     {
         StrokeKind.Outline => 0.35,
+        StrokeKind.InternalOutline => 0.28,
         StrokeKind.Ground => 0.4,
         StrokeKind.Detail => 0.25,
         StrokeKind.Hatch => 0.22,

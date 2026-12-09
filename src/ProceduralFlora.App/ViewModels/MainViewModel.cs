@@ -56,7 +56,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private double _azimuth;
     private double _hatchDensity = 1, _texture = 1;
     private bool _shading = true, _shadows = true, _ground = true, _dimensions = true, _showScaleFigure;
-    private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex;
+    private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex, _drawingStyleIndex;
     private bool _shadowFills, _stackedSheet;
     private double _fillThreshold = 0.84;
     private int _seasonIndex;
@@ -114,6 +114,8 @@ public sealed partial class MainViewModel : ViewModelBase
     public IReadOnlyList<string> LightModes { get; } = ["Drafting: 45° from the upper left", "Sun: one light for all views"];
     /// <summary>Outline treatments available for foliage.</summary>
     public IReadOnlyList<string> OutlineStyles { get; } = ["Continuous silhouette", "Closed outlines", "Artistic lost edges"];
+    /// <summary>Implemented drawing styles, in enumeration order.</summary>
+    public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline"];
     /// <summary>Season names shown in the appearance controls.</summary>
     public IReadOnlyList<string> Seasons { get; } = Enum.GetNames<Season>();
     /// <summary>Projection and sheet choices shown in the view selector.</summary>
@@ -257,7 +259,21 @@ public sealed partial class MainViewModel : ViewModelBase
         }
     }
     /// <summary>Whether the selected outline policy permits artistic edge removal.</summary>
-    public bool HasLostEdges => OutlineStyleIndex != (int)OutlineStyle.ClosedOutlines;
+    public bool HasLostEdges => UsesManualTonalControls && OutlineStyleIndex != (int)OutlineStyle.ClosedOutlines;
+    /// <summary>Whether the selected style honors manual shading, cast shadows and outline controls.</summary>
+    public bool UsesManualTonalControls => DrawingStyleIndex != (int)DrawingStyle.ArchitecturalOutline;
+    /// <summary>Drawing style selector; changes request a new drawing without invalidating the generated scene.</summary>
+    public int DrawingStyleIndex
+    {
+        get => _drawingStyleIndex;
+        set
+        {
+            if (value < 0 || value >= DrawingStyleNames.Count || !Set(ref _drawingStyleIndex, value)) return;
+            OnPropertyChanged(nameof(UsesManualTonalControls));
+            OnPropertyChanged(nameof(HasLostEdges));
+            Refresh(false, 0);
+        }
+    }
     /// <summary>Artistic lost-edge intensity passed to rendering options.</summary>
     public double LostEdges { get => _lostEdges; set { if (Set(ref _lostEdges, value)) Refresh(false); } }
     /// <summary>Hatch-density control converted to spacing as 1.1 divided by the greater of 0.2 and this value.</summary>
@@ -280,7 +296,7 @@ public sealed partial class MainViewModel : ViewModelBase
     public int HatchStyleIndex { get => _hatchStyleIndex; set { if (Set(ref _hatchStyleIndex, value)) Refresh(false, 0); } }
     /// <summary>Lighting selector index; index 1 selects sun lighting, other values select drafting lighting.</summary>
     public int LightingIndex { get => _lightingIndex; set { if (Set(ref _lightingIndex, value)) Refresh(false, 0); } }
-    /// <summary>Solid ink in the darkest shadow zones (screen, PNG and SVG; the DXF keeps the hatching only).</summary>
+    /// <summary>Solid neutral-grey fills in the darkest shadow zones (screen, PNG and SVG; the DXF keeps the hatching only).</summary>
     public bool ShadowFills { get => _shadowFills; set { if (Set(ref _shadowFills, value)) Refresh(false, 0); } }
     /// <summary>Tone threshold passed to rendering for solid shadow fills.</summary>
     public double FillThreshold { get => _fillThreshold; set { if (Set(ref _fillThreshold, value)) Refresh(false); } }
@@ -358,6 +374,7 @@ public sealed partial class MainViewModel : ViewModelBase
         TextureDensity = TextureDensity,
         LostEdges = LostEdges,
         OutlineStyle = (OutlineStyle)OutlineStyleIndex,
+        DrawingStyle = (DrawingStyle)DrawingStyleIndex,
         Dimensions = Dimensions,
         ShowScaleFigure = ShowScaleFigure,
         Season = (Season)Math.Clamp(SeasonIndex, 0, Seasons.Count - 1),
@@ -560,6 +577,7 @@ public sealed partial class MainViewModel : ViewModelBase
             ViewIndex = (int)configuration.View;
             Azimuth = configuration.Azimuth;
             OutlineStyleIndex = (int)o.OutlineStyle;
+            DrawingStyleIndex = (int)o.DrawingStyle;
             LostEdges = o.LostEdges;
             HatchDensity = 1.1 / o.HatchSpacing;
             TextureDensity = o.TextureDensity;
@@ -587,6 +605,7 @@ public sealed partial class MainViewModel : ViewModelBase
         ClearTrunk = CrownWidth = WoodThickness = Foliage = MassSize = BranchDensity = 0.5;
         Roughness = Irregularity = LostEdges = 0.5;
         OutlineStyleIndex = (int)OutlineStyle.ContinuousSilhouette;
+        DrawingStyleIndex = (int)DrawingStyle.BotanicalDetailed;
         FillThreshold = 0.84;
         HatchDensity = TextureDensity = 1;
         Azimuth = 0;

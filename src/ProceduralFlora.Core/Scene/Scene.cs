@@ -175,6 +175,7 @@ public static class SceneRenderer
     public static Plate RenderSingle(FloraScene scene, Camera camera, RenderOptions options, BBox? frame = null, CancellationToken cancellationToken = default)
     {
         using var operation = WorkCancellation.Enter(cancellationToken);
+        options = DrawingStyles.ResolveAppearance(options);
         // pen-scale: keep hatch density constant on paper whatever the size of the scene
         double paperScale = PaperScaleOf(scene);
         options = options with { HatchSpacing = options.HatchSpacing * paperScale };
@@ -275,6 +276,13 @@ public static class SceneRenderer
             labels.AddRange(texts);
         }
         if (figure is not null) drawing.Fills.Add(figure);
+        // Apply pen hierarchy only after geometric visibility and cleanup have been resolved.
+        if (options.DrawingStyle != DrawingStyle.BotanicalDetailed)
+            for (int i = 0; i < drawing.Strokes.Count; i++)
+            {
+                WorkCancellation.Check();
+                drawing.Strokes[i] = DrawingStyles.StyleStroke(options.DrawingStyle, drawing.Strokes[i]);
+            }
         WorkCancellation.Check();
         return new Plate(drawing.Strokes, scene.Title, scene.Subtitle, camera.Kind, labels, paperScale, frame) { Fills = drawing.Fills };
     }

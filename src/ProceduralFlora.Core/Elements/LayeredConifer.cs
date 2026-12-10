@@ -297,6 +297,22 @@ public sealed class LayeredConifer : SceneElement
         }
     }
 
+    /// <inheritdoc/>
+    internal override List<Stroke> PlanBranches(RenderContext ctx)
+    {
+        var result = new List<Stroke>();
+        var pivot = ctx.Project(Position);
+        double growth = Math.Clamp(ctx.Options.Growth, 0.02, 1);
+        double k = growth < 0.999 ? Math.Pow(growth, 0.85) : 1;
+        foreach (var pad in _pads)
+        {
+            WorkCancellation.Check();
+            var pts = Enumerable.Range(0, 9).Select(i => pivot + (ctx.Project(ToWorld(Spine(pad, i / 8d))) - pivot) * k).ToList();
+            if (PolyOps.Length(pts) > 0.05) result.Add(new Stroke(pts, StrokeKind.Detail));
+        }
+        return result;
+    }
+
     /// <summary>Emits the projected trunk, branches and foliage with silhouette classification.</summary>
     /// <param name="ctx">Rendering context.</param>
     /// <param name="items">Destination depth items.</param>
@@ -350,7 +366,7 @@ public sealed class LayeredConifer : SceneElement
             EmitPad(ctx, items, pi);
         }
 
-        if (plan)
+        if (plan && opt.PlanStyle == PlanStyle.Inherit)
         {
             // centre cross of the STANDARD plans
             var c = ctx.Project(ToWorld(_trunk[^1]));
@@ -409,7 +425,7 @@ public sealed class LayeredConifer : SceneElement
             double shadow = ctx.ShadowAt(surface, this, pi);
             if (opt.DrawingStyle == DrawingStyle.OrganicSketch)
                 return DrawingStyles.OrganicTone(diffuse, shadow, ctx.ContactAt(surface, this, pi));
-            if (opt.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+            if (opt.DrawingStyle is DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch)
                 return DrawingStyles.EngravingTone(diffuse, shadow, ctx.ContactAt(surface, this, pi));
             // in elevation, the part of the tier tucked under the next one is dark
             double under = plan ? 0 : Math.Clamp((q.Y - mid.Y) / hh * 0.36 + 0.05, 0, 0.42);
@@ -420,7 +436,7 @@ public sealed class LayeredConifer : SceneElement
             opt.Shading ? Tone : null, _noise, 0.4 / _spec.Needle, _spec.Needle * 0.8);
         var sprayAxis = ctx.Project(ToWorld(Spine(p, 1))) - ctx.Project(ToWorld(Spine(p, p.Start)));
         Shading.Hatch(ctx, item, poly, Tone, 1, seed: (uint)pi * 13 + 7,
-            engravingAngle: sprayAxis.Length > 1e-8 ? Math.Atan2(sprayAxis.Y, sprayAxis.X) : null);
+            engravingAngle: sprayAxis.Length > 1e-8 ? Math.Atan2(sprayAxis.Y, sprayAxis.X) : null, facetSurface: true);
 
         // texture: branching needle strokes on the lit and half-lit parts, aligned with the spray
         if (opt.TextureDensity > 0)

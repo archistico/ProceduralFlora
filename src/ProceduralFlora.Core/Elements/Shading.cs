@@ -45,17 +45,33 @@ internal static class Shading
     /// <param name="fillBias">Offset to the solid fill threshold.</param>
     /// <param name="keepAngle">Whether dashed hatching honors the supplied angle.</param>
     /// <param name="engravingAngle">Optional projected structural axis for Architectural Engraving; otherwise use polygon principal axis.</param>
+    /// <param name="facetSurface">Whether this region is a foliage mass or spray eligible for graphical facets.</param>
     public static void Hatch(RenderContext ctx, DepthItem item, Polygon poly, Func<Vec2, double> tone,
                              double spacingFactor = 1, double? angle = null, uint seed = 1, double fillBias = 0,
-                             bool keepAngle = false, double? engravingAngle = null)
+                             bool keepAngle = false, double? engravingAngle = null, bool facetSurface = false)
     {
         var o = ctx.Options;
         if (poly.Count < 3 || !o.Shading) return;
         double spacing = o.HatchSpacing * spacingFactor;
         bool organic = o.DrawingStyle == DrawingStyle.OrganicSketch;
         if (organic) spacing *= 1.15;
+        if (o.DrawingStyle == DrawingStyle.FacetedSketch && facetSurface)
+        {
+            double axis = engravingAngle ?? EngravingHatch.PrincipalAngle(poly, o.HatchAngle);
+            var facets = FacetedHatch.Build(poly, tone, spacing, axis);
+            if (facets.Count > 0)
+            {
+                foreach (var facet in facets)
+                    item.AddRange(FacetedHatch.Lines(poly, facet, spacing), StrokeKind.Hatch);
+                item.AddRange(FacetedHatch.Seams(poly, facets, spacing), StrokeKind.InternalOutline);
+                // Preserve continuous shadow fills underneath the graphic facets.
+                if (o.ShadowFills)
+                    item.Fills.AddRange(Hatching.Regions(new Hatching.ToneField(poly, tone, spacing), Math.Clamp(o.FillThreshold + fillBias, 0.3, 0.99)));
+                return;
+            }
+        }
         var field = new Hatching.ToneField(poly, organic ? p => DrawingStyles.OrganicHatchTone(tone(p)) : tone, spacing);
-        if (o.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+        if (o.DrawingStyle is DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch)
         {
             double local = engravingAngle ?? EngravingHatch.PrincipalAngle(poly, o.HatchAngle);
             item.AddRange(EngravingHatch.Lines(field, spacing, local), StrokeKind.Hatch);

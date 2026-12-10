@@ -1,4 +1,4 @@
-# Stato del progetto — R22
+# Stato del progetto — R24
 
 Baseline acquisita: `ProceduralFlora_R14_CORRETTO_B.zip`, manifest 125/125. Il gate R14 corretto del 9 dicembre 2026 ha superato 303/303 test, build Release e rebuild XML; galleria standard 37/37 casi, 74/74 hash verificati. La correzione utente è conservata byte per byte nei sorgenti C#: 26 file modificati rispetto alla R14 consegnata, soprattutto documentazione XML, più `Assert.ThrowsAny<JsonException>` nel test del JSON malformato. Nessun generatore modificato. 1.172 blocchi XML ben formati (non percentuale di copertura). Le evidenze originali e il manifest sorgente sono in `docs/evidence/R14_CORRETTO_B/`.
 
@@ -19,3 +19,7 @@ R20: ArchitecturalOutline, raggruppamento grafico delle masse organiche mediante
 R21: OrganicSketch, raggruppamento R20, tratteggio selettivo e prossimità spaziale dei caster sferici/capsulari nelle chiome delle latifoglie/arbusti e conifere LayeredConifer. Corretto appoggio a terra di entrambe le agavi in tutti gli stili. 14 nuovi casi (10 Fact + 4 Theory rows), 348 attesi; build e test R21 non eseguiti. Vedere `AUDIT_R21.md`.
 
 R22: ArchitecturalEngraving, enum 4. Tratteggio locale con asse strutturale proiettato o asse principale del contorno, quattro soglie e incrocio a 65 gradi. Contatto spaziale R21 e dettaglio richiesto non ridotto, masse non aggregate; gerarchia dei bordi R19. 13 nuovi casi (10 Fact + 3 Theory), 361 attesi. R21 e R22 non ancora collaudate. Ultima conferma utente R20. Vedere `AUDIT_R22.md`.
+
+R23: utente conferma test R22 superati (361 attesi, TRX non ricevuto); baseline automatizzata corrente R22. FacetedSketch (enum 5) aggiunge 3–5 regioni grafiche proiettate per massa o pennacchio idoneo. Mantiene contorno originale, profondità e occluder, texture richiesta e ombre R22. Ritaglio esatto delle righe e delle separazioni interne; fallback incisione per regioni piccole/non idonee e altri organi. 13 nuovi Fact, 374 casi attesi. Nessuna compilazione o collaudo visivo R23 eseguito. Vedere `AUDIT_R23.md`.
+
+R24: cinque convenzioni planimetriche indipendenti più Inherit. Schematici assi reali per ColonizationPlant e LayeredConifer, puntinato vettoriale ritagliato e occluso, fallback organi individuali. Persistenza retrocompatibile v1; 12 nuovi Fact, 386 attesi. Ultima conferma utente R22; R23 e R24 da collaudare. Nessuna modifica morfologica.

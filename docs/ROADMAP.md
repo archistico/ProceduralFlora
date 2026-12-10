@@ -24,10 +24,10 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 | R18 | Modulor fedele e studio grafico | Correzione figura, compatibilità, otto test; studio stili, collaudo pendente |
 | R19 | Gate e contratto Drawing Styles | Fondazione implementata; DepthStudy sperimentale, gerarchia dei bordi e risposta tonale; 322 test attesi, superati secondo conferma utente (TRX non ricevuto) |
 | R20 | Architectural Outline | Implementata sintesi grafica mediante gruppi 3D, senza fondere i volumi; 334 casi attesi, test superati secondo utente; confronto visivo pendente |
-| R21 | Organic Sketch e appoggio agavi | Prossimità 3D, ombre selettive, dettaglio fine, base agavi a quota zero; 348 casi attesi, collaudo pendente |
-| R22 | Architectural Engraving | Implementato orientamento locale, stratificazione tonale e contatto; 361 test attesi, collaudo pendente |
-| R23 | Faceted Sketch | Superfici irregolari e campiture locali |
-| R24 | Plan Symbols | Stili planimetrici indipendenti |
+| R21 | Organic Sketch e appoggio agavi | Prossimità 3D, ombre selettive, dettaglio fine, base agavi a quota zero; 348 casi attesi, coperti dalla conferma cumulativa R22 |
+| R22 | Architectural Engraving | Implementato orientamento locale, stratificazione tonale e contatto; 361 test attesi, superati secondo conferma utente (TRX non ricevuto) |
+| R23 | Faceted Sketch | Celle grafiche proiettate, tono locale R22, bordi e occlusioni conservati; 374 casi attesi, collaudo pendente |
+| R24 | Plan Symbols | Cinque convenzioni più Inherit, proiezioni reali, 386 test attesi; collaudo pendente |
 | R25 | Livelli di dettaglio | Scala architettonica e confronto fra viste |
 | R26 | Collaudo grafico comparativo | Valutazione delle 18 famiglie; benchmark mirati |
 

@@ -13,6 +13,8 @@ public enum DrawingStyle
     OrganicSketch = 3,
     /// <summary>Architectural engraving with geometry-oriented hatch layers and spatial contact tone.</summary>
     ArchitecturalEngraving = 4,
+    /// <summary>Graphic facets inside organic foliage boundaries with local tonal hatching.</summary>
+    FacetedSketch = 5,
 }
 
 /// <summary>Shared drawing-style policies; these never regenerate or reposition botanical elements.</summary>
@@ -34,7 +36,7 @@ public static class DrawingStyles
     /// Camera depth alone must not determine shadow strength.</remarks>
     public static double ShadowStrength(DrawingStyle style, double shadow) => style switch
     {
-        DrawingStyle.BotanicalDetailed or DrawingStyle.ArchitecturalOutline or DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving => shadow,
+        DrawingStyle.BotanicalDetailed or DrawingStyle.ArchitecturalOutline or DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch => shadow,
         DrawingStyle.DepthStudy => shadow + 0.6 * shadow * (1 - shadow),
         _ => throw new ArgumentOutOfRangeException(nameof(style)),
     };
@@ -53,7 +55,7 @@ public static class DrawingStyles
                 OutlineStyle = OutlineStyle.ContinuousSilhouette, LostEdges = 0, HatchSpacing = 1.1, TextureDensity = options.TextureDensity * 0.45 },
             DrawingStyle.OrganicSketch => options with { OutlineStyle = OutlineStyle.ContinuousSilhouette,
                 LostEdges = 0, TextureDensity = options.TextureDensity * 0.75 },
-            DrawingStyle.ArchitecturalEngraving => options with { Hatch = HatchStyle.Engraving,
+            DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch => options with { Hatch = HatchStyle.Engraving,
                 OutlineStyle = OutlineStyle.ContinuousSilhouette, LostEdges = 0 },
             _ => options,
         };
@@ -66,8 +68,8 @@ public static class DrawingStyles
 
     /// <summary>Whether the style uses world-space contact shading.</summary>
     /// <param name="style">Selected drawing style.</param>
-    /// <returns>True for Organic Sketch and Architectural Engraving.</returns>
-    public static bool UsesContact(DrawingStyle style) => style is DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving;
+    /// <returns>True for Organic Sketch, Architectural Engraving and Faceted Sketch.</returns>
+    public static bool UsesContact(DrawingStyle style) => style is DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch;
 
     /// <summary>Combines lighting, directional shadow and proximity for the engraving style.</summary>
     /// <param name="diffuse">Lambert cosine in [0,1].</param>
@@ -100,7 +102,7 @@ public static class DrawingStyles
     /// <returns>The original stroke, or a new stroke with identical vertices and boundary role.</returns>
     /// <remarks>Unclassified structural outlines, silhouettes, texture, hatching and annotations retain their categories.</remarks>
     public static Stroke StyleStroke(DrawingStyle style, Stroke stroke) =>
-        (style is DrawingStyle.DepthStudy or DrawingStyle.ArchitecturalOutline or DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving) && stroke.Kind == StrokeKind.Outline && stroke.Boundary == BoundaryRole.Internal
+        (style is DrawingStyle.DepthStudy or DrawingStyle.ArchitecturalOutline or DrawingStyle.OrganicSketch or DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch) && stroke.Kind == StrokeKind.Outline && stroke.Boundary == BoundaryRole.Internal
             ? new Stroke(stroke.Points, StrokeKind.InternalOutline, stroke.Boundary)
             : stroke;
 }

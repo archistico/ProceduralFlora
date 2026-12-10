@@ -1,5 +1,15 @@
 # Changelog
 
+## R24 — 2026-12-10
+
+- Independent plan conventions: Inherit, CrownOutline, CrownAndBranches, BranchSkeleton, Stippled, BotanicalTexture. Actual projected organic boundaries, structural branch axes for colonization plants and layered conifers, clipped stipple strokes, original organs for unsupported skeletons. Plan-only, including Sheet plan panel; no morphology changes.
+- Desktop selector, CLI `--planstyle`, optional version-one JSON field, export policy and plan-only gallery. 12 new Fact tests, 386 expected; R23/R24 execution pending.
+
+## R23 — 2026-12-10
+
+- R22 automated tests passed per user confirmation (361 expected; TRX not supplied). Add FacetedSketch: projected Voronoi support cells inside the original foliage boundary, sampled lighting/contact, local hatch directions and selective seams. Preserve botanical geometry, depth ownership, original occluders and requested texture density. Small/unsuitable foliage and other regions retain engraving treatment.
+- Add 13 Fact tests (374 expected), UI/CLI/gallery integration and XML contracts. No dependency or persistence schema changes. Build, automated tests and visual approval pending.
+
 ## R22 — 2026-12-10
 
 - Add ArchitecturalEngraving: geometry-aligned hatch orientation, four tonal layers, contact shading and full requested texture density. Preserve individual volumes, existing occlusion and classified boundaries. UI/CLI/gallery integration, no new persistence fields or dependencies.

@@ -175,7 +175,7 @@ public static class PresetLibraryStore
         // The R17 additive field is optional for older v1 snapshots; its default is false.
         CheckFields(options, ["Layout", "Light", "Lighting", "Hatch", "HatchAngle", "ShadowFills", "FillThreshold",
             "Shading", "Shadows", "HatchSpacing", "TextureDensity", "Leafless", "Season", "LostEdges", "OutlineStyle",
-            "ShowGround", "Dimensions", "Growth", "SeriesStages"], ["ShowScaleFigure", "DrawingStyle"]);
+            "ShowGround", "Dimensions", "Growth", "SeriesStages"], ["ShowScaleFigure", "DrawingStyle", "PlanStyle"]);
         var light = options.GetProperty("Light");
         CheckFields(light, ["X", "Y", "Z"], allowComputedLight ? ["Length", "LengthSquared"] : []);
     }

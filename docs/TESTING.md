@@ -1,6 +1,6 @@
-# Collaudo R22
+# Collaudo R24
 
-Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. R18 aggiunge otto casi Modulor ai 303 precedenti; R19 aggiunge 11 Fact DrawingStyleTests: 322 attesi, test R19 superati secondo utente (TRX non ricevuto). R20 aggiunge 12 Fact, 334 attesi, test superati secondo utente; TRX non ricevuto. R21 aggiunge 10 Fact e 4 righe Theory, 348 attesi. R22 aggiunge 10 Fact e 3 righe Theory, 361 attesi.
+Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. R18 aggiunge otto casi Modulor ai 303 precedenti; R19 aggiunge 11 Fact DrawingStyleTests: 322 attesi, test R19 superati secondo utente (TRX non ricevuto). R20 aggiunge 12 Fact, 334 attesi, test superati secondo utente; TRX non ricevuto. R21 aggiunge 10 Fact e 4 righe Theory, 348 attesi. R22 aggiunge 10 Fact e 3 righe Theory, 361 attesi, superati secondo conferma utente (TRX non ricevuto). R23 aggiunge 13 Fact, 374 attesi. R24 aggiunge 12 Fact, 386 attesi.
 
 Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 
@@ -8,7 +8,7 @@ Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1
 ```
 
-Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R22-<stamp>-<id>/`. Il gate richiede esattamente 361 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
+Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R24-<stamp>-<id>/`. Il gate richiede esattamente 386 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
 
 303 casi precedenti: 14 R12 + 7 R11 + 36 R01 + 27 R02 + 16 R03 + 30 R04 (22 clipping, 8 DXF) + 24 R05 + 19 R06 + 25 R07 + 27 R08 + 29 R09 + 45 R10 + 4 nuove righe di AllTypes R01. R02/R03/R04 passati secondo conferma utente, R03 approvata esteticamente. Il gate cumulativo R14 corretta B è stato eseguito dall’utente: 303/303. Le note di fase sottostanti sono storiche; non equivalgono a verifiche grafiche o GUI già effettuate.
 
@@ -144,3 +144,13 @@ Per confronto: `tools/review-gallery.ps1 -DrawingStyle BotanicalDetailed` e `too
 ## R22
 
 `ArchitecturalEngravingTests.cs`: 13 casi per asse locale (rotazione, suddivisione, inversione, traslazione, fallback), soglie e clipping, policy, contatto, silhouette, determinismo SVG/DXF, persistenza. Da eseguire.
+
+## R23
+
+`FacetedSketchTests`: 13 Fact — partizione, fallback, campioni interni, rotazione, layer tonali, clipping di hatch e separazioni, unicità dei bordi, occlusione, policy, silhouette, persistenza ed export ripetibili.
+
+Confrontare `review-gallery.ps1 -DrawingStyle FacetedSketch -AllViews` con ArchitecturalEngraving usando lo stesso seed e azimuth. Ingrandire i margini della chioma: verificare che nessuna campitura attraversi aperture e che i bordi fini restino leggibili. Controllare che le facce piccole non diventino una griglia e che la rotazione della luce modifichi i toni. Provare Shading e ShadowFills separatamente e verificare le agavi a terra. R23 non ancora eseguita.
+
+## R24
+
+12 Fact in `PlanSymbolTests.cs`. Provare le cinque convenzioni e Inherit su Plan e Sheet, mantenendo stile di elevazione e seed. Verificare assi reali, cavità, rotazione, crescita, sovrapposizioni, agavi e palme. `review-gallery.ps1 -PlanOnly -PlanStyle CrownAndBranches` produce 37 casi; ripetere per le altre convenzioni. La modalità scheletrica è diagrammatica, non hidden-line. Verificare preset precedenti e nuovi, CAD e Plotter. Esecuzione pendente.

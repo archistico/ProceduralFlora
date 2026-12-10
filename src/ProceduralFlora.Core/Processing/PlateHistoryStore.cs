@@ -134,7 +134,7 @@ public static class PlateHistoryStore
     {
         if (entry?.Settings is not { } s || entry.Options is not { } o || string.IsNullOrWhiteSpace(s.Seed) ||
             !Enum.IsDefined(s.Type) || !FloraFactory.VariantsOf(s.Type).Contains(s.Variant) ||
-            !Enum.IsDefined(entry.View) || !Enum.IsDefined(o.OutlineStyle) || !Enum.IsDefined(o.Season) || !Enum.IsDefined(o.DrawingStyle) ||
+            !Enum.IsDefined(entry.View) || !Enum.IsDefined(o.OutlineStyle) || !Enum.IsDefined(o.Season) || !Enum.IsDefined(o.DrawingStyle) || !Enum.IsDefined(o.PlanStyle) ||
             !Enum.IsDefined(o.Lighting) || !Enum.IsDefined(o.Hatch) || !Enum.IsDefined(o.Layout) ||
             !InRange(entry.Azimuth, 0, 360) || !InRange(s.HeightScale, 0.5, 1.6) || !InRange(s.LeafSizeScale, 0.5, 2) ||
             s.Companions is < 0 or > 14 || !InRange(o.HatchSpacing, 0.55, 2.75) || !InRange(o.TextureDensity, 0, 2) ||

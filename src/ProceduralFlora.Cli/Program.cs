@@ -41,7 +41,8 @@ if (opts.ContainsKey("help"))
           --cleartrunk --crownwidth --wood --foliage --masssize --irregularity --branches
           --height/--leaf <scale>  height and leaf texture multipliers (default 1)
           --roughness <0..1>       rocks
-          --drawingstyle BotanicalDetailed|DepthStudy|ArchitecturalOutline|OrganicSketch|ArchitecturalEngraving  visual style (default BotanicalDetailed)
+          --planstyle Inherit|CrownOutline|CrownAndBranches|BranchSkeleton|Stippled|BotanicalTexture  independent plan convention
+          --drawingstyle BotanicalDetailed|DepthStudy|ArchitecturalOutline|OrganicSketch|ArchitecturalEngraving|FacetedSketch  visual style (default BotanicalDetailed)
           --outline <style>        ContinuousSilhouette (default) | ClosedOutlines | ArtisticLostEdges
           --lost <0..1>            lost edges intensity (internal only by default; ignored in ClosedOutlines)
           --companions <n>         shrubs and rocks around the tree in a composition
@@ -92,6 +93,7 @@ var render = new RenderOptions
     LostEdges = GetD("lost", 0.5),
     OutlineStyle = Enum.Parse<OutlineStyle>(Get("outline", "ContinuousSilhouette"), true),
     DrawingStyle = Enum.Parse<DrawingStyle>(Get("drawingstyle", "BotanicalDetailed"), true),
+    PlanStyle = Enum.Parse<PlanStyle>(Get("planstyle", "Inherit"), true),
     Dimensions = !opts.ContainsKey("nodims"),
     ShowScaleFigure = opts.ContainsKey("figure"),
     Growth = GetD("growth", 1),

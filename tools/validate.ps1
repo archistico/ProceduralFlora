@@ -2,10 +2,10 @@
 param([switch]$SkipManifest, [switch]$XmlDocumentation)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$expectedTests = 361
+$expectedTests = 386
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
 $results = Join-Path $root 'artifacts/test-results'
-$run = Join-Path $results "R22-$stamp"
+$run = Join-Path $results "R24-$stamp"
 New-Item -ItemType Directory -Path $run -Force | Out-Null
 $trx = Join-Path $run 'tests.trx'
 $stage = 'initialization'
@@ -89,9 +89,9 @@ try {
     }
     $stage = 'complete'
     $status = 'Passed'
-    Write-Host 'R22 build and automated tests passed. Visual validation is separate.'
+    Write-Host 'R24 build and automated tests passed. Visual validation is separate.'
 } finally {
-    [pscustomobject]@{ Release = 'R22'; Status = $status; LastStage = $stage; ManifestSkipped = [bool]$SkipManifest; XmlDocumentationRequested = [bool]$XmlDocumentation } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'gate-status.json') -Encoding UTF8
+    [pscustomobject]@{ Release = 'R24'; Status = $status; LastStage = $stage; ManifestSkipped = [bool]$SkipManifest; XmlDocumentationRequested = [bool]$XmlDocumentation } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $run 'gate-status.json') -Encoding UTF8
     Write-Host "Validation evidence: $run"
     if ($transcribing) { Stop-Transcript | Out-Null }
     Pop-Location

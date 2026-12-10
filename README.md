@@ -18,9 +18,17 @@ Every drawing is pure vector: polylines with hidden-line removal, ready for scre
 
 ![growth](docs/growth.gif)
 
+## R24 - independent plan symbols
+
+Choose `--planstyle CrownOutline`, `CrownAndBranches`, `BranchSkeleton`, `Stippled`, `BotanicalTexture` or the default `Inherit`. The plan panel of a sheet is independent of its elevation drawing style. The woody symbols preserve the actual projected foliage boundaries; branch diagrams show generated axes rather than invented radial spokes. Other organ families retain their botanical outlines. R23 and R24 await cumulative validation (386 expected cases). See [R24 audit](docs/AUDIT_R24.md).
+
+## R23 - faceted sketch
+
+`FacetedSketch` adds three to five projected graphical facets to eligible foliage masses and sprays, keeping their original fine outline and depth order. Tone is sampled from the R22 lighting/contact model; hatch lines and selective seams are clipped to the actual organic polygon. Small/unsuitable regions fall back to engraving. The full requested texture density and optional neutral shadow fills remain available. Select `--drawingstyle FacetedSketch` or the desktop drawing-style selector. R22 tests passed per user confirmation (361 expected); R23 has 374 expected tests, pending execution. See [R23 audit](docs/AUDIT_R23.md).
+
 ## R22 - architectural engraving
 
-`ArchitecturalEngraving` uses geometry-aligned local hatch layers, contact shading and the full requested texture density. Continuous silhouettes and individual visible mass boundaries are preserved. Select with `--drawingstyle ArchitecturalEngraving` or the desktop style selector. See [R22 audit](docs/AUDIT_R22.md). 361 cumulative cases expected; R21 and R22 execution pending.
+`ArchitecturalEngraving` uses geometry-aligned local hatch layers, contact shading and the full requested texture density. Continuous silhouettes and individual visible mass boundaries are preserved. Select with `--drawingstyle ArchitecturalEngraving` or the desktop style selector. See [R22 audit](docs/AUDIT_R22.md). 361 cumulative cases expected and passed per user confirmation of R22 (no TRX supplied).
 
 ## R21 - organic sketch and grounded agaves
 

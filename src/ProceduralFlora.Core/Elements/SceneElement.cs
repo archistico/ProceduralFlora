@@ -34,6 +34,12 @@ public abstract class SceneElement
     /// <param name="items">Destination list of depth items.</param>
     public abstract void Emit(RenderContext ctx, List<DepthItem> items);
 
+    /// <summary>Projects real major branch axes for the optional plan diagram; unsupported elements return no axes.</summary>
+    /// <param name="ctx">Plan rendering context including growth.</param>
+    /// <returns>Projected branch centre lines, independent of foliage visibility.</returns>
+    internal virtual List<Stroke> PlanBranches(RenderContext ctx) => [];
+
+
     /// <summary>Registers the volumes that cast shadows on the other parts of the scene (and on itself).</summary>
     /// <param name="casters">Destination caster registry.</param>
     /// <param name="options">Rendering and growth options.</param>

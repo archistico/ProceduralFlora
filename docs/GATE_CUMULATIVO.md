@@ -1,6 +1,6 @@
-# Gate cumulativo R22 — istruzioni operative
+# Gate cumulativo R24 — istruzioni operative
 
-Ultima baseline automatizzata confermata dall’utente: R20 (334 casi attesi; TRX non ricevuto). Ultima evidenza TRX disponibile: R14 corretta B (303/303). R21 e R22 richiedono nuovo collaudo; non è necessario installare le release intermedie.
+Ultima baseline automatizzata confermata dall’utente: R22 (361 casi attesi; TRX non ricevuto). Ultima evidenza TRX disponibile: R14 corretta B (303/303). R23 e R24 richiedono nuovo collaudo; non è necessario installare le release intermedie.
 
 ## 1. Build, test, XML
 
@@ -10,7 +10,7 @@ Estrarre il pacchetto in una directory nuova. Dalla radice del progetto, con .NE
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1 -XmlDocumentation
 ```
 
-Ogni invocazione crea `artifacts/test-results/R22-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 361, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
+Ogni invocazione crea `artifacts/test-results/R24-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 386, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
 
 ## 2. Galleria
 
@@ -50,3 +50,11 @@ Eseguire `tools/review-gallery.ps1 -DrawingStyle ArchitecturalOutline` e confron
 ## Confronto R22
 
 `tools/review-gallery.ps1 -DrawingStyle ArchitecturalEngraving -AllViews` confrontato con OrganicSketch, DepthStudy e BotanicalDetailed. Controllare orientamento dei tratti per massa, legno e pennacchi, ombre di contatto, separazione dei bordi, zone bianche e densità. Ruotare camera e luce separatamente. La galleria è strutturale: verificare visivamente anche a scala fisica identica.
+
+## Confronto R23
+
+`tools/review-gallery.ps1 -DrawingStyle FacetedSketch -AllViews` confrontato con ArchitecturalEngraving. Verificare contrasto fra facce, aperture, silhouette, eventuali linee doppie, densità dei segni e leggibilità delle masse posteriori. Controllare anche tempi e numero di tratti; nessun benchmark R23 ancora disponibile.
+
+## Confronto R24
+
+`tools/review-gallery.ps1 -PlanOnly -PlanStyle CrownAndBranches` (37 casi); ripetere per CrownOutline, BranchSkeleton, Stippled, BotanicalTexture, Inherit. Controllare anche Sheet con stile FacetedSketch in elevazione. Confrontare SVG/DXF, assi reali, silhouette e vuoti; annotazioni misurano il contenuto vegetale anche in modalità scheletrica.

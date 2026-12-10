@@ -138,6 +138,8 @@ public sealed record RenderOptions
 {
     /// <summary>Graphical interpretation of the generated geometry; defaults to the original botanical style.</summary>
     public DrawingStyle DrawingStyle { get; init; } = DrawingStyle.BotanicalDetailed;
+    /// <summary>Independent graphic convention for plan views; ignored in other projections.</summary>
+    public PlanStyle PlanStyle { get; init; } = PlanStyle.Inherit;
     /// <summary>Arrangement of the elevation and plan when rendering a sheet.</summary>
     public SheetLayout Layout { get; init; } = SheetLayout.SideBySide;
     /// <summary>Direction the light travels (from the sun towards the ground). Used as is in <see cref="LightMode.Sun"/>.</summary>

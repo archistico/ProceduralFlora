@@ -193,6 +193,9 @@
           <TextBlock Classes="label" Text="Drawing style" />
           <ComboBox ItemsSource="{Binding DrawingStyleNames}" SelectedIndex="{Binding DrawingStyleIndex, Mode=TwoWay}"
                     ToolTip.Tip="Depth study enhances computed shadows. Architectural outline joins nearby organic masses, keeps silhouettes and sparse fine detail, and suppresses shading. Organic sketch uses selective shading, spatial contacts and fine detail. Architectural engraving uses local hatch orientation and layered contrast." />
+          <TextBlock Classes="label" Text="Plan style" IsVisible="{Binding HasPlanView}" />
+          <ComboBox ItemsSource="{Binding PlanStyleNames}" SelectedIndex="{Binding PlanStyleIndex, Mode=TwoWay}" IsVisible="{Binding HasPlanView}"
+                    ToolTip.Tip="Independent plan convention. Branch axes use the actual tree skeleton; individual organs retain their projected structure." />
           <ComboBox ItemsSource="{Binding HatchStyles}" IsEnabled="{Binding UsesManualHatch}" SelectedIndex="{Binding HatchStyleIndex, Mode=TwoWay}" />
           <ComboBox ItemsSource="{Binding LightModes}" SelectedIndex="{Binding LightingIndex, Mode=TwoWay}" />
           <CheckBox Content="Shading" IsEnabled="{Binding UsesManualTonalControls}" IsChecked="{Binding Shading, Mode=TwoWay}" />

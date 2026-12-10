@@ -56,7 +56,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private double _azimuth;
     private double _hatchDensity = 1, _texture = 1;
     private bool _shading = true, _shadows = true, _ground = true, _dimensions = true, _showScaleFigure;
-    private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex, _drawingStyleIndex;
+    private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex, _drawingStyleIndex, _planStyleIndex;
     private bool _shadowFills, _stackedSheet;
     private double _fillThreshold = 0.84;
     private int _seasonIndex;
@@ -115,7 +115,9 @@ public sealed partial class MainViewModel : ViewModelBase
     /// <summary>Outline treatments available for foliage.</summary>
     public IReadOnlyList<string> OutlineStyles { get; } = ["Continuous silhouette", "Closed outlines", "Artistic lost edges"];
     /// <summary>Implemented drawing styles, in enumeration order.</summary>
-    public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline", "Organic sketch", "Architectural engraving"];
+    public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline", "Organic sketch", "Architectural engraving", "Faceted sketch"];
+    /// <summary>Independent plan conventions, in enum order.</summary>
+    public IReadOnlyList<string> PlanStyleNames { get; } = ["Follow drawing style", "Crown outline", "Crown and branches", "Branch skeleton", "Stippled crown", "Botanical texture"];
     /// <summary>Season names shown in the appearance controls.</summary>
     public IReadOnlyList<string> Seasons { get; } = Enum.GetNames<Season>();
     /// <summary>Projection and sheet choices shown in the view selector.</summary>
@@ -244,7 +246,15 @@ public sealed partial class MainViewModel : ViewModelBase
     // ------------------------------------------------------------------ rendering properties
 
     /// <summary>Requested view index; changes request rendering without invalidating geometry.</summary>
-    public int ViewIndex { get => _viewIndex; set { if (Set(ref _viewIndex, value)) Refresh(false, 0); } }
+    public int ViewIndex { get => _viewIndex; set { if (Set(ref _viewIndex, value)) { OnPropertyChanged(nameof(HasPlanView)); Refresh(false, 0); } } }
+    /// <summary>Whether the current drawing includes a plan projection.</summary>
+    public bool HasPlanView => SelectedView is ViewKind.Plan or ViewKind.Sheet;
+    /// <summary>Independent plan convention; changes only the rendering request.</summary>
+    public int PlanStyleIndex
+    {
+        get => _planStyleIndex;
+        set { if (value >= 0 && value < PlanStyleNames.Count && Set(ref _planStyleIndex, value)) Refresh(false, 0); }
+    }
     /// <summary>Camera azimuth in degrees; changes request rendering after a 120 ms debounce.</summary>
     public double Azimuth { get => _azimuth; set { if (Set(ref _azimuth, value)) Refresh(false, 120); } }
     /// <summary>Selected outline policy index; invalid values are ignored and valid changes request rendering.</summary>
@@ -265,7 +275,7 @@ public sealed partial class MainViewModel : ViewModelBase
     /// <summary>Whether the outline selector is applicable; architectural styles require continuous silhouettes.</summary>
     public bool UsesManualOutline => DrawingStyleIndex < (int)DrawingStyle.ArchitecturalOutline;
     /// <summary>Whether the hatch selector is applicable; engraving fixes the hatch family.</summary>
-    public bool UsesManualHatch => UsesManualTonalControls && DrawingStyleIndex != (int)DrawingStyle.ArchitecturalEngraving;
+    public bool UsesManualHatch => UsesManualTonalControls && DrawingStyleIndex != (int)DrawingStyle.ArchitecturalEngraving && DrawingStyleIndex != (int)DrawingStyle.FacetedSketch;
     /// <summary>Drawing style selector; changes request a new drawing without invalidating the generated scene.</summary>
     public int DrawingStyleIndex
     {
@@ -381,6 +391,7 @@ public sealed partial class MainViewModel : ViewModelBase
         LostEdges = LostEdges,
         OutlineStyle = (OutlineStyle)OutlineStyleIndex,
         DrawingStyle = (DrawingStyle)DrawingStyleIndex,
+        PlanStyle = (PlanStyle)PlanStyleIndex,
         Dimensions = Dimensions,
         ShowScaleFigure = ShowScaleFigure,
         Season = (Season)Math.Clamp(SeasonIndex, 0, Seasons.Count - 1),
@@ -584,6 +595,7 @@ public sealed partial class MainViewModel : ViewModelBase
             Azimuth = configuration.Azimuth;
             OutlineStyleIndex = (int)o.OutlineStyle;
             DrawingStyleIndex = (int)o.DrawingStyle;
+            PlanStyleIndex = (int)o.PlanStyle;
             LostEdges = o.LostEdges;
             HatchDensity = 1.1 / o.HatchSpacing;
             TextureDensity = o.TextureDensity;

@@ -778,6 +778,24 @@ public sealed class ColonizationPlant : SceneElement
         return (G(c, state), Math.Max(1, r * gs));
     }
 
+    /// <inheritdoc/>
+    internal override List<Stroke> PlanBranches(RenderContext ctx)
+    {
+        var state = Grown(ctx.Options.Growth);
+        var result = new List<Stroke>();
+        double largest = state.Radius.DefaultIfEmpty(0).Max();
+        double threshold = Math.Max(0.10, largest * 0.12);
+        foreach (var chain in _chains)
+        {
+            WorkCancellation.Check();
+            var nodes = Visible(chain.Nodes, state);
+            if (nodes.Count < 2 || nodes.Max(i => state.Radius[i]) < threshold) continue;
+            var pts = nodes.Select(i => ctx.Project(G(_p[i], state))).ToList();
+            if (PolyOps.Length(pts) > 0.05) result.Add(new Stroke(pts, StrokeKind.Detail));
+        }
+        return result;
+    }
+
     /// <summary>Projects wood and foliage, emitting depth items and resolving the foliage outline.</summary>
     /// <param name="ctx">Rendering context.</param>
     /// <param name="items">Destination list of depth items.</param>
@@ -910,7 +928,7 @@ public sealed class ColonizationPlant : SceneElement
         }
 
         // plan of a tree: the small centre cross of the STANDARD plates marks the trunk
-        if (cam.Kind == ViewKind.Plan && _spec.Roots == 1 && _spec.CrownBase > 0)
+        if (cam.Kind == ViewKind.Plan && opt.PlanStyle == PlanStyle.Inherit && _spec.Roots == 1 && _spec.CrownBase > 0)
         {
             var c0 = ctx.Project(ToWorld(Vec3.Zero));
             double k = Math.Max(0.8, _height * 0.012);
@@ -1015,7 +1033,7 @@ public sealed class ColonizationPlant : SceneElement
                 if (opt.DrawingStyle == DrawingStyle.OrganicSketch)
                     return DrawingStyles.OrganicTone(Math.Max(0, normal.Normalized().Dot(toLight)), shadow,
                         ctx.ContactAt(surface, this, massIndex));
-                if (opt.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+                if (opt.DrawingStyle is DrawingStyle.ArchitecturalEngraving or DrawingStyle.FacetedSketch)
                     return DrawingStyles.EngravingTone(Math.Max(0, normal.Normalized().Dot(toLight)), shadow,
                         ctx.ContactAt(surface, this, massIndex));
                 double inner = Math.Clamp(1 - surface.DistanceTo(crownC) / crownR, 0, 1);
@@ -1072,7 +1090,7 @@ public sealed class ColonizationPlant : SceneElement
                 }
             }
 
-            Shading.Hatch(ctx, item, poly, Tone, 1, s.HatchAngle, (uint)mi * 7 + 1);
+            Shading.Hatch(ctx, item, poly, Tone, 1, s.HatchAngle, (uint)mi * 7 + 1, facetSurface: true);
 
             double density = s.FoliageDensity * opt.TextureDensity * season switch { Season.Spring => 0.6, Season.Autumn => 1.3, _ => 1.0 };
             if (density > 0 && markKind != LeafMark.None)

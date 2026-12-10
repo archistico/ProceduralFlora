@@ -37,3 +37,5 @@ R19: documentati `DrawingStyle`, `DrawingStyles`, nuova categoria `StrokeKind.In
 R20: contratti FoliageVolume (unità, proxy sferico, complete-link), opzione di stile e policy, registrazione dei proxy, UI e 12 nuovi test. Copertura non totale; compilazione XML pendente.
 
 R21: documentati policy OrganicSketch, risposta tonale, query di contatto, flag di indice, ancoraggio delle lamine e 14 casi di regressione. Verifica sintattica statica; compilatore da eseguire.
+
+R24: contratti XML per PlanStyle, PlanSymbols, assi strutturali, selettore UI e test. Controllo statico di ben-formazione; binding compilatore pendente.

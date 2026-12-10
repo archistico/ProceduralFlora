@@ -175,7 +175,11 @@ public static class SceneRenderer
     public static Plate RenderSingle(FloraScene scene, Camera camera, RenderOptions options, BBox? frame = null, CancellationToken cancellationToken = default)
     {
         using var operation = WorkCancellation.Enter(cancellationToken);
-        options = DrawingStyles.ResolveAppearance(options);
+        double requestedTexture = options.TextureDensity;
+        options = PlanSymbols.Resolve(options, camera.Kind);
+        bool independentPlan = camera.Kind == ViewKind.Plan && options.PlanStyle != PlanStyle.Inherit;
+        var planOverlay = new List<Stroke>();
+        var skeletonItems = new HashSet<DepthItem>();
         // pen-scale: keep hatch density constant on paper whatever the size of the scene
         double paperScale = PaperScaleOf(scene);
         options = options with { HatchSpacing = options.HatchSpacing * paperScale };
@@ -203,14 +207,43 @@ public static class SceneRenderer
         {
             WorkCancellation.Check();
             int first = items.Count;
-            e.Emit(ctx, items);
-            FoliageOutlines.Resolve(items.Skip(first));
+            bool woodySymbol = independentPlan && (e is ColonizationPlant || e is LayeredConifer);
+            var elementContext = independentPlan && !woodySymbol
+                ? new RenderContext(camera, options with { TextureDensity = requestedTexture }) : ctx;
+            e.Emit(elementContext, items);
+            var elementItems = items.Skip(first).ToArray();
+            var foliage = woodySymbol && options.PlanStyle == PlanStyle.Stippled
+                ? elementItems.Where(it => it.FoliageBoundary is not null).Select(it => (Item: it, Polygon: it.FoliageBoundary!)).ToArray()
+                : Array.Empty<(DepthItem Item, Polygon Polygon)>();
+            FoliageOutlines.Resolve(elementItems);
+            if (woodySymbol)
+            {
+                foreach (var it in elementItems) PlanSymbols.Filter(it, options.PlanStyle);
+                foreach (var region in foliage)
+                    region.Item.Strokes.AddRange(PlanSymbols.Stipples(region.Polygon, paperScale, requestedTexture));
+                if (PlanSymbols.ShowsBranches(options.PlanStyle))
+                {
+                    var axes = e.PlanBranches(ctx);
+                    planOverlay.AddRange(axes);
+                    if (options.PlanStyle == PlanStyle.BranchSkeleton && axes.Count > 0)
+                        foreach (var it in elementItems) skeletonItems.Add(it);
+                }
+                var centre = ctx.Project(e.Position);
+                double k = Math.Max(0.12, paperScale * 0.8);
+                planOverlay.Add(new Stroke([centre - new Vec2(k, 0), centre + new Vec2(k, 0)], StrokeKind.Detail));
+                planOverlay.Add(new Stroke([centre - new Vec2(0, k), centre + new Vec2(0, k)], StrokeKind.Detail));
+            }
             // elements without a growth model are simply scaled around their base
             if (growth < 0.999 && !e.SupportsGrowth)
             {
                 var pivot = ctx.Project(e.Position);
                 double k = Math.Pow(growth, 0.85);
-                for (int i = first; i < items.Count; i++) items[i] = Scale(items[i], pivot, k);
+                for (int i = first; i < items.Count; i++)
+                {
+                    bool omit = skeletonItems.Remove(items[i]);
+                    items[i] = Scale(items[i], pivot, k);
+                    if (omit) skeletonItems.Add(items[i]);
+                }
             }
         }
 
@@ -262,8 +295,9 @@ public static class SceneRenderer
             drawing.AddRange(ground);
         }
 
-        drawing.Compose(items, options.ShadowFills);
+        drawing.Compose(skeletonItems.Count == 0 ? items : items.Where(it => !skeletonItems.Contains(it)), options.ShadowFills);
         drawing.Cleanup(0.03 * paperScale, 0.08 * paperScale);
+        drawing.AddRange(planOverlay);
 
         var labels = new List<PlateLabel>();
         if (options.Dimensions && !content.IsEmpty && camera.Kind is ViewKind.Elevation or ViewKind.Plan)

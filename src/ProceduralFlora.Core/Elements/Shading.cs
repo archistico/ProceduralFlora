@@ -31,19 +31,36 @@ internal static class Shading
 
     /// <summary>
     /// Shades a polygon in the current style: tonal hatching (dashed single direction, or engraving cross
-    /// hatching) and, when enabled, solid fills of its darkest zones. <paramref name="angle"/> is only used by the
-    /// engraving style (or with <paramref name="keepAngle"/>, e.g. bark lines along a trunk): otherwise the dashed
+    /// hatching) and, when enabled, solid fills of its darkest zones. Architectural Engraving uses a local projected
+    /// axis instead. <paramref name="angle"/> is only used by the legacy engraving mode (or with <paramref name="keepAngle"/>, e.g. bark lines along a trunk): otherwise the dashed
     /// style keeps the single plate-wide direction of the STANDARD drawings.
     /// </summary>
+    /// <param name="ctx">Current camera, lighting and appearance.</param>
+    /// <param name="item">Depth item receiving hatch strokes and optional fills.</param>
+    /// <param name="poly">Region to clip.</param>
+    /// <param name="tone">Darkness evaluator in projected coordinates.</param>
+    /// <param name="spacingFactor">Multiplier of effective hatch spacing.</param>
+    /// <param name="angle">Legacy engraving orientation override.</param>
+    /// <param name="seed">Deterministic dash seed.</param>
+    /// <param name="fillBias">Offset to the solid fill threshold.</param>
+    /// <param name="keepAngle">Whether dashed hatching honors the supplied angle.</param>
+    /// <param name="engravingAngle">Optional projected structural axis for Architectural Engraving; otherwise use polygon principal axis.</param>
     public static void Hatch(RenderContext ctx, DepthItem item, Polygon poly, Func<Vec2, double> tone,
                              double spacingFactor = 1, double? angle = null, uint seed = 1, double fillBias = 0,
-                             bool keepAngle = false)
+                             bool keepAngle = false, double? engravingAngle = null)
     {
         var o = ctx.Options;
         if (poly.Count < 3 || !o.Shading) return;
         double spacing = o.HatchSpacing * spacingFactor;
-        var field = new Hatching.ToneField(poly, tone, spacing);
-        if (o.Hatch == HatchStyle.Dashed)
+        bool organic = o.DrawingStyle == DrawingStyle.OrganicSketch;
+        if (organic) spacing *= 1.15;
+        var field = new Hatching.ToneField(poly, organic ? p => DrawingStyles.OrganicHatchTone(tone(p)) : tone, spacing);
+        if (o.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+        {
+            double local = engravingAngle ?? EngravingHatch.PrincipalAngle(poly, o.HatchAngle);
+            item.AddRange(EngravingHatch.Lines(field, spacing, local), StrokeKind.Hatch);
+        }
+        else if (o.Hatch == HatchStyle.Dashed)
             item.AddRange(Hatching.Dashed(field, spacing * 0.9, keepAngle && angle is { } a ? a : o.HatchAngle, seed), StrokeKind.Hatch);
         else
             item.AddRange(Hatching.Tone(field, spacing, angle ?? o.HatchAngle), StrokeKind.Hatch);

@@ -18,6 +18,14 @@ Every drawing is pure vector: polylines with hidden-line removal, ready for scre
 
 ![growth](docs/growth.gif)
 
+## R22 - architectural engraving
+
+`ArchitecturalEngraving` uses geometry-aligned local hatch layers, contact shading and the full requested texture density. Continuous silhouettes and individual visible mass boundaries are preserved. Select with `--drawingstyle ArchitecturalEngraving` or the desktop style selector. See [R22 audit](docs/AUDIT_R22.md). 361 cumulative cases expected; R21 and R22 execution pending.
+
+## R21 - organic sketch and grounded agaves
+
+`OrganicSketch` retains R20 spatial grouping and continuous silhouettes, and adds selective tonal hatching with world-space contact proximity on colonization foliage and layered conifer sprays. Texture density is 75% of the requested value; shading, cast shadows and neutral solid fills remain user-controlled. Both agave variants now anchor every leaf at a common ground origin while preserving seeded tip positions. R20 tests passed per user confirmation; 348 cumulative cases expected in R21. See [R21 audit](docs/AUDIT_R21.md).
+
 ## R20 - architectural outline
 
 `ArchitecturalOutline` groups nearby organic foliage masses in world space while preserving their individual projected polygons, depth keys and occluders. Only the internal seam against the immediately visible rear member of the same group is omitted. Continuous silhouette, no tonal shading or cast shadows, 45% of the requested texture density, retained structural detail. Independent organs and non-organic families are not grouped. Use `--drawingstyle ArchitecturalOutline` or select it in DRAWING. R19 tests passed per user confirmation; 334 cumulative tests expected in R20. See [R20 audit](docs/AUDIT_R20.md).

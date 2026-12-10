@@ -231,6 +231,14 @@ public sealed class RenderContext
     public double ShadowAt(Vec3 p, object element, int index) =>
         DrawingStyles.ShadowStrength(Options.DrawingStyle, Casters?.Shadow(p, element, index) ?? 0);
 
+    /// <summary>Local world-space proximity to other registered caster volumes in the contact-enabled drawing styles.</summary>
+    /// <param name="p">Receiver surface point.</param>
+    /// <param name="element">Owner of the receiver.</param>
+    /// <param name="index">Sub-element identifier to exclude.</param>
+    /// <returns>Contact strength, or zero when unavailable or disabled.</returns>
+    public double ContactAt(Vec3 p, object element, int index) =>
+        DrawingStyles.UsesContact(Options.DrawingStyle) ? Casters?.Contact(p, element, index) ?? 0 : 0;
+
     /// <summary>World direction of a screen-space vector (screen y points down).</summary>
     /// <param name="d">Screen-space offset with Y increasing downward.</param>
     /// <returns>World vector without a depth component.</returns>

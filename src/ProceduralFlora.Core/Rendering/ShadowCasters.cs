@@ -25,12 +25,17 @@ public sealed class ShadowCasters
     private readonly List<Caster> _items = [];
     private readonly Dictionary<(object, int), int> _owners = new(new OwnerComparer());
     private Dictionary<(int, int), List<int>> _grid = [];
+    private readonly List<int> _large = [];
     private double _cell = 1;
+    private readonly bool _includeContact;
+    private const double ContactReach = 1.25;
 
     /// <summary>Constructs the light-facing projection basis for a scene-wide shadow index.</summary>
     /// <param name="lightDirection">World-space direction in which light travels, expected nonzero.</param>
-    public ShadowCasters(Vec3 lightDirection)
+    /// <param name="includeContact">Expand the index for optional world-space contact queries.</param>
+    public ShadowCasters(Vec3 lightDirection, bool includeContact = false)
     {
+        _includeContact = includeContact;
         _toLight = (-lightDirection).Normalized();
         var helper = Math.Abs(_toLight.Y) < 0.9 ? Vec3.UnitY : new Vec3(1, 0, 0);
         _u = _toLight.Cross(helper).Normalized();
@@ -85,10 +90,11 @@ public sealed class ShadowCasters
         _items.Add(new Caster(Owner(element, index), L2(a), L2(b), W(a), W(b), r, density));
 
     /// <summary>Rebuilds the projected spatial grid after all caster volumes have been registered.</summary>
-    /// <remarks>Call before sampling shadows. Extremely large grid footprints are skipped by the existing safety bound.</remarks>
+    /// <remarks>Call before sampling shadows. Extremely large grid footprints are skipped by the legacy safety bound, or queried separately in contact mode.</remarks>
     public void Build()
     {
         _grid = [];
+        _large.Clear();
         if (_items.Count == 0) return;
         var radii = _items.Select(c => c.R).OrderBy(r => r).ToList();
         _cell = Math.Max(0.5, radii[radii.Count / 2] * 2.5);
@@ -96,9 +102,15 @@ public sealed class ShadowCasters
         {
             if ((i & 31) == 0) WorkCancellation.Check();
             var c = _items[i];
-            int x0 = (int)Math.Floor((Math.Min(c.A.X, c.B.X) - c.R) / _cell), x1 = (int)Math.Floor((Math.Max(c.A.X, c.B.X) + c.R) / _cell);
-            int y0 = (int)Math.Floor((Math.Min(c.A.Y, c.B.Y) - c.R) / _cell), y1 = (int)Math.Floor((Math.Max(c.A.Y, c.B.Y) + c.R) / _cell);
-            if ((long)(x1 - x0 + 1) * (y1 - y0 + 1) > 4000) continue; // degenerate giant caster
+            double reach = c.R * (_includeContact ? ContactReach : 1);
+            int x0 = (int)Math.Floor((Math.Min(c.A.X, c.B.X) - reach) / _cell), x1 = (int)Math.Floor((Math.Max(c.A.X, c.B.X) + reach) / _cell);
+            int y0 = (int)Math.Floor((Math.Min(c.A.Y, c.B.Y) - reach) / _cell), y1 = (int)Math.Floor((Math.Max(c.A.Y, c.B.Y) + reach) / _cell);
+            if ((long)(x1 - x0 + 1) * (y1 - y0 + 1) > 4000)
+            {
+                // Preserve legacy behavior; organic mode queries oversized casters separately.
+                if (_includeContact) _large.Add(i);
+                continue;
+            }
             for (int x = x0; x <= x1; x++)
             for (int y = y0; y <= y1; y++)
             {
@@ -115,13 +127,13 @@ public sealed class ShadowCasters
     /// <returns>Accumulated shadow strength from zero to one.</returns>
     public double Shadow(Vec3 p, object? element = null, int index = 0)
     {
-        if (_grid.Count == 0) return 0;
+        if (_grid.Count == 0 && _large.Count == 0) return 0;
         var q = L2(p);
         double w = W(p);
-        if (!_grid.TryGetValue(((int)Math.Floor(q.X / _cell), (int)Math.Floor(q.Y / _cell)), out var list)) return 0;
+        if (!_grid.TryGetValue(((int)Math.Floor(q.X / _cell), (int)Math.Floor(q.Y / _cell)), out var list) && _large.Count == 0) return 0;
         int exclude = element is not null && _owners.TryGetValue((element, index), out int id) ? id : -1;
         double transmittance = 1;
-        foreach (int i in list)
+        foreach (int i in Candidates(list))
         {
             var c = _items[i];
             if (c.Owner == exclude) continue;
@@ -138,6 +150,44 @@ public sealed class ShadowCasters
             if (transmittance < 0.02) break;
         }
         return 1 - transmittance;
+    }
+
+    /// <summary>Returns cell candidates plus oversized organic-mode casters, in stable order.</summary>
+    /// <param name="cell">Indices in the current cell, or null when empty.</param>
+    /// <returns>Indices without duplicates.</returns>
+    private IEnumerable<int> Candidates(List<int>? cell) => _large.Count == 0
+        ? (IEnumerable<int>?)cell ?? Array.Empty<int>()
+        : (cell is null ? _large : cell.Concat(_large));
+
+    /// <summary>Estimates proximity to other porous volumes in world space, independently of camera depth and light order.</summary>
+    /// <param name="p">Receiver surface point in world units.</param>
+    /// <param name="element">Owner excluded from the contact query.</param>
+    /// <param name="index">Owner sub-element identifier.</param>
+    /// <returns>Maximum density-weighted smooth proximity, zero outside 1.25 caster radii or when contact is disabled.</returns>
+    /// <remarks>This is a local geometric ambient-occlusion proxy, not a directional shadow or an exact surface intersection.</remarks>
+    public double Contact(Vec3 p, object? element = null, int index = 0)
+    {
+        if (!_includeContact) return 0;
+        var q = L2(p);
+        double w = W(p);
+        _grid.TryGetValue(((int)Math.Floor(q.X / _cell), (int)Math.Floor(q.Y / _cell)), out var list);
+        int exclude = element is not null && _owners.TryGetValue((element, index), out int id) ? id : -1;
+        double contact = 0;
+        foreach (int i in Candidates(list))
+        {
+            var c = _items[i];
+            if (c.Owner == exclude || c.R <= 0) continue;
+            var ab = c.B - c.A;
+            double dw = c.WB - c.WA;
+            double len2 = ab.LengthSquared + dw * dw;
+            double t = len2 < 1e-12 ? 0 : Math.Clamp(((q - c.A).Dot(ab) + (w - c.WA) * dw) / len2, 0, 1);
+            double d2 = (q - (c.A + ab * t)).LengthSquared + Math.Pow(w - (c.WA + dw * t), 2);
+            double reach = ContactReach * c.R;
+            if (d2 >= reach * reach) continue;
+            double k = Math.Clamp((reach - Math.Sqrt(d2)) / (reach - c.R), 0, 1);
+            contact = Math.Max(contact, k * k * (3 - 2 * k) * Math.Clamp(c.Density, 0, 1));
+        }
+        return contact;
     }
 
     /// <summary>Compares shadow owners by object identity and sub-element index.</summary>

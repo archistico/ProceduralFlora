@@ -1,5 +1,16 @@
 # Changelog
 
+## R22 — 2026-12-10
+
+- Add ArchitecturalEngraving: geometry-aligned hatch orientation, four tonal layers, contact shading and full requested texture density. Preserve individual volumes, existing occlusion and classified boundaries. UI/CLI/gallery integration, no new persistence fields or dependencies.
+- Add 13 cases (361 expected), XML contracts and visual review instructions. R21 and R22 execution pending.
+
+## R21 — 2026-12-10
+
+- R20 tests passed per user confirmation (334 expected; no TRX). Add OrganicSketch with grouped foliage, continuous fine boundaries, selective tone mapping and world-space proximity to other porous casters. Preserve prior style policies and user shading switches.
+- Anchor agave leaves to ground in both variants, retain seeded tips, clamp sampled leaf geometry below ground. Applies to every style.
+- Fourteen new regression cases (348 expected), UI/CLI/gallery and XML contracts updated. Build, tests and visual validation pending.
+
 ## R20 — 2026-12-10
 
 - R19 tests passed per user confirmation (322 expected; TRX not supplied).

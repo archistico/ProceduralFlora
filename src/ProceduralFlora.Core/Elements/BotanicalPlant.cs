@@ -85,7 +85,8 @@ public sealed class BotanicalPlant : SceneElement
     /// <param name="bend">Signed lateral midrib offset in world units.</param>
     /// <param name="power">Width-envelope exponent; larger values narrow the ends.</param>
     /// <param name="veins">Number of paired interior vein marks; zero keeps only the midrib.</param>
-    private void AddBlade(Vec3 start, Vec3 end, Vec3 across, double width, double bend, double power, int veins)
+    /// <param name="grounded">Clamp sampled vertices and veins to the local ground plane for basal rosette leaves.</param>
+    private void AddBlade(Vec3 start, Vec3 end, Vec3 across, double width, double bend, double power, int veins, bool grounded = false)
     {
         var axis = (end - start).Normalized();
         if (axis.Length < 1e-8 || width <= 0) return;
@@ -109,7 +110,12 @@ public sealed class BotanicalPlant : SceneElement
                 details.Add([Center(u) + side * Half(u) * .78, Center(t), Center(u) - side * Half(u) * .78]);
             }
         }
-        _blades.Add(new Blade(ring.ToArray(), details.ToArray()));
+        if (grounded)
+        {
+            static Vec3 AboveGround(Vec3 p) => p.Y < 0 ? new Vec3(p.X, 0, p.Z) : p;
+            _blades.Add(new Blade(ring.Select(AboveGround).ToArray(), details.Select(line => line.Select(AboveGround).ToArray()).ToArray()));
+        }
+        else _blades.Add(new Blade(ring.ToArray(), details.ToArray()));
     }
 
     /// <summary>Registers a slender stalk centreline with a radius for its ground shadow.</summary>
@@ -236,11 +242,13 @@ public sealed class BotanicalPlant : SceneElement
             var side = Vec3.UnitY.Cross(d);
             double lift = (form == Variant.CompactRosette ? .52 : .24) + .95 * t;
             double length = size * (1 - .38 * t) * f.Range(.86, 1.12);
-            var start = d * (size * .045) + Vec3.UnitY * (size * .045);
-            var tip = start + d * (length * Math.Cos(lift) * s.WidthK) + Vec3.UnitY * (length * Math.Sin(lift));
+            // The previous raised start made the whole rosette float. Preserve the seeded tip,
+            // but anchor each leaf at the same basal ground point, in all views and growth stages.
+            var oldBase = d * (size * .045) + Vec3.UnitY * (size * .045);
+            var tip = oldBase + d * (length * Math.Cos(lift) * s.WidthK) + Vec3.UnitY * (length * Math.Sin(lift));
             // A tilted blade plane makes both the rosette and its individual leaves readable from above.
-            AddBlade(start, tip, side + Vec3.UnitY * f.Range(-.25, .25),
-                length * .12 * s.LeafSizeScale, length * f.Range(-.09, .09) * s.Irregularity, .8, 0);
+            AddBlade(Vec3.Zero, tip, side + Vec3.UnitY * f.Range(-.25, .25),
+                length * .12 * s.LeafSizeScale, length * f.Range(-.09, .09) * s.Irregularity, .8, 0, grounded: true);
         }
     }
 

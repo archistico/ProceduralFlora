@@ -382,7 +382,8 @@ public sealed class Palm : SceneElement
             var tw = _trunk.Select(ToWorld).ToList();
             var up = tp[^1] - tp[0];
             Shading.Hatch(ctx, trunk, trunkPoly, Shading.Cylinder(ctx, tp, tl, _trunkR, tw, this, -1, 0.55, -0.2), 0.8,
-                Math.Atan2(up.Y, up.X), 5, keepAngle: opt.Hatch == HatchStyle.Dashed);
+                Math.Atan2(up.Y, up.X), 5, keepAngle: opt.Hatch == HatchStyle.Dashed,
+                engravingAngle: up.Length > 1e-8 ? Math.Atan2(up.Y, up.X) : null);
         }
         else
         {

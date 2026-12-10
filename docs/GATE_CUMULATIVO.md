@@ -1,6 +1,6 @@
-# Gate cumulativo R20 — istruzioni operative
+# Gate cumulativo R22 — istruzioni operative
 
-Ultima baseline automatizzata confermata dall’utente: R19 (322 casi attesi; TRX non ricevuto). Ultima evidenza TRX disponibile: R14 corretta B (303/303). R20 richiede nuovo collaudo; non è necessario installare le release intermedie.
+Ultima baseline automatizzata confermata dall’utente: R20 (334 casi attesi; TRX non ricevuto). Ultima evidenza TRX disponibile: R14 corretta B (303/303). R21 e R22 richiedono nuovo collaudo; non è necessario installare le release intermedie.
 
 ## 1. Build, test, XML
 
@@ -10,7 +10,7 @@ Estrarre il pacchetto in una directory nuova. Dalla radice del progetto, con .NE
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1 -XmlDocumentation
 ```
 
-Ogni invocazione crea `artifacts/test-results/R20-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 334, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
+Ogni invocazione crea `artifacts/test-results/R22-<stamp>-<id>/`. Conservare `validation.txt` (transcript), `tests.trx`, `test-summary.json`, `resolved-packages.csv` (pacchetti risolti per progetto) e `gate-status.json` (esito e ultima fase raggiunta). I file delle fasi non raggiunte possono mancare. Sono inoltre prodotti `sdk.log`, `restore.log`, `build.log`, `tests.log` e, se richiesto, `build-xml.log` (output nativo stdout/stderr; le fasi non raggiunte possono mancare). La build ordinaria è una rebuild, per rendere visibili anche i warning di compilazione non incrementale. Il gate richiede total = executed = passed = 361, failed = 0 e codice di uscita zero. Un conteggio inatteso è un fallimento del gate, non necessariamente del codice; controllare discovery, filtri e runner prima di cambiare il valore atteso. Non distribuire transcript con percorsi personali senza revisione. Il passaggio XML può produrre CS1591 ancora attesi: distinguere commenti mancanti da riferimenti o parametri XML errati. Nessun warning è dichiarato risolto prima della compilazione.
 
 ## 2. Galleria
 
@@ -42,3 +42,11 @@ Usare tempi di CLI e `gallery.csv` solo come screening (includono avvio processo
 ## Confronto R20
 
 Eseguire `tools/review-gallery.ps1 -DrawingStyle ArchitecturalOutline` e confrontare con `-DrawingStyle BotanicalDetailed` e `-DrawingStyle DepthStudy` a parità di vista, seed e scala fisica. Usare `-AllViews` per verificare le rotazioni/proiezioni; la galleria usa azimuth 31, provare 0/90/180 nella UI per verificare le sovrapposizioni.
+
+## Confronto R21
+
+`tools/review-gallery.ps1 -DrawingStyle OrganicSketch -AllViews` confrontato con ArchitecturalOutline e BotanicalDetailed. Controllare le agavi in entrambe le varianti, ruotando la camera, con terreno attivo e disattivo, e crescita parziale. Per le ombre provare luce Sun e Drafting, shading attivo/disattivo, fill neutri facoltativi.
+
+## Confronto R22
+
+`tools/review-gallery.ps1 -DrawingStyle ArchitecturalEngraving -AllViews` confrontato con OrganicSketch, DepthStudy e BotanicalDetailed. Controllare orientamento dei tratti per massa, legno e pennacchi, ombre di contatto, separazione dei bordi, zone bianche e densità. Ruotare camera e luce separatamente. La galleria è strutturale: verificare visivamente anche a scala fisica identica.

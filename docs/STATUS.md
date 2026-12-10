@@ -1,4 +1,4 @@
-# Stato del progetto — R20
+# Stato del progetto — R22
 
 Baseline acquisita: `ProceduralFlora_R14_CORRETTO_B.zip`, manifest 125/125. Il gate R14 corretto del 9 dicembre 2026 ha superato 303/303 test, build Release e rebuild XML; galleria standard 37/37 casi, 74/74 hash verificati. La correzione utente è conservata byte per byte nei sorgenti C#: 26 file modificati rispetto alla R14 consegnata, soprattutto documentazione XML, più `Assert.ThrowsAny<JsonException>` nel test del JSON malformato. Nessun generatore modificato. 1.172 blocchi XML ben formati (non percentuale di copertura). Le evidenze originali e il manifest sorgente sono in `docs/evidence/R14_CORRETTO_B/`.
 
@@ -14,4 +14,8 @@ R18: contorni Modulor ripresi dall’SVG utente, scala mano 2,26 m, due aperture
 
 R19: architettura Drawing Styles e primo esperimento DepthStudy. Default BotanicalDetailed; curva monotona sulle ombre parziali già calcolate e penna più leggera per i bordi interni classificati. Nessun generatore modificato; nessun nuovo algoritmo di aggregazione, ombra di contatto o z-buffer. Persistenza retrocompatibile in lettura, selettore UI e CLI, galleria per stile. 11 nuovi Fact, 322 attesi; R19: test superati secondo conferma utente; 322 casi attesi, TRX non ricevuto. Questo gate cumulativo copre anche le modifiche intermedie; giudizio visivo e warning non confermati. Vedere `AUDIT_R19.md` e `DRAWING_STYLES.md`.
 
-R20: ArchitecturalOutline, raggruppamento grafico delle masse organiche mediante proxy 3D e complete-link; nessuna modifica alle posizioni, ai poligoni di occlusione, alla generazione o ai caster. 12 nuovi Fact, 334 casi attesi. Collaudo R20 pendente; vedere AUDIT_R20.md e DRAWING_STYLES.md.
+R20: ArchitecturalOutline, raggruppamento grafico delle masse organiche mediante proxy 3D e complete-link; nessuna modifica alle posizioni, ai poligoni di occlusione, alla generazione o ai caster. 12 nuovi Fact, 334 casi attesi. Test R20 superati secondo conferma utente (334 attesi; TRX non ricevuto), confronto visivo non confermato; vedere AUDIT_R20.md e DRAWING_STYLES.md.
+
+R21: OrganicSketch, raggruppamento R20, tratteggio selettivo e prossimità spaziale dei caster sferici/capsulari nelle chiome delle latifoglie/arbusti e conifere LayeredConifer. Corretto appoggio a terra di entrambe le agavi in tutti gli stili. 14 nuovi casi (10 Fact + 4 Theory rows), 348 attesi; build e test R21 non eseguiti. Vedere `AUDIT_R21.md`.
+
+R22: ArchitecturalEngraving, enum 4. Tratteggio locale con asse strutturale proiettato o asse principale del contorno, quattro soglie e incrocio a 65 gradi. Contatto spaziale R21 e dettaglio richiesto non ridotto, masse non aggregate; gerarchia dei bordi R19. 13 nuovi casi (10 Fact + 3 Theory), 361 attesi. R21 e R22 non ancora collaudate. Ultima conferma utente R20. Vedere `AUDIT_R22.md`.

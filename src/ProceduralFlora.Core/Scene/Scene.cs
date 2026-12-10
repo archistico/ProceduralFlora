@@ -191,7 +191,7 @@ public static class SceneRenderer
         ShadowCasters? casters = null;
         if (options.Shading)
         {
-            casters = new ShadowCasters(options.Light);
+            casters = new ShadowCasters(options.Light, DrawingStyles.UsesContact(options.DrawingStyle));
             foreach (var e in scene.Elements) e.EmitCasters(casters, options);
             casters.Build();
         }

@@ -23,9 +23,9 @@ Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce sen
 | R17 | Figura di scala opzionale | Aggiunta uomo di scala tipo Le Corbusier nelle elevazioni con checkbox/UI, persistenza e CLI; collaudo pendente |
 | R18 | Modulor fedele e studio grafico | Correzione figura, compatibilità, otto test; studio stili, collaudo pendente |
 | R19 | Gate e contratto Drawing Styles | Fondazione implementata; DepthStudy sperimentale, gerarchia dei bordi e risposta tonale; 322 test attesi, superati secondo conferma utente (TRX non ricevuto) |
-| R20 | Architectural Outline | Implementata sintesi grafica mediante gruppi 3D, senza fondere i volumi; 334 casi attesi, collaudo e confronto visivo pendenti |
-| R21 | Organic Sketch | Ombre di contatto selettive e dettaglio fine contestuale, non rimozione indiscriminata |
-| R22 | Architectural Engraving | Tratteggi orientati localmente e gerarchia tonale |
+| R20 | Architectural Outline | Implementata sintesi grafica mediante gruppi 3D, senza fondere i volumi; 334 casi attesi, test superati secondo utente; confronto visivo pendente |
+| R21 | Organic Sketch e appoggio agavi | Prossimità 3D, ombre selettive, dettaglio fine, base agavi a quota zero; 348 casi attesi, collaudo pendente |
+| R22 | Architectural Engraving | Implementato orientamento locale, stratificazione tonale e contatto; 361 test attesi, collaudo pendente |
 | R23 | Faceted Sketch | Superfici irregolari e campiture locali |
 | R24 | Plan Symbols | Stili planimetrici indipendenti |
 | R25 | Livelli di dettaglio | Scala architettonica e confronto fra viste |

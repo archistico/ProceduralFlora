@@ -115,7 +115,7 @@ public sealed partial class MainViewModel : ViewModelBase
     /// <summary>Outline treatments available for foliage.</summary>
     public IReadOnlyList<string> OutlineStyles { get; } = ["Continuous silhouette", "Closed outlines", "Artistic lost edges"];
     /// <summary>Implemented drawing styles, in enumeration order.</summary>
-    public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline"];
+    public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline", "Organic sketch", "Architectural engraving"];
     /// <summary>Season names shown in the appearance controls.</summary>
     public IReadOnlyList<string> Seasons { get; } = Enum.GetNames<Season>();
     /// <summary>Projection and sheet choices shown in the view selector.</summary>
@@ -259,9 +259,13 @@ public sealed partial class MainViewModel : ViewModelBase
         }
     }
     /// <summary>Whether the selected outline policy permits artistic edge removal.</summary>
-    public bool HasLostEdges => UsesManualTonalControls && OutlineStyleIndex != (int)OutlineStyle.ClosedOutlines;
+    public bool HasLostEdges => UsesManualOutline && OutlineStyleIndex != (int)OutlineStyle.ClosedOutlines;
     /// <summary>Whether the selected style honors manual shading, cast shadows and outline controls.</summary>
     public bool UsesManualTonalControls => DrawingStyleIndex != (int)DrawingStyle.ArchitecturalOutline;
+    /// <summary>Whether the outline selector is applicable; architectural styles require continuous silhouettes.</summary>
+    public bool UsesManualOutline => DrawingStyleIndex < (int)DrawingStyle.ArchitecturalOutline;
+    /// <summary>Whether the hatch selector is applicable; engraving fixes the hatch family.</summary>
+    public bool UsesManualHatch => UsesManualTonalControls && DrawingStyleIndex != (int)DrawingStyle.ArchitecturalEngraving;
     /// <summary>Drawing style selector; changes request a new drawing without invalidating the generated scene.</summary>
     public int DrawingStyleIndex
     {
@@ -270,6 +274,8 @@ public sealed partial class MainViewModel : ViewModelBase
         {
             if (value < 0 || value >= DrawingStyleNames.Count || !Set(ref _drawingStyleIndex, value)) return;
             OnPropertyChanged(nameof(UsesManualTonalControls));
+            OnPropertyChanged(nameof(UsesManualHatch));
+            OnPropertyChanged(nameof(UsesManualOutline));
             OnPropertyChanged(nameof(HasLostEdges));
             Refresh(false, 0);
         }

@@ -35,3 +35,5 @@ R15: acquisiti i commenti aggiunti dall’utente nella R14 corretta B, 1.172 blo
 R19: documentati `DrawingStyle`, `DrawingStyles`, nuova categoria `StrokeKind.InternalOutline`, opzione di rendering, selettore desktop e test. La curva tonale non è un modello fisico; conservare espliciti dominio, precondizioni e limiti. Verifica sintattica statica, binding compilatore pendente.
 
 R20: contratti FoliageVolume (unità, proxy sferico, complete-link), opzione di stile e policy, registrazione dei proxy, UI e 12 nuovi test. Copertura non totale; compilazione XML pendente.
+
+R21: documentati policy OrganicSketch, risposta tonale, query di contatto, flag di indice, ancoraggio delle lamine e 14 casi di regressione. Verifica sintattica statica; compilatore da eseguire.

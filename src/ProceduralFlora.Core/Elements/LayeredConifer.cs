@@ -319,7 +319,8 @@ public sealed class LayeredConifer : SceneElement
             var tw = _trunk.Select(ToWorld).ToList();
             var up = tp[^1] - tp[0];
             Shading.Hatch(ctx, trunk, trunkPoly, Shading.Cylinder(ctx, tp, tl, _trunkR, tw, this, -1, 0.5, -0.15), 0.8,
-                Math.Atan2(up.Y, up.X), 11, keepAngle: opt.Hatch == HatchStyle.Dashed);
+                Math.Atan2(up.Y, up.X), 11, keepAngle: opt.Hatch == HatchStyle.Dashed,
+                engravingAngle: up.Length > 1e-8 ? Math.Atan2(up.Y, up.X) : null);
             // bark: a few long vertical lines on the shaded half
             var rng = _renderRng.Fork("bark");
             for (int k = 0; k < 3; k++)
@@ -406,6 +407,10 @@ public sealed class LayeredConifer : SceneElement
             double diffuse = Math.Max(0, normal.Dot(toLight));
             var surface = cw + ctx.Unproject(new Vec2(q.X - c.X, q.Y - c.Y)) + cam.Toward * (z * p.Thickness);
             double shadow = ctx.ShadowAt(surface, this, pi);
+            if (opt.DrawingStyle == DrawingStyle.OrganicSketch)
+                return DrawingStyles.OrganicTone(diffuse, shadow, ctx.ContactAt(surface, this, pi));
+            if (opt.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+                return DrawingStyles.EngravingTone(diffuse, shadow, ctx.ContactAt(surface, this, pi));
             // in elevation, the part of the tier tucked under the next one is dark
             double under = plan ? 0 : Math.Clamp((q.Y - mid.Y) / hh * 0.36 + 0.05, 0, 0.42);
             return Math.Clamp(1.02 * (1 - diffuse) + 0.43 * shadow + 0.32 * under - 0.30, 0, 1);
@@ -413,7 +418,9 @@ public sealed class LayeredConifer : SceneElement
 
         FoliageOutlines.Add(item, poly, opt, c, ctx.TowardLight, opt.LostEdges * 0.6,
             opt.Shading ? Tone : null, _noise, 0.4 / _spec.Needle, _spec.Needle * 0.8);
-        Shading.Hatch(ctx, item, poly, Tone, 1, seed: (uint)pi * 13 + 7);
+        var sprayAxis = ctx.Project(ToWorld(Spine(p, 1))) - ctx.Project(ToWorld(Spine(p, p.Start)));
+        Shading.Hatch(ctx, item, poly, Tone, 1, seed: (uint)pi * 13 + 7,
+            engravingAngle: sprayAxis.Length > 1e-8 ? Math.Atan2(sprayAxis.Y, sprayAxis.X) : null);
 
         // texture: branching needle strokes on the lit and half-lit parts, aligned with the spray
         if (opt.TextureDensity > 0)

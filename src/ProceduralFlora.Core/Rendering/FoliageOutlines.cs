@@ -41,7 +41,7 @@ public static class FoliageOutlines
             return;
         }
         item.FoliageBoundary = polygon;
-        item.FoliageVolume = options.DrawingStyle == DrawingStyle.ArchitecturalOutline ? volume : null;
+        item.FoliageVolume = DrawingStyles.GroupsFoliage(options.DrawingStyle) ? volume : null;
         item.FoliageKeep = Shapes.OutlinePredicate(center, towardLight, amount, tone, noise, frequency);
         item.FoliageMinLength = amount <= 0 ? 0 : minLength;
     }

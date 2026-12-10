@@ -1,6 +1,6 @@
-# Collaudo R20
+# Collaudo R22
 
-Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. R18 aggiunge otto casi Modulor ai 303 precedenti; R19 aggiunge 11 Fact DrawingStyleTests: 322 attesi, test R19 superati secondo utente (TRX non ricevuto). R20 aggiunge 12 Fact, 334 attesi.
+Punto di ingresso: `GATE_CUMULATIVO.md`. R14 corretta B ha superato 303/303 test, build XML e galleria standard; R15 conserva i sorgenti C# corretti, fissa le versioni dirette Avalonia e migliora la raccolta dei log. R18 aggiunge otto casi Modulor ai 303 precedenti; R19 aggiunge 11 Fact DrawingStyleTests: 322 attesi, test R19 superati secondo utente (TRX non ricevuto). R20 aggiunge 12 Fact, 334 attesi, test superati secondo utente; TRX non ricevuto. R21 aggiunge 10 Fact e 4 righe Theory, 348 attesi. R22 aggiunge 10 Fact e 3 righe Theory, 361 attesi.
 
 Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 
@@ -8,7 +8,7 @@ Prerequisiti: .NET 10 SDK e accesso a NuGet per restore iniziale. Dalla radice:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1
 ```
 
-Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R20-<stamp>-<id>/`. Il gate richiede esattamente 334 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
+Verifica manifest, restore/build Release, esecuzione xUnit e TRX, transcript, inventario NuGet e stato in `artifacts/test-results/R22-<stamp>-<id>/`. Il gate richiede esattamente 361 test totali, eseguiti e superati, nessun fallimento e codice di uscita zero. Per modifiche future alla suite aggiornare il conteggio atteso esplicitamente. Usare `-SkipManifest` solo dopo modifiche locali consapevoli.
 
 303 casi precedenti: 14 R12 + 7 R11 + 36 R01 + 27 R02 + 16 R03 + 30 R04 (22 clipping, 8 DXF) + 24 R05 + 19 R06 + 25 R07 + 27 R08 + 29 R09 + 45 R10 + 4 nuove righe di AllTypes R01. R02/R03/R04 passati secondo conferma utente, R03 approvata esteticamente. Il gate cumulativo R14 corretta B è stato eseguito dall’utente: 303/303. Le note di fase sottostanti sono storiche; non equivalgono a verifiche grafiche o GUI già effettuate.
 
@@ -136,3 +136,11 @@ Per confronto: `tools/review-gallery.ps1 -DrawingStyle BotanicalDetailed` e `too
 ## R20
 
 12 Fact in `ArchitecturalOutlineTests.cs`: policy immutabile e identità stili precedenti; distanza 3D, complete-link, rapporto di scala e metadati assenti; cucitura interna soppressa, cambio profondità, massa interposta, clipping del dettaglio; silhouette reale elevazione/pianta; felce deterministica SVG/DXF; round-trip preset/history e profili. Verifiche runtime pendenti.
+
+## R21
+
+`OrganicSketchTests.cs`: 10 Fact e 4 casi Theory; policy, tono selettivo, prossimità sferica/capsulare, indipendenza dalla luce e owner, caster grandi, silhouette, determinismo SVG/DXF, persistenza, appoggio delle due agavi in elevazione (due seed, quattro azimuth e due stadi). Test da eseguire.
+
+## R22
+
+`ArchitecturalEngravingTests.cs`: 13 casi per asse locale (rotazione, suddivisione, inversione, traslazione, fallback), soglie e clipping, policy, contatto, silhouette, determinismo SVG/DXF, persistenza. Da eseguire.

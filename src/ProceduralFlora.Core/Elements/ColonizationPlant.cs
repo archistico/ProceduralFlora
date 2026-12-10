@@ -881,7 +881,7 @@ public sealed class ColonizationPlant : SceneElement
                 }
                 var axisDir = pts[^1] - pts[0];
                 Shading.Hatch(ctx, item, poly, Tone, 0.85, opt.Hatch == HatchStyle.Dashed ? Math.Atan2(axisDir.Y, axisDir.X) : _spec.HatchAngle + Math.PI / 2,
-                    (uint)ci * 31 + 3, keepAngle: true);
+                    (uint)ci * 31 + 3, keepAngle: true, engravingAngle: axisDir.Length > 1e-8 ? Math.Atan2(axisDir.Y, axisDir.X) : null);
 
                 // a few bark marks along the limb
                 if (maxR > 0.9)
@@ -1012,6 +1012,12 @@ public sealed class ColonizationPlant : SceneElement
                     : c3 + ctx.Unproject(p - c) + cam.Toward * (z * r * m.Form!.ShadowScale);
                 double diffuse = Math.Max(0, normal.Dot(toLight));
                 double shadow = ctx.ShadowAt(surface, this, massIndex);
+                if (opt.DrawingStyle == DrawingStyle.OrganicSketch)
+                    return DrawingStyles.OrganicTone(Math.Max(0, normal.Normalized().Dot(toLight)), shadow,
+                        ctx.ContactAt(surface, this, massIndex));
+                if (opt.DrawingStyle == DrawingStyle.ArchitecturalEngraving)
+                    return DrawingStyles.EngravingTone(Math.Max(0, normal.Normalized().Dot(toLight)), shadow,
+                        ctx.ContactAt(surface, this, massIndex));
                 double inner = Math.Clamp(1 - surface.DistanceTo(crownC) / crownR, 0, 1);
                 if (drafting)
                     return Math.Clamp(1.15 * (1 - diffuse) + 0.55 * shadow + 0.3 * inner + 0.55 * lowness + 0.45 * underCrown - 0.3 + seasonBias, 0, 1);
@@ -1020,7 +1026,7 @@ public sealed class ColonizationPlant : SceneElement
 
             // outline, left open on the bright side facing the light
             Func<Vec2, double>? toneFn = opt.Shading ? Tone : null;
-            FoliageVolume? volume = opt.DrawingStyle == DrawingStyle.ArchitecturalOutline && m.Form is not null
+            FoliageVolume? volume = DrawingStyles.GroupsFoliage(opt.DrawingStyle) && m.Form is not null
                 ? new FoliageVolume(c3, m.Radius * bloom * gs * m.Form.ShadowScale) : null;
             FoliageOutlines.Add(item, poly, opt, c, light, opt.LostEdges, toneFn, _noise,
                 0.35 / Math.Max(0.5, s.LeafSize), s.LeafSize * 0.6, volume);

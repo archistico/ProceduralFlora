@@ -14,11 +14,12 @@ public static class Hatching
     /// <param name="angle">Line angle in radians in drawing coordinates.</param>
     /// <param name="spacing">Positive line spacing in drawing units.</param>
     /// <param name="phase">Offset of the global hatch grid in drawing units.</param>
-    /// <returns>Clipped hatch polylines, or an empty list for invalid or excessively dense input.</returns>
+    /// <returns>Clipped hatch polylines, or an empty list for invalid, unrepresentable or excessively dense input (more than 4000 grid intervals).</returns>
     public static List<List<Vec2>> Lines(Polygon poly, double angle, double spacing, double phase = 0)
     {
         var result = new List<List<Vec2>>();
-        if (spacing <= 0 || poly.Count < 3) return result;
+        if (!double.IsFinite(spacing) || spacing <= 0 || !double.IsFinite(angle) ||
+            !double.IsFinite(phase) || poly.Count < 3) return result;
         var d = Vec2.FromAngle(angle);
         var n = d.Perp;
         var b = poly.Bounds;
@@ -31,8 +32,8 @@ public static class Hatching
             nMin = Math.Min(nMin, pn); nMax = Math.Max(nMax, pn);
             dMin = Math.Min(dMin, pd); dMax = Math.Max(dMax, pd);
         }
-        int k0 = (int)Math.Ceiling((nMin - phase) / spacing), k1 = (int)Math.Floor((nMax - phase) / spacing);
-        if (k1 - k0 > 4000) return result;
+        if (!TryGridRange(Math.Ceiling((nMin - phase) / spacing),
+                Math.Floor((nMax - phase) / spacing), 4000, out int k0, out int k1)) return result;
         for (int k = k0; k <= k1; k++)
         {
             WorkCancellation.Check();
@@ -44,7 +45,28 @@ public static class Hatching
         return result;
     }
 
-    /// <summary>One layer of tonal hatching: drawn where the tone exceeds <see cref="Threshold"/>.</summary>
+    /// <summary>Checks an inclusive integral grid range before converting its bounds to integers.</summary>
+    /// <param name="first">First grid index, already rounded to an integer.</param>
+    /// <param name="last">Last grid index, already rounded to an integer.</param>
+    /// <param name="maxIntervals">Maximum permitted difference between last and first.</param>
+    /// <param name="start">First integer index on success; zero otherwise.</param>
+    /// <param name="end">Last integer index on success; zero otherwise.</param>
+    /// <returns>False for empty, nonfinite, overflowing or excessively large ranges.</returns>
+    /// <remarks>The final index must be below Int32.MaxValue so an inclusive loop can increment safely.</remarks>
+    internal static bool TryGridRange(double first, double last, int maxIntervals, out int start, out int end)
+    {
+        start = end = 0;
+        if (!double.IsFinite(first) || !double.IsFinite(last) || first < int.MinValue ||
+            last >= int.MaxValue || last < first || last - first > maxIntervals ||
+            first != Math.Truncate(first) || last != Math.Truncate(last)) return false;
+        start = (int)first; end = (int)last;
+        return true;
+    }
+
+    /// <summary>One layer of tonal hatching, drawn above its darkness threshold.</summary>
+    /// <param name="Threshold">Minimum darkness in the sampled tone field.</param>
+    /// <param name="AngleOffset">Angular offset from the base hatch angle, in radians.</param>
+    /// <param name="Phase">Fractional offset of the layer's line grid.</param>
     public readonly record struct ToneLayer(double Threshold, double AngleOffset, double Phase);
 
     /// <summary>
@@ -139,13 +161,14 @@ public static class Hatching
     /// <param name="tone">Tone evaluator from zero (white) to one (black).</param>
     /// <param name="spacing">Positive hatch spacing in drawing units.</param>
     /// <param name="angle">Base hatch orientation in radians.</param>
-    /// <param name="layers">Optional nonempty, threshold-ordered hatch layers; null selects defaults.</param>
+    /// <param name="layers">Threshold-ordered hatch layers; null selects defaults, empty disables the hatch.</param>
     /// <param name="minLength">Minimum retained stroke length as a multiple of spacing.</param>
-    /// <returns>Hatch runs, or an empty list for fewer than three polygon vertices or nonpositive spacing.</returns>
+    /// <returns>Hatch runs, or an empty list for invalid spacing or angle, insufficient vertices, or no layers.</returns>
     public static List<List<Vec2>> Tone(Polygon poly, Func<Vec2, double> tone, double spacing, double angle,
                                         ToneLayer[]? layers = null, double minLength = 0.5)
     {
-        if (poly.Count < 3 || spacing <= 0) return [];
+        if (poly.Count < 3 || !double.IsFinite(spacing) || spacing <= 0 ||
+            !double.IsFinite(angle) || layers is { Length: 0 }) return [];
         return Tone(new ToneField(poly, tone, spacing), spacing, angle, layers, minLength);
     }
 
@@ -153,7 +176,7 @@ public static class Hatching
     /// <param name="field">Tone field and its associated clipping polygon.</param>
     /// <param name="spacing">Positive hatch spacing in drawing units.</param>
     /// <param name="angle">Base hatch orientation in radians.</param>
-    /// <param name="layers">Ordered threshold layers, or null for defaults; must be nonempty when supplied.</param>
+    /// <param name="layers">Ordered threshold layers; null selects defaults, empty disables the hatch.</param>
     /// <param name="minLength">Minimum retained length expressed as a multiple of spacing.</param>
     /// <returns>Clipped and simplified hatch runs.</returns>
     /// <remarks>Layers are assumed to be ordered by ascending threshold; iteration stops at the first threshold above the field maximum.</remarks>
@@ -162,7 +185,8 @@ public static class Hatching
         layers ??= DefaultLayers;
         var result = new List<List<Vec2>>();
         var poly = field.Poly;
-        if (field.Max < layers[0].Threshold) return result;
+        if (layers.Length == 0 || !double.IsFinite(spacing) || spacing <= 0 ||
+            !double.IsFinite(angle) || field.Max < layers[0].Threshold) return result;
 
         // slight wobble of the threshold so that layer boundaries are not ruler-straight
         double Sample(Vec2 p) => field.Sample(p) + 0.045 * Math.Sin(p.X * 1.31 + Math.Sin(p.Y * 0.73) * 2.1);
@@ -194,6 +218,13 @@ public static class Hatching
     /// flecks, half-tones broken lines, shadows continuous lines). Above <paramref name="doubling"/> a second set
     /// of lines is interleaved, which takes the undersides of the masses almost to black.
     /// </summary>
+    /// <param name="field">Sampled darkness field and clipping polygon.</param>
+    /// <param name="spacing">Positive hatch spacing in drawing units.</param>
+    /// <param name="angle">Global hatch angle in radians.</param>
+    /// <param name="seed">Deterministic seed controlling breaks along hatch lines.</param>
+    /// <param name="doubling">Darkness threshold for a second interleaved set.</param>
+    /// <param name="floor">Minimum darkness for the first set.</param>
+    /// <returns>Clipped and simplified dashed hatch runs.</returns>
     public static List<List<Vec2>> Dashed(ToneField field, double spacing, double angle, uint seed,
                                           double doubling = 0.62, double floor = 0.16)
     {
@@ -247,6 +278,11 @@ public static class Hatching
     /// Regions of a polygon where the tone exceeds <paramref name="threshold"/>, as closed polygons
     /// (marching squares on the sampled field, smoothed). Used for the optional solid shadow fills.
     /// </summary>
+    /// <param name="field">Sampled darkness field and clipping polygon.</param>
+    /// <param name="threshold">Darkness threshold above which the region is retained.</param>
+    /// <param name="minArea">Additional minimum polygon area in squared drawing units.</param>
+    /// <returns>Smoothed threshold contour polygons.</returns>
+    /// <remarks>Independent rings are returned as polygons; this is not a multi-ring material representation.</remarks>
     public static List<Polygon> Regions(ToneField field, double threshold, double minArea = 0)
     {
         var result = new List<Polygon>();
@@ -337,6 +373,13 @@ public static class Hatching
     /// minus a copy of the polygon shifted towards the light. Ends near the lit side are
     /// randomly shortened for a softer, hand-made transition.
     /// </summary>
+    /// <param name="poly">Projected region to shade.</param>
+    /// <param name="towardLight">Projected direction towards the light.</param>
+    /// <param name="shift">Distance of the translated exclusion polygon in drawing units.</param>
+    /// <param name="angle">Hatch direction in radians.</param>
+    /// <param name="spacing">Positive hatch spacing in drawing units.</param>
+    /// <param name="rng">Random stream used to shorten lit endpoints.</param>
+    /// <returns>Hatch strokes in the crescent-shaped remainder.</returns>
     public static List<List<Vec2>> Crescent(Polygon poly, Vec2 towardLight, double shift, double angle, double spacing, Rng rng)
     {
         var lines = Lines(poly, angle, spacing);

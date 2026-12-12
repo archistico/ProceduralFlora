@@ -47,6 +47,18 @@ public sealed class ShadowCasters
     /// <summary>Number of registered caster volumes, before spatial indexing.</summary>
     public int Count => _items.Count;
 
+    /// <summary>Copies the actual registered light-space proxies into world coordinates for inspection.</summary>
+    /// <param name="target">Diagnostic observer receiving world-space proxies.</param>
+    internal void Capture(DiagnosticCapture target)
+    {
+        foreach (var c in _items)
+        {
+            WorkCancellation.Check();
+            target.Caster(c.Owner, _u * c.A.X + _v * c.A.Y + _toLight * c.WA,
+                _u * c.B.X + _v * c.B.Y + _toLight * c.WB, c.R, c.Density);
+        }
+    }
+
     /// <summary>Projects a world point onto the plane perpendicular to the light.</summary>
     /// <param name="p">World-space point.</param>
     /// <returns>Two-dimensional light-plane coordinates.</returns>

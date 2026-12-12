@@ -1,10 +1,14 @@
 [CmdletBinding()]
-param([switch]$AllViews, [switch]$AllSeeds, [ValidateSet("BotanicalDetailed", "DepthStudy", "ArchitecturalOutline", "OrganicSketch", "ArchitecturalEngraving", "FacetedSketch")][string]$DrawingStyle = "BotanicalDetailed", [switch]$PlanOnly, [ValidateSet("Inherit", "CrownOutline", "CrownAndBranches", "BranchSkeleton", "Stippled", "BotanicalTexture")][string]$PlanStyle = "Inherit")
+param([switch]$AllViews, [switch]$AllSeeds, [ValidateSet("BotanicalDetailed", "DepthStudy", "ArchitecturalOutline", "OrganicSketch", "ArchitecturalEngraving", "FacetedSketch")][string]$DrawingStyle = "BotanicalDetailed", [switch]$PlanOnly, [ValidateSet("Inherit", "CrownOutline", "CrownAndBranches", "BranchSkeleton", "Stippled", "BotanicalTexture")][string]$PlanStyle = "Inherit", [ValidateSet("Symbolic", "Architectural", "Detailed", "Illustrative")][string]$DetailLevel = "Illustrative", [string]$OutputDirectory, [switch]$Representative, [switch]$LocalDepth)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj'
 $stamp = (Get-Date -Format 'yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8)
-$out = Join-Path $root "artifacts/gallery-r24-$DrawingStyle-$PlanStyle-$stamp"
+$out = Join-Path $root "artifacts/gallery-r32-$DrawingStyle-$PlanStyle-$DetailLevel-$stamp"
+if ($OutputDirectory) {
+    $out = [IO.Path]::GetFullPath($OutputDirectory)
+    if (Test-Path -LiteralPath $out) { throw "Gallery output already exists: $out" }
+}
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 # One entry per explicit variant, plus Auto for families without an explicit variant.
 $families = [ordered]@{
@@ -26,6 +30,17 @@ $families = [ordered]@{
     FloweringHerb = @('Daisy','Clustered')
     Agave = @('OpenRosette','CompactRosette')
     Cactus = @('Columnar','Paddle')
+}
+if ($Representative) {
+    $families = [ordered]@{
+        BroadleafTree = @('Round','Weeping')
+        ConiferTree = @('Tiered')
+        PineTree = @('Umbrella')
+        PalmTree = @('Fan')
+        RoundedShrub = @('Round')
+        Agave = @('OpenRosette')
+        Composition = @('Auto')
+    }
 }
 $views = @('Elevation')
 if ($AllViews) { $views += @('Plan','Axonometric') }
@@ -49,7 +64,9 @@ foreach ($family in $families.Keys) {
                 $case = $name
                 $base = Join-Path $out $name
                 $watch = [Diagnostics.Stopwatch]::StartNew()
-                $messages = & dotnet run --project $project -c Release --no-build --no-restore -- --type $family --variant $variant --seed $seed --view $view --azimuth 31 --profile Custom --drawingstyle $DrawingStyle --planstyle $PlanStyle --out "$base.svg" --dxf "$base.dxf" 2>&1
+                $cliArgs = @('--type',$family,'--variant',$variant,'--seed',$seed,'--view',$view,'--azimuth','31','--profile','Custom','--drawingstyle',$DrawingStyle,'--planstyle',$PlanStyle,'--lod',$DetailLevel,'--out',"$base.svg",'--dxf',"$base.dxf")
+                if ($LocalDepth) { $cliArgs += '--localdepth' }
+                $messages = & dotnet run --project $project -c Release --no-build --no-restore -- @cliArgs 2>&1
                 $code = $LASTEXITCODE
                 $watch.Stop()
                 $messages | Out-File -LiteralPath "$base.log" -Encoding utf8
@@ -64,9 +81,14 @@ foreach ($family in $families.Keys) {
                     if (-not [int]::TryParse($dxf[$i], [ref]$group)) { throw "Invalid DXF group code: $name line $i" }
                 }
                 [pscustomobject]@{
-                    Family = $family; Variant = $variant; Seed = $seed; View = $view; DrawingStyle = $DrawingStyle; PlanStyle = $PlanStyle
+                    Family = $family; Variant = $variant; Seed = $seed; View = $view; DrawingStyle = $DrawingStyle; PlanStyle = $PlanStyle; DetailLevel = $DetailLevel; LocalDepth = [bool]$LocalDepth
                     TotalMs = $watch.ElapsedMilliseconds
                     Svg = "$name.svg"; Dxf = "$name.dxf"
+                    SvgBytes = (Get-Item -LiteralPath "$base.svg").Length
+                    DxfBytes = (Get-Item -LiteralPath "$base.dxf").Length
+                    PolylineCount = $svg.SelectNodes("//*[local-name()='polyline']").Count
+                    FillPathCount = $svg.SelectNodes("//*[local-name()='g' and @id='fills']/*[local-name()='path']").Count
+                    SvgScale = ([regex]::Match($svg.OuterXml, 'scale 1:([0-9.]+)').Groups[1].Value)
                     SvgSha256 = (Get-FileHash -LiteralPath "$base.svg" -Algorithm SHA256).Hash
                     DxfSha256 = (Get-FileHash -LiteralPath "$base.dxf" -Algorithm SHA256).Hash
                 } | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8 -Append

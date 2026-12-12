@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using ProceduralFlora.Rendering;
+using ProceduralFlora.Geometry;
 
 namespace ProceduralFlora.Processing;
 
@@ -49,7 +50,8 @@ public static class PlateHistoryStore
     /// <exception cref="InvalidDataException">Unsupported version, incomplete snapshot, excess versioned entries or invalid plate configuration.</exception>
     /// <remarks>Legacy arrays keep their default-value compatibility. All entries are checked before the display limit is applied.</remarks>
     /// <exception cref="JsonException">Malformed JSON.</exception>
-    public static List<PlateConfiguration> Read(string path)
+    /// <param name="compatibilityWarning">Optional callback when a retired engine is restored as Legacy.</param>
+    public static List<PlateConfiguration> Read(string path, Action<string>? compatibilityWarning = null)
     {
         byte[] payload;
         try
@@ -62,10 +64,11 @@ public static class PlateHistoryStore
         // Preserve the BOM detection of the old File.ReadAllText implementation.
         using var reader = new StreamReader(new MemoryStream(payload), Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
         using var document = JsonDocument.Parse(reader.ReadToEnd());
+        var readOptions = RetiredEngineCompatibility.ReadOptions(JsonOptions, true, compatibilityWarning);
         List<PlateConfiguration> entries;
         if (document.RootElement.ValueKind == JsonValueKind.Array)
         {
-            var legacy = document.RootElement.Deserialize<List<GenerationSettings>>(JsonOptions) ?? throw new InvalidDataException("Invalid legacy history.");
+            var legacy = document.RootElement.Deserialize<List<GenerationSettings>>(readOptions) ?? throw new InvalidDataException("Invalid legacy history.");
             entries = legacy.Select(s => new PlateConfiguration(s, ViewKind.Elevation, 0,
                 new RenderOptions { Dimensions = false, Leafless = s?.Leafless ?? false })).ToList();
         }
@@ -77,7 +80,7 @@ public static class PlateHistoryStore
                 throw new InvalidDataException("Invalid version-one history entries array.");
             foreach (var entry in array.EnumerateArray())
                 PresetLibraryStore.ValidateConfigurationShape(entry, allowComputedLight: true);
-            var history = document.RootElement.Deserialize<HistoryDocument>(JsonOptions);
+            var history = document.RootElement.Deserialize<HistoryDocument>(readOptions);
             if (history is null || history.Version != Version || history.Entries is null)
                 throw new InvalidDataException("Unsupported plate history format.");
             entries = history.Entries;
@@ -132,16 +135,37 @@ public static class PlateHistoryStore
     /// <param name="entry">Configuration to validate against the desktop control ranges.</param>
     public static void Validate(PlateConfiguration entry)
     {
-        if (entry?.Settings is not { } s || entry.Options is not { } o || string.IsNullOrWhiteSpace(s.Seed) ||
-            !Enum.IsDefined(s.Type) || !FloraFactory.VariantsOf(s.Type).Contains(s.Variant) ||
-            !Enum.IsDefined(entry.View) || !Enum.IsDefined(o.OutlineStyle) || !Enum.IsDefined(o.Season) || !Enum.IsDefined(o.DrawingStyle) || !Enum.IsDefined(o.PlanStyle) ||
-            !Enum.IsDefined(o.Lighting) || !Enum.IsDefined(o.Hatch) || !Enum.IsDefined(o.Layout) ||
-            !InRange(entry.Azimuth, 0, 360) || !InRange(s.HeightScale, 0.5, 1.6) || !InRange(s.LeafSizeScale, 0.5, 2) ||
-            s.Companions is < 0 or > 14 || !InRange(o.HatchSpacing, 0.55, 2.75) || !InRange(o.TextureDensity, 0, 2) ||
-            !InRange(o.Growth, 0.05, 1) || !InRange(o.FillThreshold, 0.6, 0.97) || !InRange(o.LostEdges, 0, 1) ||
-            !new[] { s.ClearTrunk, s.CrownWidth, s.WoodThickness, s.Foliage, s.MassSize, s.BranchDensity, s.Irregularity, s.Roughness }.All(v => InRange(v, 0, 1)) ||
-            !double.IsFinite(o.HatchAngle) || !double.IsFinite(o.Light.Length) || o.Light.Length < 1e-8 || o.SeriesStages is < 2 or > 8)
-            throw new InvalidDataException("Invalid plate configuration.");
+        if (entry?.Settings is not { } s || entry.Options is not { } o)
+            throw new InvalidDataException("Invalid plate configuration: missing settings or options.");
+        void Range(string name, double value, double min, double max)
+        {
+            if (!InRange(value, min, max)) throw new InvalidDataException(FormattableString.Invariant($"{name} must be in {min}..{max}."));
+        }
+        void Choice<T>(string name, T value) where T : struct, Enum
+        {
+            if (!Enum.IsDefined(value)) throw new InvalidDataException($"Invalid {name}. Valid values: {string.Join(", ", Enum.GetNames<T>())}.");
+        }
+        if (string.IsNullOrWhiteSpace(s.Seed)) throw new InvalidDataException("Seed must not be empty.");
+        Choice(nameof(s.Type), s.Type); Choice(nameof(s.Architecture), s.Architecture);
+        FoliageMassPolicy.Validate(s);
+        var variants = FloraFactory.VariantsOf(s.Type);
+        if (!variants.Contains(s.Variant)) throw new InvalidDataException($"Invalid Variant {s.Variant} for {s.Type}. Valid values: {string.Join(", ", variants)}.");
+        Choice(nameof(entry.View), entry.View); Choice(nameof(o.OutlineStyle), o.OutlineStyle);
+        Choice(nameof(o.Season), o.Season); Choice(nameof(o.DrawingStyle), o.DrawingStyle);
+        Choice(nameof(o.PlanStyle), o.PlanStyle); Choice(nameof(o.DetailLevel), o.DetailLevel);
+        Choice(nameof(o.Lighting), o.Lighting); Choice(nameof(o.Hatch), o.Hatch); Choice(nameof(o.Layout), o.Layout);
+        Range(nameof(entry.Azimuth), entry.Azimuth, 0, 360);
+        Range(nameof(s.HeightScale), s.HeightScale, 0.5, 1.6); Range(nameof(s.LeafSizeScale), s.LeafSizeScale, 0.5, 2);
+        Range(nameof(s.Companions), s.Companions, 0, 14); Range(nameof(o.HatchSpacing), o.HatchSpacing, 0.55, 2.75);
+        Range(nameof(o.TextureDensity), o.TextureDensity, 0, 2); Range(nameof(o.Growth), o.Growth, 0.05, 1);
+        Range(nameof(o.FillThreshold), o.FillThreshold, 0.6, 0.97); Range(nameof(o.LostEdges), o.LostEdges, 0, 1);
+        foreach (var (name, value) in new[] { (nameof(s.ClearTrunk), s.ClearTrunk), (nameof(s.CrownWidth), s.CrownWidth),
+            (nameof(s.WoodThickness), s.WoodThickness), (nameof(s.Foliage), s.Foliage), (nameof(s.MassSize), s.MassSize),
+            (nameof(s.BranchDensity), s.BranchDensity), (nameof(s.Irregularity), s.Irregularity), (nameof(s.Roughness), s.Roughness) })
+            Range(name, value, 0, 1);
+        if (!double.IsFinite(o.HatchAngle)) throw new InvalidDataException("HatchAngle must be finite.");
+        if (!double.IsFinite(o.Light.Length) || o.Light.Length < 1e-8) throw new InvalidDataException("Light must be finite and nonzero.");
+        Range(nameof(o.SeriesStages), o.SeriesStages, 2, 8);
     }
 
     /// <summary>Tests a finite value against a closed numeric interval with roundoff tolerance.</summary>

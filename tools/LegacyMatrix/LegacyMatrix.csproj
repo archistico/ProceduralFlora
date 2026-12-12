@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>flora-legacy-matrix</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj" />
+  </ItemGroup>
+</Project>

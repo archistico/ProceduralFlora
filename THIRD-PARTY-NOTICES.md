@@ -37,3 +37,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Modulor scale figure
+
+The optional scale figure is derived from the SVG supplied by the user (`docs/reference/Le_Corbusier_Modulor.svg`). Its redistribution license has not been independently established. Verify rights before public distribution. This notice does not claim that the figure is licensed under the fishdraw MIT license.

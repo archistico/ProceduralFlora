@@ -1,0 +1,37 @@
+{
+  "le09-production-review-original.zip": {
+    "exports_verified": 12,
+    "manifest": "4DA3C27332F6916BC7937A456E11991B29F637DB5186B332F300FA0849A5F468",
+    "archive_sha256": "8edebe86d1d2dfea8bd46f3627240ea514099e547760cc19ae3035af3ebe4932"
+  },
+  "le10-handoff-r1-production-review-original.zip": {
+    "exports_verified": 12,
+    "manifest": "F1B52AFAC218BB5A17A06B78ECA2744983D9783721FEB5784F345A469774CD9C",
+    "archive_sha256": "345ed76b987b31877287f97d87762867beaaaa3d87daa0e6f27657bf4b2d8b82"
+  },
+  "le10-handoff-r1-benchmark-original.zip": {
+    "archive_sha256": "d35ba85a6618d7e1447c8086563bd61527f0d2a049ebaa728729ad0b9e468848",
+    "crc": "ok"
+  },
+  "baseline_manifest_entries": 204,
+  "baseline_manifest_sha256": "f1b52afac218bb5a17a06b78eca2744983d9783721feb5784f345a469774cd9c",
+  "legacy_le09_le10_identical": 6,
+  "benchmark_review_identical": 12,
+  "source_variant_hashes_if_no_bom_change": {
+    "A": "52bb0917739b5a4eacb338a599cb351ff2062eeb3ac4c6475264995904f18e93",
+    "B": "07ecaef8373b8bae21f6003d82355af6fb19e5030bc4063021f0db4ee64a3ea1",
+    "C": "3980601fbe40e8adfec8a94befc3be6a2bf3a22c90fa23ae18bed0ad4f54d4d0",
+    "D": "ec3b2f692681f81bcf9688e9dba31de319f09d0aacf892ae695593f50e2d00c0"
+  },
+  "status": "Static checks only; diagnostic script, builds and renders not executed (no PowerShell or .NET SDK).",
+  "user_gate": {
+    "Scope": "Full",
+    "FullGate": true,
+    "Expected": 575,
+    "Total": 575,
+    "Executed": 575,
+    "Passed": 574,
+    "Failed": 1,
+    "ExitCode": 1
+  }
+}

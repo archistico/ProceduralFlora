@@ -183,6 +183,11 @@ public readonly record struct Vec3(double X, double Y, double Z)
 }
 
 /// <summary>Axis aligned 2D bounding box.</summary>
+/// <param name="MinX">Minimum horizontal coordinate.</param>
+/// <param name="MinY">Minimum vertical coordinate.</param>
+/// <param name="MaxX">Maximum horizontal coordinate.</param>
+/// <param name="MaxY">Maximum vertical coordinate.</param>
+/// <remarks>Coordinates share the units of the bounded geometry. Inverted extents represent an empty box.</remarks>
 public readonly record struct BBox(double MinX, double MinY, double MaxX, double MaxY)
 {
     /// <summary>Empty sentinel, with inverted infinite extents; use IsEmpty before measuring.</summary>

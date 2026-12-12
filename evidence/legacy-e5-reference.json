@@ -1,0 +1,44 @@
+{
+  "source": "evidence/r34f-e5-windows-review.json",
+  "sourceSha256": "218b5ffaba1b4f837293a2a4ab98cca3c75e8dba4e6f67594edf04f004d31962",
+  "seed": "Quercolia ventosa",
+  "plates": [
+    {
+      "Mode": "legacy",
+      "View": "Elevation",
+      "ProcessSeconds": 0.793,
+      "GenerateMs": 93,
+      "RenderMs": 616,
+      "Strokes": 867,
+      "SvgBytes": 97888,
+      "DxfBytes": 343988,
+      "SvgSha256": "AC01C934EE67EF432ED4A5D241077886F70AD3216E43C5BC01C74A55815B02C4",
+      "DxfSha256": "05077224962556D70A5DC234AD69061AC5487CC5FC3FC1A344F4F20C05A7D8CF"
+    },
+    {
+      "Mode": "legacy",
+      "View": "Plan",
+      "ProcessSeconds": 0.672,
+      "GenerateMs": 91,
+      "RenderMs": 502,
+      "Strokes": 824,
+      "SvgBytes": 94476,
+      "DxfBytes": 329739,
+      "SvgSha256": "048016754F1F888C988195978BDFDF9C5B48DE870BC7C74525268D1EF3DFF50C",
+      "DxfSha256": "FDEF103B39EB271EC17B604CC29D00B0D2A5763B6A27A256235D04108C6C65F3"
+    },
+    {
+      "Mode": "legacy",
+      "View": "Axonometric",
+      "ProcessSeconds": 0.959,
+      "GenerateMs": 90,
+      "RenderMs": 789,
+      "Strokes": 805,
+      "SvgBytes": 94964,
+      "DxfBytes": 342071,
+      "SvgSha256": "AC36D7F77F79C49CC09F4481EC82848E45FD40E9A20A612C37F9324621B60861",
+      "DxfSha256": "44D4538DF66AB165296DD1408C9220AA86889CAD8191955141EC17F0EB836D28"
+    }
+  ],
+  "note": "Legacy vector reference subset, original hashes unchanged. Original evidence in LE07-R1 archive."
+}

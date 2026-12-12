@@ -34,6 +34,12 @@ public enum TextAnchor
 /// A text on the plate. <see cref="Position"/> is the anchor point on the baseline, <see cref="Size"/> the cap
 /// height in world units, <see cref="Rotation"/> in degrees clockwise on screen (-90 = reading bottom-up).
 /// </summary>
+/// <param name="Position">Baseline anchor in drawing coordinates.</param>
+/// <param name="Text">Label content.</param>
+/// <param name="Size">Nominal cap height in world units.</param>
+/// <param name="Anchor">Horizontal alignment relative to the anchor.</param>
+/// <param name="Rotation">Clockwise screen rotation in degrees.</param>
+/// <param name="Italic">Whether the renderer requests italic text.</param>
 public sealed record PlateLabel(Vec2 Position, string Text, double Size, TextAnchor Anchor = TextAnchor.Middle,
                                 double Rotation = 0, bool Italic = false)
 {
@@ -117,10 +123,12 @@ public sealed class Plate
 
     /// <summary>Translates strokes, fills and labels into a new plate.</summary>
     /// <param name="d">Screen-space translation.</param>
-    /// <returns>Translated plate with recomputed bounds.</returns>
-    public Plate Translate(Vec2 d) => new(
+    /// <param name="preserveFrame">True to translate the reference frame instead of recomputing it from retained marks.</param>
+    /// <returns>Translated plate with recomputed or translated reference bounds.</returns>
+    public Plate Translate(Vec2 d, bool preserveFrame = false) => new(
         Strokes.Select(s => new Stroke(s.Points.Select(p => p + d).ToList(), s.Kind, s.Boundary)).ToList(),
-        Title, Subtitle, View, Labels.Select(l => l.Translate(d)).ToList(), PaperScale)
+        Title, Subtitle, View, Labels.Select(l => l.Translate(d)).ToList(), PaperScale,
+        preserveFrame ? new BBox(Bounds.MinX + d.X, Bounds.MinY + d.Y, Bounds.MaxX + d.X, Bounds.MaxY + d.Y) : null)
     {
         Fills = Fills.Select(f => f with { Shape = f.Shape.Translate(d), Holes = f.Holes.Select(h => h.Translate(d)).ToArray() }).ToList(),
     };
@@ -173,11 +181,27 @@ public static class SceneRenderer
     /// <returns>Vector plate including enabled annotations and fills.</returns>
     /// <param name="cancellationToken">Optional cooperative cancellation token.</param>
     public static Plate RenderSingle(FloraScene scene, Camera camera, RenderOptions options, BBox? frame = null, CancellationToken cancellationToken = default)
+        => RenderSingleCore(scene, camera, options, frame, cancellationToken, null);
+
+    /// <summary>Single-view pipeline shared by normal rendering and opt-in diagnostic capture.</summary>
+    /// <param name="scene">Generated scene.</param>
+    /// <param name="camera">Single orthographic view.</param>
+    /// <param name="options">Requested render options, resolved by view policy inside this call.</param>
+    /// <param name="frame">Optional fixed plate bounds.</param>
+    /// <param name="cancellationToken">Cooperative cancellation token; default inherits the current operation.</param>
+    /// <param name="diagnostics">Optional diagnostic observer.</param>
+    /// <returns>Vector plate after occlusion, annotations and detail filtering.</returns>
+    internal static Plate RenderSingleCore(FloraScene scene, Camera camera, RenderOptions options, BBox? frame,
+        CancellationToken cancellationToken, DiagnosticCapture? diagnostics)
     {
         using var operation = WorkCancellation.Enter(cancellationToken);
+        DetailLevels.Validate(options.DetailLevel);
         double requestedTexture = options.TextureDensity;
+        bool requestedLocalDepth = options.LocalSurfaceDepth;
         options = PlanSymbols.Resolve(options, camera.Kind);
         bool independentPlan = camera.Kind == ViewKind.Plan && options.PlanStyle != PlanStyle.Inherit;
+        // Paper-surface fills still use a global painter order. Never mix that order with local line visibility.
+        options = options with { LocalSurfaceDepth = requestedLocalDepth && !options.ShadowFills && !independentPlan };
         var planOverlay = new List<Stroke>();
         var skeletonItems = new HashSet<DepthItem>();
         // pen-scale: keep hatch density constant on paper whatever the size of the scene
@@ -199,7 +223,8 @@ public static class SceneRenderer
             foreach (var e in scene.Elements) e.EmitCasters(casters, options);
             casters.Build();
         }
-        var ctx = new RenderContext(camera, options) { Casters = casters };
+        var ctx = new RenderContext(camera, options) { Casters = casters, Diagnostics = diagnostics };
+        diagnostics?.Begin(scene, camera, options, casters);
         var drawing = new Drawing();
 
         var items = new List<DepthItem>();
@@ -209,18 +234,26 @@ public static class SceneRenderer
             int first = items.Count;
             bool woodySymbol = independentPlan && (e is ColonizationPlant || e is LayeredConifer);
             var elementContext = independentPlan && !woodySymbol
-                ? new RenderContext(camera, options with { TextureDensity = requestedTexture }) : ctx;
+                ? new RenderContext(camera, options with { TextureDensity = requestedTexture }) { Diagnostics = diagnostics } : ctx;
+            diagnostics?.BeginElement(e);
             e.Emit(elementContext, items);
             var elementItems = items.Skip(first).ToArray();
             var foliage = woodySymbol && options.PlanStyle == PlanStyle.Stippled
                 ? elementItems.Where(it => it.FoliageBoundary is not null).Select(it => (Item: it, Polygon: it.FoliageBoundary!)).ToArray()
                 : Array.Empty<(DepthItem Item, Polygon Polygon)>();
-            FoliageOutlines.Resolve(elementItems);
+            FoliageOutlines.Resolve(elementItems, options.LocalSurfaceDepth);
             if (woodySymbol)
             {
                 foreach (var it in elementItems) PlanSymbols.Filter(it, options.PlanStyle);
                 foreach (var region in foliage)
                     region.Item.Strokes.AddRange(PlanSymbols.Stipples(region.Polygon, paperScale, requestedTexture));
+                if (options.PlanStyle == PlanStyle.Stippled)
+                    foreach (var it in elementItems)
+                    foreach (var region in it.MaterialOccluders)
+                    foreach (var fill in region.SurfaceFills())
+                    foreach (var stroke in PlanSymbols.Stipples(fill.Shape,paperScale,requestedTexture))
+                    foreach (var piece in region.ClipLine(stroke.Points,true))
+                        it.Add(piece,StrokeKind.Detail);
                 if (PlanSymbols.ShowsBranches(options.PlanStyle))
                 {
                     var axes = e.PlanBranches(ctx);
@@ -233,15 +266,18 @@ public static class SceneRenderer
                 planOverlay.Add(new Stroke([centre - new Vec2(k, 0), centre + new Vec2(k, 0)], StrokeKind.Detail));
                 planOverlay.Add(new Stroke([centre - new Vec2(0, k), centre + new Vec2(0, k)], StrokeKind.Detail));
             }
+            diagnostics?.Identify(first, elementItems);
             // elements without a growth model are simply scaled around their base
             if (growth < 0.999 && !e.SupportsGrowth)
             {
                 var pivot = ctx.Project(e.Position);
                 double k = Math.Pow(growth, 0.85);
+                double? depthPivot = options.LocalSurfaceDepth && elementItems.Any(it => it.SurfaceDepth.HasValue)
+                    ? ctx.Depth(e.Position) : null;
                 for (int i = first; i < items.Count; i++)
                 {
                     bool omit = skeletonItems.Remove(items[i]);
-                    items[i] = Scale(items[i], pivot, k);
+                    items[i] = Scale(items[i], pivot, k, depthPivot);
                     if (omit) skeletonItems.Add(items[i]);
                 }
             }
@@ -295,7 +331,17 @@ public static class SceneRenderer
             drawing.AddRange(ground);
         }
 
-        drawing.Compose(skeletonItems.Count == 0 ? items : items.Where(it => !skeletonItems.Contains(it)), options.ShadowFills);
+        var composedItems = (skeletonItems.Count == 0 ? items : items.Where(it => !skeletonItems.Contains(it))).ToArray();
+        bool materialRegions = composedItems.Any(it => it.MaterialOccluders.Count > 0);
+        bool localActive = options.LocalSurfaceDepth && !materialRegions && composedItems.Any(it => it.SurfaceDepth.HasValue);
+        diagnostics?.DepthMode(requestedLocalDepth, localActive, !requestedLocalDepth ? "Disabled" :
+            options.ShadowFills ? "Solid fills" : independentPlan ? "Independent plan convention" :
+            materialRegions ? "Catalog multi-ring scalar depth" : localActive ? "Local caps" : "No supported profiles");
+        diagnostics?.BeforeCompose(items, skeletonItems, drawing.Strokes);
+        if (localActive)
+            drawing.ComposeLocalDepth(composedItems, diagnostics is null ? null : diagnostics.RecordOcclusion);
+        else drawing.Compose(composedItems, options.ShadowFills, diagnostics is null ? null : diagnostics.RecordOcclusion);
+        diagnostics?.AfterCompose(drawing.Strokes);
         drawing.Cleanup(0.03 * paperScale, 0.08 * paperScale);
         drawing.AddRange(planOverlay);
 
@@ -318,7 +364,10 @@ public static class SceneRenderer
                 drawing.Strokes[i] = DrawingStyles.StyleStroke(options.DrawingStyle, drawing.Strokes[i]);
             }
         WorkCancellation.Check();
-        return new Plate(drawing.Strokes, scene.Title, scene.Subtitle, camera.Kind, labels, paperScale, frame) { Fills = drawing.Fills };
+        var plate = new Plate(drawing.Strokes, scene.Title, scene.Subtitle, camera.Kind, labels, paperScale, frame) { Fills = drawing.Fills };
+        var result = DetailLevels.Apply(plate, options.DetailLevel, planOverlay);
+        diagnostics?.Finish(result);
+        return result;
     }
 
     /// <summary>Projects an XZ ground-plane shadow polygon into camera coordinates.</summary>
@@ -333,11 +382,15 @@ public static class SceneRenderer
     /// <param name="pivot">Fixed drawing-space point.</param>
     /// <param name="k">Uniform scale factor.</param>
     /// <returns>New depth item with transformed occluders, strokes and fills.</returns>
-    /// <remarks>Preserves depth, decoration flag and stroke roles. Deferred foliage metadata is not copied; resolve boundaries first.</remarks>
-    private static DepthItem Scale(DepthItem item, Vec2 pivot, double k)
+    /// <remarks>Preserves legacy depth, decoration flag and stroke roles; registered local caps scale with their projected polygon. Deferred foliage metadata is not copied; resolve boundaries first.</remarks>
+    /// <param name="depthPivot">Optional base depth for scaling local visibility coordinates; null retains the legacy scalar.</param>
+    private static DepthItem Scale(DepthItem item, Vec2 pivot, double k, double? depthPivot)
     {
-        var scaled = new DepthItem(item.Depth) { Decoration = item.Decoration };
+        var scaled = new DepthItem(depthPivot is double d ? d + (item.Depth - d) * k : item.Depth) { Decoration = item.Decoration };
+        if (depthPivot is double dp && item.SurfaceDepth is { } profile)
+            scaled.SurfaceDepth = profile.Scale(pivot, dp, k);
         foreach (var o in item.Occluders) scaled.Occluders.Add(new Polygon(o.Points.Select(p => pivot + (p - pivot) * k)));
+        foreach (var region in item.MaterialOccluders) scaled.MaterialOccluders.Add(new MaterialRegion(region.Rings.Select(o => new Polygon(o.Points.Select(p => pivot + (p-pivot)*k)))));
         foreach (var s in item.Strokes) scaled.Strokes.Add(new Stroke(s.Points.Select(p => pivot + (p - pivot) * k).ToList(), s.Kind, s.Boundary));
         foreach (var f in item.Fills) scaled.Fills.Add(new Polygon(f.Points.Select(p => pivot + (p - pivot) * k)));
         return scaled;
@@ -365,7 +418,8 @@ public static class SceneRenderer
         var shift = stacked
             ? new Vec2(0, eb.MaxY + gap - pb.MinY)                       // same x: plan and elevation correspond
             : new Vec2(eb.MaxX + gap - pb.MinX, eb.Center.Y - pb.Center.Y);
-        var planMoved = plan.Translate(shift);
+        bool reduced = options.DetailLevel != DetailLevel.Illustrative;
+        var planMoved = plan.Translate(shift, preserveFrame: reduced);
         var strokes = new List<Stroke>(elevation.Strokes);
         strokes.AddRange(planMoved.Strokes);
         var fills = new List<Fill>(elevation.Fills);
@@ -388,7 +442,14 @@ public static class SceneRenderer
             }
         }
         WorkCancellation.Check();
-        return new Plate(strokes, scene.Title, scene.Subtitle, ViewKind.Sheet, labels, p) { Fills = fills };
+        BBox? sheetFrame = null;
+        if (reduced)
+        {
+            var bounds = eb.Union(planMoved.Bounds);
+            foreach (var label in labels) bounds = bounds.Union(label.ApproxBounds());
+            sheetFrame = bounds;
+        }
+        return new Plate(strokes, scene.Title, scene.Subtitle, ViewKind.Sheet, labels, p, sheetFrame) { Fills = fills };
     }
 
     /// <summary>The same plant at several stages of growth, standing on one ground line, with heights.</summary>
@@ -416,12 +477,15 @@ public static class SceneRenderer
         var fills = new List<Fill>();
         var labels = new List<PlateLabel>();
         double x = 0;
+        bool reduced = options.DetailLevel != DetailLevel.Illustrative;
+        var reference = BBox.Empty;
         string[] roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
         for (int i = 0; i < n; i++)
         {
             WorkCancellation.Check();
             var b = plates[i].Bounds;
-            var moved = plates[i].Translate(new Vec2(x - b.MinX, 0));
+            var moved = plates[i].Translate(new Vec2(x - b.MinX, 0), preserveFrame: reduced);
+            if (reduced) reference = reference.Union(moved.Bounds);
             strokes.AddRange(moved.Strokes);
             fills.AddRange(moved.Fills);
             double height = -moved.Bounds.MinY / Plate.UnitsPerMeter;
@@ -430,7 +494,7 @@ public static class SceneRenderer
             labels.Add(new PlateLabel(new Vec2(cx, 15 * p), height.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " m", 2.4 * p));
             x += b.Width + gap;
         }
-        var all = BBox.Empty;
+        var all = reference;
         foreach (var s in strokes) all = all.Union(s.Bounds);
         if (options.ShowGround && !all.IsEmpty)
             strokes.InsertRange(0, Ground.Elevation(all, Rng.FromString(scene.Seed + "/ground"), p));
@@ -441,6 +505,14 @@ public static class SceneRenderer
             labels.AddRange(barLabels);
         }
         WorkCancellation.Check();
-        return new Plate(strokes, scene.Title, scene.Subtitle, ViewKind.GrowthSeries, labels, p) { Fills = fills };
+        BBox? seriesFrame = null;
+        if (reduced)
+        {
+            var bounds = all;
+            foreach (var stroke in strokes) bounds = bounds.Union(stroke.Bounds);
+            foreach (var label in labels) bounds = bounds.Union(label.ApproxBounds());
+            seriesFrame = bounds;
+        }
+        return new Plate(strokes, scene.Title, scene.Subtitle, ViewKind.GrowthSeries, labels, p, seriesFrame) { Fills = fills };
     }
 }

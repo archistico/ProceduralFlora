@@ -3,6 +3,7 @@ using System.Security;
 using System.Text;
 using System.Xml;
 using ProceduralFlora.Rendering;
+using ProceduralFlora.Geometry;
 using ProceduralFlora.Processing;
 using ProceduralFlora.Scene;
 
@@ -81,15 +82,19 @@ public static class SvgExporter
         return SecurityElement.Escape(clean.ToString())!;
     }
 
-    /// <summary>Serializes a plate as a layered SVG fitted to the configured paper size.</summary>
-    /// <param name="plate">Rendered vector plate.</param>
-    /// <param name="options">Optional page, pen and plotter settings; defaults are used if null.</param>
-    /// <returns>SVG document text; no file is written by this method.</returns>
-    /// <param name="cancellationToken">Optional cooperative cancellation token for serialization and sorting.</param>
-    public static string Export(Plate plate, SvgOptions? options = null, CancellationToken cancellationToken = default)
+    /// <summary>Returns the minimum fixed print-scale denominator that fits the same bounds, margins, title and orientation as Export.</summary>
+    /// <param name="plate">Rendered drawing.</param>
+    /// <param name="options">Page settings; existing fixed scale does not affect the minimum.</param>
+    /// <returns>Minimum positive denominator for fixed-scale export.</returns>
+    public static double MinimumScaleDenominator(Plate plate, SvgOptions? options = null)
     {
-        using var operation = WorkCancellation.Enter(cancellationToken);
-        var o = options ?? new SvgOptions();
+        var layout = ResolveLayout(plate, (options ?? new SvgOptions()) with { FixedScaleDenominator = 1 });
+        return layout.MinimumDenominator;
+    }
+
+    private static (SvgOptions Options, BBox Bounds, double AvailableWidth, double AvailableHeight, double FitScale, double TitleSpace, double MinimumDenominator)
+        ResolveLayout(Plate plate, SvgOptions o)
+    {
         var b = plate.Bounds;
         if (o.FixedScaleDenominator is not null && o.IncludeFills)
             foreach (var fill in plate.Fills) b = b.Union(fill.Shape.Bounds);
@@ -97,7 +102,7 @@ public static class SvgExporter
             !double.IsFinite(o.MarginMm) || o.MarginMm < 0 || o.PageWidthMm <= 0 || o.PageHeightMm <= 0 ||
             (o.FixedScaleDenominator is double d && (!double.IsFinite(d) || d <= 0)) ||
             (o.UniformPenWidthMm is double pen && (!double.IsFinite(pen) || pen <= 0)))
-            throw new ArgumentOutOfRangeException(nameof(options), "Invalid physical page, scale or pen width.");
+            throw new ArgumentOutOfRangeException("options", "Invalid physical page, scale or pen width.");
         double titleSpace = o.ShowTitle && plate.Title.Length > 0 ? 12 : 0;
         double Fit(double w, double h) => Math.Min((w - 2 * o.MarginMm) / Math.Max(b.Width, 1e-6),
             (h - 2 * o.MarginMm - titleSpace) / Math.Max(b.Height, 1e-6));
@@ -108,11 +113,38 @@ public static class SvgExporter
             o = o with { PageWidthMm = o.PageHeightMm, PageHeightMm = o.PageWidthMm, AutoOrient = false };
         double availW = o.PageWidthMm - 2 * o.MarginMm;
         double availH = o.PageHeightMm - 2 * o.MarginMm - titleSpace;
-        if (availW <= 0 || availH <= 0) throw new ArgumentOutOfRangeException(nameof(options), "Margins and title leave no drawable page.");
+        if (availW <= 0 || availH <= 0) throw new ArgumentOutOfRangeException("options", "Margins and title leave no drawable page.");
         double fitScale = Fit(o.PageWidthMm, o.PageHeightMm);
+        return (o, b, availW, availH, fitScale, titleSpace, 1000 / (fitScale * Plate.UnitsPerMeter));
+    }
+
+    private static string ScaleError(SvgOptions o, double minimum)
+    {
+        var (w, h) = (Math.Max(o.PageWidthMm, o.PageHeightMm), Math.Min(o.PageWidthMm, o.PageHeightMm));
+        string paper = (w, h) switch { (594, 420) => "A2", (420, 297) => "A3", (297, 210) => "A4", _ => $"{F(w)} x {F(h)} mm" };
+        int standard = new[] {20, 25, 50, 100, 200, 250, 500, 1000}.FirstOrDefault(n => n >= minimum);
+        string suggestion = standard > 0 ? $"Use --scale {standard} or a larger --paper." : "Use --scale fit, a larger denominator or a larger --paper.";
+        return $"Scale 1:{F(o.FixedScaleDenominator!.Value)} does not fit {paper} (minimum 1:{F(Math.Ceiling(minimum))}). {suggestion}";
+    }
+
+    /// <summary>Serializes a plate as a layered SVG fitted to the configured paper size.</summary>
+    /// <param name="plate">Rendered vector plate.</param>
+    /// <param name="options">Optional page, pen and plotter settings; defaults are used if null.</param>
+    /// <returns>SVG document text; no file is written by this method.</returns>
+    /// <param name="cancellationToken">Optional cooperative cancellation token for serialization and sorting.</param>
+    public static string Export(Plate plate, SvgOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        using var operation = WorkCancellation.Enter(cancellationToken);
+        var o = options ?? new SvgOptions();
+        var layout = ResolveLayout(plate, o);
+        o = layout.Options;
+        var b = layout.Bounds;
+        double availW = layout.AvailableWidth, availH = layout.AvailableHeight, fitScale = layout.FitScale;
+        double titleSpace = layout.TitleSpace;
         double scale = o.FixedScaleDenominator is double fixedScale ? 1000 / (fixedScale * Plate.UnitsPerMeter) : fitScale;
         if (!double.IsFinite(scale) || scale <= 0 || scale > fitScale * (1 + 1e-10))
-            throw new InvalidOperationException("The requested print scale does not fit the paper; select a larger sheet or smaller drawing scale.");
+            throw new InvalidOperationException(o.FixedScaleDenominator is not null
+                ? ScaleError(o, layout.MinimumDenominator) : "Drawing does not fit the paper.");
         double ox = o.MarginMm + (availW - b.Width * scale) / 2 - b.MinX * scale;
         double oy = o.MarginMm + (availH - b.Height * scale) / 2 - b.MinY * scale;
 
@@ -141,6 +173,7 @@ public static class SvgExporter
                 };
                 sb.Append("<path fill=\"").Append(XmlText(color)).Append('"');
                 if (f.Kind == FillKind.ScaleFigure) sb.Append(" fill-rule=\"evenodd\" data-kind=\"scale-figure\"");
+                else if (f.Holes.Count > 0) sb.Append(" fill-rule=\"evenodd\"");
                 sb.Append(" d=\"");
                 foreach (var ring in new[] { f.Shape }.Concat(f.Holes))
                 {

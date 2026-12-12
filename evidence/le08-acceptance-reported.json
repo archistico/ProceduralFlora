@@ -1,0 +1,54 @@
+{
+  "release": "LE08-CANDIDATE",
+  "source": "user console and explicit instruction in conversation 2026-12-11",
+  "gateReportedPassed": true,
+  "expectedTestCases": 573,
+  "originalTrxReceived": false,
+  "reportedBuildErrors": 0,
+  "reportedBuildWarnings": 0,
+  "reportedXmlWarningLines": 0,
+  "benchmarkProfilesReportedStable": 30,
+  "fullMedianMs": [
+    {
+      "engine": "Legacy",
+      "view": "Elevation",
+      "le07": 129.2877,
+      "le08": 129.8619
+    },
+    {
+      "engine": "Legacy",
+      "view": "Plan",
+      "le07": 112.5345,
+      "le08": 110.424
+    },
+    {
+      "engine": "Legacy",
+      "view": "Axonometric",
+      "le07": 124.9924,
+      "le08": 122.0898
+    },
+    {
+      "engine": "LegacyEnhanced",
+      "view": "Elevation",
+      "le07": 118.4445,
+      "le08": 111.5664
+    },
+    {
+      "engine": "LegacyEnhanced",
+      "view": "Plan",
+      "le07": 94.493,
+      "le08": 94.273
+    },
+    {
+      "engine": "LegacyEnhanced",
+      "view": "Axonometric",
+      "le07": 107.3721,
+      "le08": 101.7583
+    }
+  ],
+  "parityR1": "not executed; explicitly deferred by user",
+  "fixturesR1": "not verified",
+  "benchmarkR1": "not received",
+  "desktopSmoke": "not reported",
+  "decision": "accepted operationally; continue LE09, not certified byte-identical"
+}

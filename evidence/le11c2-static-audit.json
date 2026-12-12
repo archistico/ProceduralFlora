@@ -1,0 +1,50 @@
+{
+  "release": "LE11C2",
+  "baseline_manifest_sha256": "a63510aa734439b89295d21f2a79c43391a2dd434510b2aa19807c59da515fd6",
+  "baseline_files_verified": 210,
+  "original_review_sha256": "0de189c8b98f14ddaa0ab4836de8bc83b11d9d2e44658a775e05a8968472d2fb",
+  "review_export_hashes_verified": 72,
+  "review_parity_pairs_recomputed": 21,
+  "review_trx_results": {
+    "A": "2/2",
+    "B": "1/2",
+    "C": "2/2",
+    "D": "1/2"
+  },
+  "production_files_changed": [
+    "src/ProceduralFlora.Core/Elements/ColonizationPlant.cs"
+  ],
+  "production_and_test_files_unchanged": 131,
+  "test_files_changed": 0,
+  "expected_tests": 575,
+  "source_matches_A_after_dead_code_and_diagnostic_comment_removal": true,
+  "changed": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/AUDIT.md",
+    "docs/PIANO_LEGACY_ENHANCED.md",
+    "docs/RIPRESA_NUOVA_CHAT.md",
+    "docs/ROADMAP.md",
+    "docs/STATUS.md",
+    "docs/TESTING.md",
+    "evidence/README.md",
+    "src/ProceduralFlora.Core/Elements/ColonizationPlant.cs",
+    "tools/LegacyBenchmark/Program.cs",
+    "tools/LegacyMatrix/Program.cs",
+    "tools/benchmark-legacy.ps1",
+    "tools/review-legacy-enhanced.ps1",
+    "tools/review-legacy-matrix.ps1",
+    "tools/validate.ps1"
+  ],
+  "added_excluding_audit": [
+    "evidence/le11c-hierarchy-review-original.zip",
+    "tools/review-le11c2-rollback.ps1"
+  ],
+  "local_dotnet_and_powershell_execution": false,
+  "pending": [
+    "575-test cumulative Windows gate",
+    "24 export hash comparisons against LE09 and LE11C-A",
+    "LE11D1 isolated curvature study"
+  ]
+}

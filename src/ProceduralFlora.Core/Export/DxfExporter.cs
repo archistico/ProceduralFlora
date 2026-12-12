@@ -22,6 +22,28 @@ public static class DxfExporter
     /// <returns>Text with control characters replaced by spaces.</returns>
     private static string SingleLine(string value) => new(value.Select(c => char.IsControl(c) ? ' ' : c).ToArray());
 
+    /// <summary>Encodes a single-line text group as ASCII, escaping BMP Unicode and literal percent pairs.</summary>
+    /// <param name="value">Text after control-character sanitization.</param>
+    /// <returns>ASCII DXF text; supplementary characters are replaced by question marks.</returns>
+    private static string EncodeText(string value)
+    {
+        var text = new StringBuilder(value.Length);
+        for (int i = 0; i < value.Length;)
+        {
+            // Encode each percent of a run with the documented %%% literal-percent code.
+            if (value[i] == '%' && (i + 1 < value.Length && value[i + 1] == '%' || i > 0 && value[i - 1] == '%'))
+            {
+                text.Append("%%%"); i++; continue;
+            }
+            if (char.IsSurrogatePair(value, i)) { text.Append('?'); i += 2; continue; }
+            char c = value[i++];
+            if (c is >= ' ' and <= '~') text.Append(c);
+            else if (char.IsSurrogate(c)) text.Append('?');
+            else text.Append("\\U+").Append(((int)c).ToString("X4", CultureInfo.InvariantCulture));
+        }
+        return text.ToString();
+    }
+
     private static readonly Dictionary<StrokeKind, int> Colors = new()
     {
         [StrokeKind.Outline] = 7,
@@ -53,6 +75,7 @@ public static class DxfExporter
         var b = plate.Bounds;
         Pair(0, "SECTION"); Pair(2, "HEADER");
         Pair(9, "$ACADVER"); Pair(1, "AC1009");
+        Pair(9, "$DWGCODEPAGE"); Pair(3, "ANSI_1252");
         Pair(9, "$INSBASE"); Pair(10, "0.0"); Pair(20, "0.0"); Pair(30, "0.0");
         Pair(9, "$EXTMIN"); Pair(10, F(b.MinX * k)); Pair(20, F(-b.MaxY * k)); Pair(30, "0.0");
         Pair(9, "$EXTMAX"); Pair(10, F(b.MaxX * k)); Pair(20, F(-b.MinY * k)); Pair(30, "0.0");
@@ -112,7 +135,7 @@ public static class DxfExporter
             Pair(0, "TEXT"); Pair(8, "FLORA_TEXT");
             Pair(10, F(x)); Pair(20, F(y)); Pair(30, "0.0");
             Pair(40, F(l.Size * k));
-            Pair(1, SingleLine(l.Text));
+            Pair(1, EncodeText(SingleLine(l.Text)));
             if (Math.Abs(l.Rotation) > 1e-6) Pair(50, F(-l.Rotation));
             if (justify != 0)
             {
@@ -125,7 +148,7 @@ public static class DxfExporter
             double h = Math.Max(0.05, b.Width * k * 0.035);
             Pair(0, "TEXT"); Pair(8, "FLORA_TEXT");
             Pair(10, F(b.MinX * k)); Pair(20, F(-b.MaxY * k - h * 2.2)); Pair(30, "0.0");
-            Pair(40, F(h)); Pair(1, SingleLine(plate.Title + (plate.Subtitle.Length > 0 ? " - " + plate.Subtitle : "")));
+            Pair(40, F(h)); Pair(1, EncodeText(SingleLine(plate.Title + (plate.Subtitle.Length > 0 ? " - " + plate.Subtitle : ""))));
         }
         Pair(0, "ENDSEC");
         Pair(0, "EOF");

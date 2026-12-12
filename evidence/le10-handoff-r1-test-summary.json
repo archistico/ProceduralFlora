@@ -1,0 +1,10 @@
+﻿{
+    "Scope":  "Full",
+    "FullGate":  true,
+    "Expected":  575,
+    "Total":  575,
+    "Executed":  575,
+    "Passed":  574,
+    "Failed":  1,
+    "ExitCode":  1
+}

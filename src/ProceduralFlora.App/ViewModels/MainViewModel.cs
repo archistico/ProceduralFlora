@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Avalonia.Threading;
 using ProceduralFlora.Elements;
+using ProceduralFlora.Geometry;
 using ProceduralFlora.Export;
 using ProceduralFlora.Rendering;
 using ProceduralFlora.Processing;
@@ -34,6 +35,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private readonly List<PlateConfiguration> _historyEntries = [];
     private CancellationTokenSource? _historyCancellation = new();
     private bool _closed, _historyWritable = true, _preparingGrowth;
+    private string? _historyCompatibilityWarning;
     private long _historyEpoch;
     private Plate? _committedPlate;
     private FloraScene? _scene;
@@ -48,7 +50,9 @@ public sealed partial class MainViewModel : ViewModelBase
     // the seven sliders of the STANDARD page (0..1, 0.5 = the species as drawn by its seed)
     private double _clearTrunk = 0.5, _crownWidth = 0.5, _wood = 0.5, _foliage = 0.5, _massSize = 0.5, _branchDensity = 0.5;
     private double _heightScale = 1, _leafSize = 1, _roughness = 0.5;
-    private bool _leafless, _flowers;
+    private bool _leafless, _flowers, _harmonicBranches, _smoothJunctions, _developingOrgans;
+    private int _architectureIndex;
+    private readonly FoliageEngineControlState _foliageEngine = new();
     private double _companions = 7;
 
     // rendering
@@ -57,7 +61,8 @@ public sealed partial class MainViewModel : ViewModelBase
     private double _hatchDensity = 1, _texture = 1;
     private bool _shading = true, _shadows = true, _ground = true, _dimensions = true, _showScaleFigure;
     private int _hatchStyleIndex, _lightingIndex, _outlineStyleIndex, _drawingStyleIndex, _planStyleIndex;
-    private bool _shadowFills, _stackedSheet;
+    private int _detailLevelIndex = (int)DetailLevel.Illustrative;
+    private bool _shadowFills, _stackedSheet, _localSurfaceDepth;
     private double _fillThreshold = 0.84;
     private int _seasonIndex;
     private double _growth = 1;
@@ -118,6 +123,8 @@ public sealed partial class MainViewModel : ViewModelBase
     public IReadOnlyList<string> DrawingStyleNames { get; } = ["Botanical detailed", "Depth study (experimental)", "Architectural outline", "Organic sketch", "Architectural engraving", "Faceted sketch"];
     /// <summary>Independent plan conventions, in enum order.</summary>
     public IReadOnlyList<string> PlanStyleNames { get; } = ["Follow drawing style", "Crown outline", "Crown and branches", "Branch skeleton", "Stippled crown", "Botanical texture"];
+    /// <summary>Manual detail levels, ordered from symbolic to the original full rendering.</summary>
+    public IReadOnlyList<string> DetailLevelNames { get; } = ["LOD 0 — Symbolic", "LOD 1 — Architectural", "LOD 2 — Detailed", "LOD 3 — Illustrative (original)"];
     /// <summary>Season names shown in the appearance controls.</summary>
     public IReadOnlyList<string> Seasons { get; } = Enum.GetNames<Season>();
     /// <summary>Projection and sheet choices shown in the view selector.</summary>
@@ -150,6 +157,8 @@ public sealed partial class MainViewModel : ViewModelBase
         set
         {
             if (!Set(ref _typeIndex, value)) return;
+            _foliageEngine.SetType(SelectedType);
+            NotifyMassEngineControls();
             UpdateVariants();
             OnPropertyChanged(nameof(IsBroadleaf));
             OnPropertyChanged(nameof(IsRock));
@@ -160,6 +169,9 @@ public sealed partial class MainViewModel : ViewModelBase
             OnPropertyChanged(nameof(ShowFoliageControl));
             OnPropertyChanged(nameof(ShowLeafSizeControl));
             OnPropertyChanged(nameof(ShowBranchControl));
+            OnPropertyChanged(nameof(ShowHarmonicBranchesControl));
+            OnPropertyChanged(nameof(ShowArchitectureControl));
+            OnPropertyChanged(nameof(ShowDevelopingOrgansControl));
             OnPropertyChanged(nameof(ShowIrregularityControl));
             OnPropertyChanged(nameof(ShowLegacyPlantOptions));
             Refresh(true);
@@ -207,10 +219,58 @@ public sealed partial class MainViewModel : ViewModelBase
     public bool ShowLeafSizeControl => IsPlant && SelectedType != ElementType.Cactus;
     /// <summary>Whether the family has a branch or frond count control.</summary>
     public bool ShowBranchControl => SelectedType != ElementType.Agave;
+    /// <summary>Whether the current family uses the experimental colonization-axis deformation.</summary>
+    public bool ShowHarmonicBranchesControl => SelectedType is ElementType.BroadleafTree or ElementType.PineTree or ElementType.CypressTree
+        or ElementType.RoundedShrub or ElementType.SpreadingShrub or ElementType.FloweringShrub or ElementType.Composition;
+    /// <summary>Regenerates morphology using the optional three-component axis deformation.</summary>
+    public bool HarmonicBranches { get => _harmonicBranches; set { if (Set(ref _harmonicBranches, value)) Refresh(true); } }
+    /// <summary>Regenerates the scene with optional anchored and flared wood junctions.</summary>
+    public bool SmoothJunctions { get => _smoothJunctions; set { if (Set(ref _smoothJunctions, value)) Refresh(true); } }
+    /// <summary>Whether the current family supports R31 experimental organ modelling.</summary>
+    public bool ShowDevelopingOrgansControl => SelectedType is ElementType.Fern or ElementType.Agave or ElementType.FloweringHerb;
+    /// <summary>Regenerates organs using the optional phyllotaxis and development model.</summary>
+    public bool DevelopingOrgans { get => _developingOrgans; set { if (Set(ref _developingOrgans, value)) Refresh(true); } }
+    /// <summary>Available adult skeleton construction modes in enum order.</summary>
+    public IReadOnlyList<string> ArchitectureNames { get; } = ["Space colonization (original)", "Monopodial (experimental)", "Sympodial (experimental)"];
+    /// <summary>Shows the architecture laboratory for broadleaf trees and compositions with a possible broadleaf tree.</summary>
+    public bool ShowArchitectureControl => SelectedType is ElementType.BroadleafTree or ElementType.Composition;
+    /// <summary>Selected skeleton constructor; changing it regenerates the scene.</summary>
+    public int ArchitectureIndex
+    {
+        get => _architectureIndex;
+        set { if (value >= 0 && value < ArchitectureNames.Count && Set(ref _architectureIndex, value)) Refresh(true); }
+    }
     /// <summary>Whether irregularity affects the selected family's generation.</summary>
     public bool ShowIrregularityControl => SelectedType != ElementType.Cactus;
     /// <summary>Whether the older optional flowering and leafless settings are supported.</summary>
     public bool ShowLegacyPlantOptions => IsPlant && !IsBotanical;
+
+    /// <summary>Foliage engines, independent of drawing style.</summary>
+    public IReadOnlyList<string> MassEngineNames => _foliageEngine.AvailableEngines.Select(engine => engine switch
+    {
+        FoliageMassEngine.Legacy => "Legacy (classic)",
+        _ => "Legacy Enhanced (experimental)"
+    }).ToArray();
+    private bool _updatingMassEngineControls;
+    /// <summary>Whether this family supports the experimental Enhanced renderer.</summary>
+    public bool ShowMassEngineControl => _foliageEngine.Supported;
+    /// <summary>Index of the explicitly selected foliage engine.</summary>
+    public int MassEngineIndex
+    {
+        get => _foliageEngine.SelectedIndex;
+        set { if (!_updatingMassEngineControls && _foliageEngine.SelectEngine(value)) { OnPropertyChanged(nameof(MassEngineIndex)); Refresh(true); } }
+    }
+    private void NotifyMassEngineControls()
+    {
+        _updatingMassEngineControls = true;
+        try
+        {
+            OnPropertyChanged(nameof(MassEngineNames));
+            OnPropertyChanged(nameof(ShowMassEngineControl));
+            OnPropertyChanged(nameof(MassEngineIndex));
+        }
+        finally { _updatingMassEngineControls = false; }
+    }
 
     /// <summary>Selected index in the current variant list; nonnegative changes request regeneration immediately.</summary>
     public int VariantIndex { get => _variantIndex; set { if (value >= 0 && Set(ref _variantIndex, value)) Refresh(true, 0); } }
@@ -255,6 +315,14 @@ public sealed partial class MainViewModel : ViewModelBase
         get => _planStyleIndex;
         set { if (value >= 0 && value < PlanStyleNames.Count && Set(ref _planStyleIndex, value)) Refresh(false, 0); }
     }
+    /// <summary>Manual detail level; changes only the rendering request, never the generated geometry.</summary>
+    public int DetailLevelIndex
+    {
+        get => _detailLevelIndex;
+        set { if (value >= 0 && value < DetailLevelNames.Count && Set(ref _detailLevelIndex, value)) Refresh(false, 0); }
+    }
+    /// <summary>Optional local vector visibility; requests a new drawing without regenerating the plant.</summary>
+    public bool LocalSurfaceDepth { get => _localSurfaceDepth; set { if (Set(ref _localSurfaceDepth, value)) Refresh(false, 0); } }
     /// <summary>Camera azimuth in degrees; changes request rendering after a 120 ms debounce.</summary>
     public double Azimuth { get => _azimuth; set { if (Set(ref _azimuth, value)) Refresh(false, 120); } }
     /// <summary>Selected outline policy index; invalid values are ignored and valid changes request rendering.</summary>
@@ -367,6 +435,11 @@ public sealed partial class MainViewModel : ViewModelBase
         Foliage = Foliage,
         MassSize = MassSize,
         BranchDensity = BranchDensity,
+        HarmonicBranches = HarmonicBranches,
+        SmoothJunctions = SmoothJunctions,
+        DevelopingOrgans = DevelopingOrgans,
+        Architecture = (BranchArchitecture)ArchitectureIndex,
+        MassEngine = _foliageEngine.Engine,
         HeightScale = HeightScale,
         LeafSizeScale = LeafSizeScale,
         Roughness = Roughness,
@@ -392,6 +465,8 @@ public sealed partial class MainViewModel : ViewModelBase
         OutlineStyle = (OutlineStyle)OutlineStyleIndex,
         DrawingStyle = (DrawingStyle)DrawingStyleIndex,
         PlanStyle = (PlanStyle)PlanStyleIndex,
+        DetailLevel = (DetailLevel)DetailLevelIndex,
+        LocalSurfaceDepth = LocalSurfaceDepth,
         Dimensions = Dimensions,
         ShowScaleFigure = ShowScaleFigure,
         Season = (Season)Math.Clamp(SeasonIndex, 0, Seasons.Count - 1),
@@ -426,7 +501,8 @@ public sealed partial class MainViewModel : ViewModelBase
             {
                 var sc = scene ?? FloraFactory.Create(configuration.Settings, token);
                 token.ThrowIfCancellationRequested();
-                return (sc, SceneRenderer.Render(sc, camera, configuration.EffectiveOptions, cancellationToken: token));
+                var rendered = SceneRenderer.Render(sc, camera, configuration.EffectiveOptions, cancellationToken: token);
+                return (sc, rendered);
             }, token);
             if (!_work.IsCurrent(request) || _closed) return;
             _scene = newScene;
@@ -441,7 +517,10 @@ public sealed partial class MainViewModel : ViewModelBase
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
         {
-            if (_work.IsCurrent(request) && !_closed) Status = "Error: " + ex.Message;
+            if (_work.IsCurrent(request) && !_closed)
+            {
+                Status = "Error: " + ex.Message;
+            }
         }
         finally
         {
@@ -504,7 +583,12 @@ public sealed partial class MainViewModel : ViewModelBase
     {
         try
         {
-            _historyEntries.AddRange(PlateHistoryStore.Read(HistoryPath));
+            _historyEntries.AddRange(PlateHistoryStore.Read(HistoryPath, warning => _historyCompatibilityWarning = warning));
+            if (_historyCompatibilityWarning is not null)
+            {
+                _historyWritable = false;
+                Status = _historyCompatibilityWarning;
+            }
             // Preserve the saved configuration for the default seed instead of overwriting it at startup.
             var initial = _historyEntries.FirstOrDefault(h => h.Settings.Type == SelectedType && h.Settings.Seed == Seed);
             if (initial is not null) Restore(initial);
@@ -519,7 +603,12 @@ public sealed partial class MainViewModel : ViewModelBase
     /// <summary>Atomically persists the complete history, including entries whose thumbnails are still pending.</summary>
     private void SaveHistory()
     {
-        if (!_historyWritable) { Status += " · History not saved (invalid file; clear to reset)"; return; }
+        if (!_historyWritable)
+        {
+            Status += _historyCompatibilityWarning is null ? " · History not saved (invalid file; clear to reset)" :
+                " · " + _historyCompatibilityWarning + " History saving paused; back up and clear history to resume.";
+            return;
+        }
         try { PlateHistoryStore.Write(HistoryPath, _historyEntries); }
         catch (Exception ex) { Status = "Could not save the latest plates: " + ex.Message; }
     }
@@ -530,18 +619,26 @@ public sealed partial class MainViewModel : ViewModelBase
         var source = _historyCancellation!;
         var token = source.Token;
         var snapshot = _historyEntries.ToArray();
+        int unavailable = 0;
         try
         {
             foreach (var configuration in snapshot)
             {
                 token.ThrowIfCancellationRequested();
                 if (!_historyEntries.Any(e => ReferenceEquals(e, configuration))) continue;
-                var plate = await Task.Run(() => SceneRenderer.Render(
-                    FloraFactory.Create(configuration.Settings, token), Camera.For(configuration.View, configuration.Azimuth),
-                    configuration.EffectiveOptions, cancellationToken: token), token);
-                if (_closed || token.IsCancellationRequested) return;
-                PublishThumbnail(new PlateThumbnail(plate, configuration));
+                try
+                {
+                    var plate = await Task.Run(() => SceneRenderer.Render(
+                        FloraFactory.Create(configuration.Settings, token), Camera.For(configuration.View, configuration.Azimuth),
+                        configuration.EffectiveOptions, cancellationToken: token), token);
+                    if (_closed || token.IsCancellationRequested) return;
+                    PublishThumbnail(new PlateThumbnail(plate, configuration));
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+                catch (Exception) { unavailable++; }
             }
+            if (unavailable > 0 && !_closed && !IsBusy)
+                Status = $"{unavailable} history entries retained; thumbnail rendering failed.";
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
         catch (Exception ex)
@@ -563,6 +660,7 @@ public sealed partial class MainViewModel : ViewModelBase
         _historyEntries.Clear();
         History.Clear();
         _historyWritable = true;
+        _historyCompatibilityWarning = null;
         SaveHistory();
     }
 
@@ -571,6 +669,7 @@ public sealed partial class MainViewModel : ViewModelBase
     private void Restore(PlateConfiguration configuration)
     {
         var s = configuration.Settings;
+        FoliageMassPolicy.Validate(s);
         var o = configuration.Options;
         _suspend = true;
         try
@@ -584,6 +683,12 @@ public sealed partial class MainViewModel : ViewModelBase
             Foliage = s.Foliage;
             MassSize = s.MassSize;
             BranchDensity = s.BranchDensity;
+            HarmonicBranches = s.HarmonicBranches;
+            SmoothJunctions = s.SmoothJunctions;
+            DevelopingOrgans = s.DevelopingOrgans;
+            ArchitectureIndex = (int)s.Architecture;
+            _foliageEngine.Restore(s);
+            NotifyMassEngineControls();
             HeightScale = s.HeightScale;
             LeafSizeScale = s.LeafSizeScale;
             Roughness = s.Roughness;
@@ -596,6 +701,8 @@ public sealed partial class MainViewModel : ViewModelBase
             OutlineStyleIndex = (int)o.OutlineStyle;
             DrawingStyleIndex = (int)o.DrawingStyle;
             PlanStyleIndex = (int)o.PlanStyle;
+            DetailLevelIndex = (int)o.DetailLevel;
+            LocalSurfaceDepth = o.LocalSurfaceDepth;
             LostEdges = o.LostEdges;
             HatchDensity = 1.1 / o.HatchSpacing;
             TextureDensity = o.TextureDensity;
@@ -622,8 +729,16 @@ public sealed partial class MainViewModel : ViewModelBase
         HeightScale = LeafSizeScale = 1;
         ClearTrunk = CrownWidth = WoodThickness = Foliage = MassSize = BranchDensity = 0.5;
         Roughness = Irregularity = LostEdges = 0.5;
+        HarmonicBranches = false;
+        SmoothJunctions = false;
+        DevelopingOrgans = false;
+        ArchitectureIndex = (int)BranchArchitecture.Colonization;
+        _foliageEngine.Reset();
+        NotifyMassEngineControls();
         OutlineStyleIndex = (int)OutlineStyle.ContinuousSilhouette;
         DrawingStyleIndex = (int)DrawingStyle.BotanicalDetailed;
+        DetailLevelIndex = (int)DetailLevel.Illustrative;
+        LocalSurfaceDepth = false;
         FillThreshold = 0.84;
         HatchDensity = TextureDensity = 1;
         Azimuth = 0;

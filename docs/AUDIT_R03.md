@@ -1,3 +1,0 @@
-# Audit R03
-
-Baseline R02: 73/73 manifest entries verified before editing. User reports all tests passed; no TRX supplied. R03 changes one of the 42 existing src files (`LayeredConifer.cs`), all other src files unchanged; all existing test files unchanged, 16 new cases by static count. All 12 original example asset files remain unchanged. Parsed 7 XML files successfully. Added no dependencies. The new comparison script and existing validation script require PowerShell and .NET SDK; not available in the preparation environment. No claim of R03 build, test execution, actual rendering or performance measurement. Visual approval pending. See `PIANO_R03.md` for design choices and limitations.

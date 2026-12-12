@@ -1,45 +1,42 @@
-# Roadmap ProceduralFlora
+# Roadmap — ProceduralFlora
 
-Obiettivo: migliorare le tavole procedurali di alberi, arbusti, erba e rocce senza perdere leggibilità, natura vettoriale, seed deterministici, interoperabilità CAD/plotter e separazione Core/App/CLI. Evitare una riscrittura generale del progetto. Ogni incremento avrà un numero progressivo R01, R02, ... e un pacchetto completo.
+**Sospensione dell'espansione estetica dopo LE10.** Nessun motore promosso. Legacy (0) default; Enhanced (2) sperimentale; Catalog ritirato, archiviato. LE08 accettata operativamente con parità differita. Il prossimo lavoro è diagnostico, non un'altra trasformazione cumulativa.
 
-| Fase | Oggetto | Stato / criterio di uscita |
-|---|---|---|
-| R01 | Baseline e test | Build R01 riuscita; R01A corregge due avvisi; test cumulativi R02 superati |
-| R02 | Continuous Silhouette | Test cumulativi superati secondo conferma utente; valutazione estetica delle conifere negativa |
-| R03 | Conifere | Anticipata per feedback utente: rami curvi 3D, vegetazione distinta, aghi e illuminazione; test superati e resa estetica approvata dall’utente |
-| R04 | Robustezza geometrica | Clipping condiviso e DXF; 109 casi previsti superati secondo conferma utente (TRX non disponibile) |
-| R05 | Chiome delle latifoglie | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R06 | Arbusti, rocce e documentazione XML | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R07 | Stabilità applicazione | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R08 | Preset e libreria | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R09 | Export | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R10 | Nuove famiglie | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R11 | Consolidamento | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R12 | Consolidamento pre-collaudo | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R13 | Contratti XML e audit pre-collaudo | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R14 | Affidabilità del gate e contratti XML | Build/test cumulativi confermati in R14 corretta (303/303); collaudo visivo/GUI specifico da completare |
-| R15 | Stabilizzazione post-collaudo | Acquisita R14 corretta; Avalonia 11.3.23 fissata, log nativi separati; collaudo R15 pendente |
-| R16 | Ombre solide neutre | Fill delle ombre sotto ai tratti e in grigio neutro in preview/PNG e SVG; collaudo visivo e funzionale pendente |
-| R17 | Figura di scala opzionale | Aggiunta uomo di scala tipo Le Corbusier nelle elevazioni con checkbox/UI, persistenza e CLI; collaudo pendente |
-| R18 | Modulor fedele e studio grafico | Correzione figura, compatibilità, otto test; studio stili, collaudo pendente |
-| R19 | Gate e contratto Drawing Styles | Fondazione implementata; DepthStudy sperimentale, gerarchia dei bordi e risposta tonale; 322 test attesi, superati secondo conferma utente (TRX non ricevuto) |
-| R20 | Architectural Outline | Implementata sintesi grafica mediante gruppi 3D, senza fondere i volumi; 334 casi attesi, test superati secondo utente; confronto visivo pendente |
-| R21 | Organic Sketch e appoggio agavi | Prossimità 3D, ombre selettive, dettaglio fine, base agavi a quota zero; 348 casi attesi, coperti dalla conferma cumulativa R22 |
-| R22 | Architectural Engraving | Implementato orientamento locale, stratificazione tonale e contatto; 361 test attesi, superati secondo conferma utente (TRX non ricevuto) |
-| R23 | Faceted Sketch | Celle grafiche proiettate, tono locale R22, bordi e occlusioni conservati; 374 casi attesi, collaudo pendente |
-| R24 | Plan Symbols | Cinque convenzioni più Inherit, proiezioni reali, 386 test attesi; collaudo pendente |
-| R25 | Livelli di dettaglio | Scala architettonica e confronto fra viste |
-| R26 | Collaudo grafico comparativo | Valutazione delle 18 famiglie; benchmark mirati |
+| Fase | Stato / obiettivo |
+|---|---|
+| R34–R34B | Libreria foglie isolate conservata |
+| LE01–LE06 | Proiezione analitica, varietà e illuminazione; velocità raggiunta, effetto ciottoli persistente |
+| LE07 / R1 | Quota rara, fix RNG, rete di sicurezza storica; gate R1 non documentato |
+| LE08 | Rimozione del motore ritirato; gate riportato superato; parità differita dall'utente |
+| LE09 | L e Delta; review reale disponibile, giudizio utente ancora ciottoli; gate non documentato |
+| LE10 | Gerarchia dimensionale e spostamenti centri; peggioramento riferito, gate 574/575 e vettori acquisiti |
+| LE10 HANDOFF R1 | Consolidamento documenti, correzione metadati strumenti, root ZIP; motore e test invariati |
+| LE11A–B | Audit e acquisizione LE10 completati; evidenze di un esemplare, tre viste. |
+| LE11C | Laboratorio A/B/C/D acquisito; 21/21 parità, A/C passano Composition, B/D falliscono. |
+| LE11C R1 | Compatibilità codifica Windows PowerShell 5.1: BOM UTF-8 sui quattro script non ASCII. Nessun avanzamento estetico; laboratorio poi eseguito con successo. |
+| LE11C2 | Rollback mirato approvato: chiamata, metodo e helper esclusivo rimossi; gate 575 e parità LE09 della nuova build da acquisire. |
+| LE11D1 | Studio isolato della deformazione non affine di un ellissoide con asse curvo 3D e spessore variabile. |
+| LE11D2 | Studio isolato di sezioni ellittiche lungo spline 3D; verificare proiezione, normali, auto-intersezioni e ingombro. |
+| LE11D3–D4 | Raccordo dei lobi e confronto tra geometria isolata e chioma, stessa camera e scala. Nessuna integrazione prima del confronto. |
+| LE11E–F | Isolare illuminazione, contorni, dettaglio botanico e tratteggio sulla medesima geometria. |
+| LE11G | Consolidare evidenze e decidere eventuale rollback o nuova baseline estetica. |
+| LE12+ | Review ampia e decisione estetica; niente promozione automatica. Continuità della chioma solo se giustificata dall'analisi. |
+| R35–R38 | Backlog differito |
 
-## Vincoli
+Criteri di ripresa: distinguere la morfologia isolata dalla lettura di insieme; non creare nuovi ciuffi, non togliere indiscriminatamente i bordi, non accumulare parametri per compensare difetti non identificati. Priorità qualità estetica: generazione sotto 500 ms, aumenti ragionevoli ammessi; non applicare il precedente guardrail arbitrario ±10% come requisito. Benchmark LE10 ricevuto, mediane Full Enhanced 104–143 ms; CLI a freddo e latenza GUI non equivalenti. Nessun altro intervento prestazionale finché non necessario.
 
-- Conservare lo stile esistente e la pipeline vettoriale. Nessuna rasterizzazione per ricavare i contorni.
-- Il Core resta indipendente da Avalonia; le regole geometriche devono avere effetto su tutte le viste e tutti gli export.
-- Non aggiungere specie prima della qualità grafica di quelle presenti.
-- Non modificare la generazione nelle fasi dedicate esclusivamente ai contorni. Nelle fasi morfologiche il disegno può cambiare a parità di seed tra release; determinismo obbligatorio nella stessa versione.
-- Conservare i riferimenti e le attribuzioni esistenti in `THIRD-PARTY-NOTICES.md`.
-- Controllare le prestazioni e la parità fra modalità con lo stesso seed. Distinguere verifiche statiche, test effettivamente eseguiti e giudizio visivo dell'utente.
+## Requisiti e criteri specifici
 
-- Direttiva R06: aggiungere e mantenere commenti XML ai sorgenti, secondo `XML_DOCUMENTATION.md`; completare progressivamente la copertura, senza descrizioni generiche o inventate.
+**R35 — profondità delle superfici legnose.** R32 usa cap solo su masse e pennacchi, legno scalare. Partire da assi campionati e raggi effettivi (R29), studiare una profondità locale del tubo/raccordo rispetto alla camera, non basata soltanto sulla media della catena. Distinguere tratto frontale e bordo; verificare Y/T, rami che si incrociano senza parentela, proiezioni end-on, rotazioni 0/90/180/270, crescita, occlusioni legno-foglie e fra rami. Confrontare con diagnostica reale, conservare l'output vettoriale. Non promettere superficie esatta o mesh prima del prototipo.
 
-- R19: priorità utente a tridimensionalità mediante posizione relativa delle masse, ombre/occlusioni coerenti, qualità del dettaglio fine e del bordo. Non confondere profondità camera con direzione della luce, non appiattire le masse in fase di astrazione.
+**R36 — fill solidi con visibilità locale.** R32 disattiva composizione locale quando ShadowFills effettivo è true. Studiare una partizione delle regioni visibili e clipping dei fill/maschere carta secondo la stessa profondità locale; preservare aperture, ordine dei livelli, grigio #B8B8B8, Modulor nero, SVG/PNG/preview coerenti; DXF resta lineare. Test: due cap che si scambiano la precedenza, regioni concave, bordi tangenti, fill anteriori/posteriori, profili export, growth, fallback esplicito quando non supportato. Nessuna dipendenza raster per l'export vettoriale.
+
+**R37 — dettaglio fine adattivo.** Collegare la tassonomia R34 al microprofilo delle masse, mantenendo scala macro della chioma, meso delle masse raccordate Enhanced, micro delle foglie. Densità selettiva vicino ai bordi visibili e alle ombre di contatto, segni orientati dalla superficie e dai rami originali (non dalle ramificazioni supplementari eliminate), vuoti nelle luci; variazioni semantiche di margine e forma, non rumore casuale indiscriminato. Considerare lunghezze e spessori fisici su carta, budget per massa e scena, LOD deterministico. Confrontare stili e rotazioni, evitare aliasing, perdita della silhouette, falsi contorni e costi incontrollati. La forma fogliare non impone il disegno di tutte le foglie di un albero.
+
+## Backlog non cancellato
+
+- Approfondimento ABOP oltre le sezioni già studiate, incluse palme, sviluppo di gemme/fiori/frutti, lamine non planari, nervature e collisioni; eventuali architetture calibrate per famiglie reali.
+- Trasporto orientazionale dei figli nelle ramificazioni armoniche, raccordi 3D e fibre continue fra rami; integrazione R35 da valutare.
+- Campo tangente del tratteggio continuo sulla superficie; ombre di contatto più accurate e profondità locale per singoli organi; classificazione di bordi fra elementi e raggruppamento compatibile con R32.
+- LOD automatico su scala/zoom, riduzione dei costi prima del compositing, indicizzazione e robustezza numerica; priorità e rischi in [AUDIT](AUDIT.md).
+- Recupero fonte TD-Grafik, verifica diritti delle fonti/Modulor prima di una distribuzione pubblica, collaudo effettivo delle anteprime e strumenti.

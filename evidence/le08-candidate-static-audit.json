@@ -1,0 +1,1859 @@
+{
+  "release": "LE08-CANDIDATE",
+  "baselineZipSha256": "a68da1cc123d5b87a583987500f3d788a416135e5f3fef41ba05d7fe374bb45f",
+  "baselineManifestEntries": 278,
+  "candidateStatus": "static only; R1 and candidate not compiled or run",
+  "originalTestCases": 669,
+  "retiredExclusiveCases": 99,
+  "retainedOriginalCases": 570,
+  "addedCompatibilityCases": 3,
+  "expectedCases": 573,
+  "externalParityTests": 1,
+  "xmlCommentBlocksChecked": 1862,
+  "retiredOriginalCSharpFilesIncludingMoves": 48,
+  "retiredCSharpGrossLines": 6091,
+  "netCSharpLineReduction": 5944,
+  "retiredSymbolOccurrencesInCode": [
+    {
+      "file": "src/ProceduralFlora.Cli/CliParser.cs",
+      "line": 107,
+      "text": "if (opts.TryGetValue(\"massengine\", out string? retired) && retired.Equals(\"Catalog\", StringComparison.OrdinalIgnoreCase))"
+    },
+    {
+      "file": "src/ProceduralFlora.Cli/CliParser.cs",
+      "line": 108,
+      "text": "throw new ArgumentException(\"Catalog engine removed in LE08; use Legacy or LegacyEnhanced\");"
+    },
+    {
+      "file": "src/ProceduralFlora.Cli/Program.cs",
+      "line": 17,
+      "text": "if (parsed.Error == \"Catalog engine removed in LE08; use Legacy or LegacyEnhanced\")"
+    },
+    {
+      "file": "src/ProceduralFlora.Core/Scene/Scene.cs",
+      "line": 339,
+      "text": "materialRegions ? \"Catalog multi-ring scalar depth\" : localActive ? \"Local caps\" : \"No supported profiles\");"
+    },
+    {
+      "file": "src/ProceduralFlora.Core/Processing/RetiredEngineCompatibility.cs",
+      "line": 11,
+      "text": "private const string Notice = \"Catalog engine removed in LE08; restored as Legacy in memory. Original file preserved on read.\";"
+    },
+    {
+      "file": "src/ProceduralFlora.Core/Processing/RetiredEngineCompatibility.cs",
+      "line": 35,
+      "text": "(string.Equals(reader.GetString()?.Trim(), \"Catalog\", StringComparison.OrdinalIgnoreCase) ||"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 221,
+      "text": "settings[\"MassEngine\"] = \"Catalog\";"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 231,
+      "text": "Assert.Contains(\"Catalog engine removed in LE08\", Assert.Single(warnings));"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 244,
+      "text": "json[\"Entries\"]![0]![\"Settings\"]![\"MassEngine\"] = \"Catalog\";"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 250,
+      "text": "Assert.Contains(\"Catalog engine removed in LE08\", Assert.Single(warnings));"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 262,
+      "text": "var parsed = CliParser.Parse([\"--massengine\", \"Catalog\"]);"
+    },
+    {
+      "file": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "line": 264,
+      "text": "Assert.Equal(\"Catalog engine removed in LE08; use Legacy or LegacyEnhanced\", parsed.Error);"
+    },
+    {
+      "file": "tools/LE08Parity/Program.cs",
+      "line": 193,
+      "text": "var required=new[]{\"Legacy\",\"LegacyEnhanced\",\"Catalog\"}.SelectMany(e=>new[]{e+\"-preset.json\",e+\"-history.json\"}).Order(StringComparer.Ordinal);"
+    },
+    {
+      "file": "tools/LE08Parity/Program.cs",
+      "line": 195,
+      "text": "bool oldAvailable=Enum.GetNames<FoliageMassEngine>().Contains(\"Catalog\",StringComparer.Ordinal);"
+    },
+    {
+      "file": "tools/LE08Parity/Program.cs",
+      "line": 202,
+      "text": "Require(warnings.Count==(f.Engine==\"Catalog\"?1:0),\"Missing or unexpected compatibility warning: \"+f.File);"
+    },
+    {
+      "file": "tools/LE08Parity/Program.cs",
+      "line": 203,
+      "text": "string expected=f.Engine==\"Catalog\"&&!oldAvailable?f.FallbackConfigSha256:f.OriginalConfigSha256;"
+    }
+  ],
+  "auditScope": "original files, ledger excludes its own report and regenerated manifest hash",
+  "fileLedger": [
+    {
+      "path": ".gitignore",
+      "status": "Unchanged",
+      "oldSha256": "e18b61fa9cb657814f55bcce5ae0b4ad925f1a39395a8f592c8ea69345c36daf",
+      "newSha256": "e18b61fa9cb657814f55bcce5ae0b4ad925f1a39395a8f592c8ea69345c36daf"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "status": "Modified",
+      "oldSha256": "87a91164df7f38a37eea2c901d02992be6d738138b38f6f90783f86c4fa3bad6",
+      "newSha256": "42d1bc0ebfb14ec181ea63972cd3ba70d7a3bc4d0cd77fb743d7ada4f95cdedc"
+    },
+    {
+      "path": "Directory.Build.props",
+      "status": "Unchanged",
+      "oldSha256": "16202c981854e40d383fbc41ba0aca0d79e77da8974360b1d1e5f089f4361ddf",
+      "newSha256": "16202c981854e40d383fbc41ba0aca0d79e77da8974360b1d1e5f089f4361ddf"
+    },
+    {
+      "path": "MANIFEST.sha256",
+      "status": "Modified",
+      "oldSha256": "b7ec7dfdc10adff9337ba984657341d987afcc6b3acde9e3614227013b998dbd",
+      "newSha256": null
+    },
+    {
+      "path": "ProceduralFlora.sln",
+      "status": "Unchanged",
+      "oldSha256": "955c7bbb4151173688977b0ef795aeaa7818b72a59c2349035ed5559418a8753",
+      "newSha256": "955c7bbb4151173688977b0ef795aeaa7818b72a59c2349035ed5559418a8753"
+    },
+    {
+      "path": "README.md",
+      "status": "Modified",
+      "oldSha256": "c0260692380d98054fbf0d723cb40fa2e97ae535198e897fa8f206807108932a",
+      "newSha256": "7c1897986ad001854b127d7216fd72cb1ced38dba728d50c677c76f3f88600de"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "status": "Unchanged",
+      "oldSha256": "8d58694e15ae7c80becb91b5dbc203547e0c2efaf91c4b3e7d50ca2818bae9d7",
+      "newSha256": "8d58694e15ae7c80becb91b5dbc203547e0c2efaf91c4b3e7d50ca2818bae9d7"
+    },
+    {
+      "path": "docs/ABOP_ORGAN_DEVELOPMENT.md",
+      "status": "Unchanged",
+      "oldSha256": "8ac569719450f573432976ddc080453d6a394912584c648b64feaf860de302c4",
+      "newSha256": "8ac569719450f573432976ddc080453d6a394912584c648b64feaf860de302c4"
+    },
+    {
+      "path": "docs/ABOP_TREE_ARCHITECTURE.md",
+      "status": "Unchanged",
+      "oldSha256": "0cd91ab2ae11343746219d000988ed31d0b7bc4090eb6046244201470ba254b2",
+      "newSha256": "0cd91ab2ae11343746219d000988ed31d0b7bc4090eb6046244201470ba254b2"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "status": "Modified",
+      "oldSha256": "8ffd4833b6e6ea6448b73c0eab969a238a6a8d0cdc71ac228ff230888eab8bbe",
+      "newSha256": "42d69b475e959173d06040edf0f1b649714c46a2757bd3ebe0463053dc200d09"
+    },
+    {
+      "path": "docs/AUDIT.md",
+      "status": "Modified",
+      "oldSha256": "38e3b380c2adad9021cf71ed9d58f048e195742e382a655e3f6b130a022abfeb",
+      "newSha256": "75ba9ddb37b27f271cac084acbcdb17e517848a8bcea1bae91585ac63962c662"
+    },
+    {
+      "path": "docs/BRANCH_JUNCTIONS.md",
+      "status": "Unchanged",
+      "oldSha256": "2035ccd4df9b0c2d9c91b0afc2e1e576b019231202bc296e81b302f8e32c2b99",
+      "newSha256": "2035ccd4df9b0c2d9c91b0afc2e1e576b019231202bc296e81b302f8e32c2b99"
+    },
+    {
+      "path": "docs/BRANCH_MORPHOLOGY.md",
+      "status": "Unchanged",
+      "oldSha256": "dc9fce24268a3a921c8e61b241d5d6a6281a11d3affb08f474415062d0cb4b9a",
+      "newSha256": "dc9fce24268a3a921c8e61b241d5d6a6281a11d3affb08f474415062d0cb4b9a"
+    },
+    {
+      "path": "docs/DRAWING_STYLES.md",
+      "status": "Modified",
+      "oldSha256": "477e847ee9095a2eb16e0a3ec4f6e3c0ef8d5da33e65e9ad0eb09dfcffc1f9da",
+      "newSha256": "544971a5f940da6cb386ba07043a3d4ba5eca28f6f6211b4d72bd81e2073602c"
+    },
+    {
+      "path": "docs/FOLIAGE_MASS_TEMPLATES.md",
+      "status": "Removed",
+      "oldSha256": "3e6f2a207de8c02e9aec59f1a3bc886851ca13878d59452254229dfe8b4a2699",
+      "newSha256": null
+    },
+    {
+      "path": "docs/GEOMETRY_DIAGNOSTICS.md",
+      "status": "Unchanged",
+      "oldSha256": "7ec304c5de26542a20434001d57d40c182c05e7829d0b03d24d364d5d28977d1",
+      "newSha256": "7ec304c5de26542a20434001d57d40c182c05e7829d0b03d24d364d5d28977d1"
+    },
+    {
+      "path": "docs/LEAF_MORPHOLOGY_PLAN.md",
+      "status": "Unchanged",
+      "oldSha256": "7bd2b7cb17582db1a1682295328189b5ddb6bb92a8094011cd41a5c6e94afc25",
+      "newSha256": "7bd2b7cb17582db1a1682295328189b5ddb6bb92a8094011cd41a5c6e94afc25"
+    },
+    {
+      "path": "docs/LOCAL_SURFACE_DEPTH.md",
+      "status": "Unchanged",
+      "oldSha256": "3b85101a9f8191b2c6c298f277bd61cd73e17360c8b4575fe94302ce2f5c382c",
+      "newSha256": "3b85101a9f8191b2c6c298f277bd61cd73e17360c8b4575fe94302ce2f5c382c"
+    },
+    {
+      "path": "docs/PIANO_LEGACY_ENHANCED.md",
+      "status": "Modified",
+      "oldSha256": "6dd2bff9d8311db43ef4cba5c82114e5c34302224f375d0b0d6465666e9d1456",
+      "newSha256": "6c37be50acf4250c0263259b5be6b977586ff6101f36d1723121432953ec5066"
+    },
+    {
+      "path": "docs/PIANO_R34F.md",
+      "status": "Removed",
+      "oldSha256": "f9f5f2d691f966e3977dd3da8ea4e1e50360546f70b3d6f4ece538712fcc1671",
+      "newSha256": null
+    },
+    {
+      "path": "docs/README_PREVIEWS.md",
+      "status": "Modified",
+      "oldSha256": "32b380bd4d1fb4f942f24801e0e2439b0dd8ea5a8d75782b5e2d09662ab0e245",
+      "newSha256": "a88893aa41724d4262f764a5938624feb32d04e2bb34d02faa8e3f354c2dd4e1"
+    },
+    {
+      "path": "docs/RESEARCH_R26.md",
+      "status": "Unchanged",
+      "oldSha256": "363adc33f38e050a3e6d90c1765cb297e0bfff9dd0b86b9c08551987873be6d3",
+      "newSha256": "363adc33f38e050a3e6d90c1765cb297e0bfff9dd0b86b9c08551987873be6d3"
+    },
+    {
+      "path": "docs/RIPRESA_NUOVA_CHAT.md",
+      "status": "Modified",
+      "oldSha256": "c474ade30be5983e316a84c5c513bc6d7b79eb8da1cf84b7a1f4e2d3b9e2b862",
+      "newSha256": "c075398fe984958fd330213994f804d3b70139cbcb182ede209ced0f8e084c61"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "status": "Modified",
+      "oldSha256": "1c287f9c6f25f2b9f64b88a4fc9a290b34a406d3eb921aac19fd4a7739499034",
+      "newSha256": "cb68be83db17269e7bdc89d18d6a24904d7198b59ceaca565ebdb7c710ebae31"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "status": "Modified",
+      "oldSha256": "6e7495c68cb3e769a3ed3669d751e6efec04393fe84fefbd940a6890a1107d7c",
+      "newSha256": "d7eb29e666005849a4d3ee9cd775828e0d761434211a3187105c9da1398e4bdb"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "status": "Modified",
+      "oldSha256": "9e06ce9f48475c463404f6c57fdad9443402adf412a8581a3212f93c6d3734e4",
+      "newSha256": "2c4fff5e2f698e08953c12c58d515075c51a3463a3cc0d813bc77ef6bf7ef30b"
+    },
+    {
+      "path": "docs/le08-preparazione/INVENTARIO.md",
+      "status": "Removed",
+      "oldSha256": "a15574fd3902695a71d359d1252e01950e1c0a9dacfc0ce2b284278234decf5a",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/LEGGIMI.md",
+      "status": "Removed",
+      "oldSha256": "7a730ad6c39f3a6d9766735a802bf448369d4a38990f2c5de420c3a25f297e04",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/grafo-file.csv",
+      "status": "Removed",
+      "oldSha256": "4db21f6f9bee981fe84a267137f4d530b426d4fdf655a7e1727e6d3b5ca7ee2d",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/grafo-riferimenti.csv",
+      "status": "Removed",
+      "oldSha256": "371136e82fcb926196dd01f6f0c3eeb85fe07ab2d89d3f4e00a2b74a20eeba4b",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/inventario-file.csv",
+      "status": "Removed",
+      "oldSha256": "08825c77cd7c70b62cce223d6f5b597f6670f7f50454ba48233a674418d458c2",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/occorrenze.csv",
+      "status": "Removed",
+      "oldSha256": "0c017410e9a71446b20e37e5d8317d6cb2c8a1c2de040df520060df0d0cafe6d",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/stato-preparazione.json",
+      "status": "Removed",
+      "oldSha256": "31597f4492e667a89c1437fee730f2394358dc98377e0ef041bde522831bae71",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/test-le07-falliti.txt",
+      "status": "Removed",
+      "oldSha256": "7b95e512880b0582e2e31da59693c7287fbdc3cf225e383003449e1c52dec9fd",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/test-le07-passati.txt",
+      "status": "Removed",
+      "oldSha256": "468577c2f7ef9c046b38976b94805759a0efacabf54671b85a6aa62dd144b0a8",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/test-le07-rimozioni-proposte.txt",
+      "status": "Removed",
+      "oldSha256": "8fc398f65e1910e17d6f1c6994be8621cc11df0ed729a77e54d836695879bcee",
+      "newSha256": null
+    },
+    {
+      "path": "docs/le08-preparazione/test-le07.csv",
+      "status": "Removed",
+      "oldSha256": "541ccf66672c28a24507eeb9cd411749892b183c3baa9d5ea3e06c7e03bb1115",
+      "newSha256": null
+    },
+    {
+      "path": "docs/previews/agave.svg",
+      "status": "Unchanged",
+      "oldSha256": "cb3cc12c38bb757689dec731a7289ac30c1a3b38d23ce73127b7ad9cd72f1831",
+      "newSha256": "cb3cc12c38bb757689dec731a7289ac30c1a3b38d23ce73127b7ad9cd72f1831"
+    },
+    {
+      "path": "docs/previews/flower.svg",
+      "status": "Unchanged",
+      "oldSha256": "0125c61dacc7ab9ee97710b72f0ec50d2973a68538b0406a32ab2c15c7a8b616",
+      "newSha256": "0125c61dacc7ab9ee97710b72f0ec50d2973a68538b0406a32ab2c15c7a8b616"
+    },
+    {
+      "path": "docs/previews/plan-CrownAndBranches.svg",
+      "status": "Unchanged",
+      "oldSha256": "7dba6b29733b09a23b355b6256b2705b77a5ba6fc5ec184ae5f5864fb6440d60",
+      "newSha256": "7dba6b29733b09a23b355b6256b2705b77a5ba6fc5ec184ae5f5864fb6440d60"
+    },
+    {
+      "path": "docs/previews/style-ArchitecturalEngraving.svg",
+      "status": "Unchanged",
+      "oldSha256": "27944b9a4f2003592b11a2b32910b27d5a99f5350a1a59345b9eccbfb1c7a443",
+      "newSha256": "27944b9a4f2003592b11a2b32910b27d5a99f5350a1a59345b9eccbfb1c7a443"
+    },
+    {
+      "path": "docs/previews/style-ArchitecturalOutline.svg",
+      "status": "Unchanged",
+      "oldSha256": "3f948992b7c387d791f5f8c0c9eee2de51b18e97ebe73c8960f0f45478cd8368",
+      "newSha256": "3f948992b7c387d791f5f8c0c9eee2de51b18e97ebe73c8960f0f45478cd8368"
+    },
+    {
+      "path": "docs/previews/wood-harmonic-junctions.svg",
+      "status": "Unchanged",
+      "oldSha256": "48e3892f86c1386cc2f224b599bc0be12554d0f0cf3958d2d6e3254cb2679552",
+      "newSha256": "48e3892f86c1386cc2f224b599bc0be12554d0f0cf3958d2d6e3254cb2679552"
+    },
+    {
+      "path": "docs/reference/Le_Corbusier_Modulor.svg",
+      "status": "Unchanged",
+      "oldSha256": "4b733511decbd0686cd65a214083c5331b92893793595e9aa35874a65becd6ff",
+      "newSha256": "4b733511decbd0686cd65a214083c5331b92893793595e9aa35874a65becd6ff"
+    },
+    {
+      "path": "evidence/README.md",
+      "status": "Modified",
+      "oldSha256": "d1e21dff65ceffe3311f0cfa9fa380414f082baab8e0c6fa0e5b89770a09477a",
+      "newSha256": "0e613c260a6a4a88ce7baa284c731c9b8f1948dd4ccf445cd07493487d014c1b"
+    },
+    {
+      "path": "evidence/le01-benchmark-reported.json",
+      "status": "Removed",
+      "oldSha256": "4da16c4992e782a156cf8b4394427fe22acd6a4fa7e4f4253df67f2031c81fed",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/le02-results.json",
+      "status": "Unchanged",
+      "oldSha256": "e66911962ae8ff86b688601cd043b71a109e4296e835bae995390b57ca28efef",
+      "newSha256": "e66911962ae8ff86b688601cd043b71a109e4296e835bae995390b57ca28efef"
+    },
+    {
+      "path": "evidence/le02-review.json",
+      "status": "Unchanged",
+      "oldSha256": "6e4061efd708295f61d5807cf45fd13ec95dce4621b60f177c2e6ae66b02c27c",
+      "newSha256": "6e4061efd708295f61d5807cf45fd13ec95dce4621b60f177c2e6ae66b02c27c"
+    },
+    {
+      "path": "evidence/le03-results.json",
+      "status": "Unchanged",
+      "oldSha256": "a38277906d87cea3b07020ed893f19f901ddde0b3d0d470ebf02b57e05df165b",
+      "newSha256": "a38277906d87cea3b07020ed893f19f901ddde0b3d0d470ebf02b57e05df165b"
+    },
+    {
+      "path": "evidence/le03-review.json",
+      "status": "Unchanged",
+      "oldSha256": "9b352c1650ffa27c5d69fc0ef36955996c691fa45af735ab30a1352262396722",
+      "newSha256": "9b352c1650ffa27c5d69fc0ef36955996c691fa45af735ab30a1352262396722"
+    },
+    {
+      "path": "evidence/le04-production-review.json",
+      "status": "Removed",
+      "oldSha256": "d24b5b3e7d03a49afdecbbd07f6027129b5cfaaf08ba6ab8b9c6d9a1a256b55f",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/le05-production-review.json",
+      "status": "Removed",
+      "oldSha256": "8a45e5fb044ad1cf1a6f37e70623cd1f6e1b9d7852860afbb46f79e0431a7b0b",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/le06-production-review.json",
+      "status": "Removed",
+      "oldSha256": "1849e8f7fc4bba30faeae631ce340c438ff9ef1e2a2f3ae4bab407ba41f52086",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/le07-full-validation-original.zip",
+      "status": "Removed",
+      "oldSha256": "2633522e65204478b26785b033463929acb7dcfcf9fc4fad1d2815cab7b0890a",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/le07-parity-benchmark-reported.json",
+      "status": "Removed",
+      "oldSha256": "835f177dd600d71b6340f282247f8dd8f6762858668d390196678ab28fa2d379",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/legacy-e5-reference.json",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "6746c8c57aa7e6eaa29a04a515725c5a9268f56280d14db3ff8778ff8e3a1747"
+    },
+    {
+      "path": "evidence/r34d-validation/README.md",
+      "status": "Removed",
+      "oldSha256": "cf2995c5d9d5e867d1ace304b6a6fd339b98d8c5aee094fb2e17e8cc22dff26e",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/arcs-check.json",
+      "status": "Removed",
+      "oldSha256": "6b302b4c08b2d767c72fbe3be7316ff0716d5d7288e878a04bfa3950c647ffe7",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/convergence.json",
+      "status": "Removed",
+      "oldSha256": "440e0a400f3bf942ea4738cb14fc276e138fa355e769fc285d69a1c02ff42602",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/fine-reference.json",
+      "status": "Removed",
+      "oldSha256": "9e0e0a6b0f1485db2a4046611ad4d688851e370ae0433784b7ce777f5eb54e80",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/lighting-check.json",
+      "status": "Removed",
+      "oldSha256": "20cb15c3c409df0f9798f3eccc1211da64b1087adeca96079f7713e6d1ec6829",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/micro3d-check.json",
+      "status": "Removed",
+      "oldSha256": "fb1afb8465d7ffd8bf1bc847e8f03ac698cf48c348d8a66f6c0b718345fe25c5",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/micro3d-stabilization.json",
+      "status": "Removed",
+      "oldSha256": "feffa166e94459f2f097d2bfe37bc64bf7d21c49c90319b357996eda5c99fc3b",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/multi-seed.json",
+      "status": "Removed",
+      "oldSha256": "488c2d872ecbaac3a4510906393be906ca3dc96852b1e29717e0e6d02710d586",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/normals-check.json",
+      "status": "Removed",
+      "oldSha256": "cd263a1343d42590357933158a66ed62187fad8dc9872f7746698debb0be7214",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/refined-principal.json",
+      "status": "Removed",
+      "oldSha256": "7273dbce943a77dbbf696ac7e95c26dcaa9aad71ab12052a77ea928e5dc691ee",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/refinement.json",
+      "status": "Removed",
+      "oldSha256": "5bb2ac44dc1a2acb1d8605636815b2ac57dc88cc558be7e4449f840956dcf209",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/shadows-check.json",
+      "status": "Removed",
+      "oldSha256": "ece705cd060cabb2489f0fd3bd95142ddcb2dd2177fd2ac1e16608855cc050f3",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/topology-triangles.json",
+      "status": "Removed",
+      "oldSha256": "536af96072725e3cb3664ff677a06341d23b99aa4300b36da833010efe13dc52",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34d-validation/verification.json",
+      "status": "Removed",
+      "oldSha256": "ce88fa57ac001f87e87fc97374638403c76b2dee9709629b076f52b10360eb4d",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-fringe-independent/measurements.json",
+      "status": "Removed",
+      "oldSha256": "1ac160b9baa47162743ed7328e191b925d4ccc1621a06e1d32162f0bde0dc273",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r12-r1-user-tree-audit.json",
+      "status": "Removed",
+      "oldSha256": "a10ffd6b3ca44aca0bd64f3a35b4b4b3aa5c86fc16f84e6007a21ed691ce579c",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r12-tree-study.json",
+      "status": "Removed",
+      "oldSha256": "62fb28ca2f53c2824b0c0e305a35276430da5cd2ffe647c15a78e2fac01bcd2c",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r13-organic-arcs.json",
+      "status": "Removed",
+      "oldSha256": "bdb9f2b436f83c3d052e9cf89f9e938719748e29742e81f0efe6ba600335d975",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r14-contour-check.json",
+      "status": "Removed",
+      "oldSha256": "f70eebd0abada8af4e913d9946c842cbdb10c39cbf588b582d1d3ab58680e737",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r15-r1-analytic.json",
+      "status": "Removed",
+      "oldSha256": "a15b31effd02a77b0aa75d08f178bf52e8a90095613cc6ab3ba25e5176f30490",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r9-benchmark/summary.json",
+      "status": "Removed",
+      "oldSha256": "09224542596b30be1cc26b0c2bb29b131de063e6f7f6c610b44a3f5f62e07a42",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34e-r9-benchmark/timings.csv",
+      "status": "Removed",
+      "oldSha256": "1722922a4a1405402de5f78269aecb8426a26dd6963cfb243ead09f716e74b77",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34f-d-r2-gate.json",
+      "status": "Removed",
+      "oldSha256": "93921b25fdb9e0cbb4fe414dcec8b0872dc2eb4d281ec9b051b216c7d10d2232",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34f-d-r3-gate-reported.json",
+      "status": "Removed",
+      "oldSha256": "2db5d2026ffbfcb43ddaa0c1e1b5a95e1031372821182877dbba8058a461eb5c",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34f-d-r3-production-review.json",
+      "status": "Removed",
+      "oldSha256": "b480c8fbc365a28edc8449d165e4c881ce20860d64f60b7320a5a355a75becca",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34f-e2-latest-production-review.json",
+      "status": "Removed",
+      "oldSha256": "16ca403319afdee942fe66909eb985193eb893d5875412b743ed1afb749cbce1",
+      "newSha256": null
+    },
+    {
+      "path": "evidence/r34f-e5-windows-review.json",
+      "status": "Removed",
+      "oldSha256": "218b5ffaba1b4f837293a2a4ab98cca3c75e8dba4e6f67594edf04f004d31962",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.App/App.axaml",
+      "status": "Unchanged",
+      "oldSha256": "ff1fecdcadf8068596114978d96bf8d9ecb44947497c9a7b2a820153ffbdd21e",
+      "newSha256": "ff1fecdcadf8068596114978d96bf8d9ecb44947497c9a7b2a820153ffbdd21e"
+    },
+    {
+      "path": "src/ProceduralFlora.App/App.axaml.cs",
+      "status": "Unchanged",
+      "oldSha256": "59910296f6fd163f7e83f60afbee4fac088f7bdc90792cc73b9c2cc8c47747ea",
+      "newSha256": "59910296f6fd163f7e83f60afbee4fac088f7bdc90792cc73b9c2cc8c47747ea"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Controls/PlateCanvas.cs",
+      "status": "Unchanged",
+      "oldSha256": "a3a2e8dbd8d87d151c202659c13928ef3489b2d5670071494e1dd5c6546e3705",
+      "newSha256": "a3a2e8dbd8d87d151c202659c13928ef3489b2d5670071494e1dd5c6546e3705"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Controls/PlatePainter.cs",
+      "status": "Unchanged",
+      "oldSha256": "c9046625ddabc98af76908979a9b2dabe10b9696dbafca39e11835c9e8b66153",
+      "newSha256": "c9046625ddabc98af76908979a9b2dabe10b9696dbafca39e11835c9e8b66153"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ProceduralFlora.App.csproj",
+      "status": "Unchanged",
+      "oldSha256": "3eec7d287698630503f4110322c4a1a5d561fd9197ccbc303c245847112103df",
+      "newSha256": "3eec7d287698630503f4110322c4a1a5d561fd9197ccbc303c245847112103df"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Program.cs",
+      "status": "Unchanged",
+      "oldSha256": "44d85ec5c37e179defbfb60d3fc7f8d8c1b21d2f954763fa1d48f7fab3e54f1e",
+      "newSha256": "44d85ec5c37e179defbfb60d3fc7f8d8c1b21d2f954763fa1d48f7fab3e54f1e"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/CatalogControlState.cs",
+      "status": "Removed",
+      "oldSha256": "3a896e8e701610214c506d5a226143a649feade080a5de2b06eb9c14306fc28a",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/FoliageEngineControlState.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "3a9d55487a3cdfc93fab0de3875db413009b581c8187c77bed042c37467857a7"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/Infrastructure.cs",
+      "status": "Unchanged",
+      "oldSha256": "f74caf589f4774cf7393d17c16f56e0e09908bd869c75199b764afe535897a8d",
+      "newSha256": "f74caf589f4774cf7393d17c16f56e0e09908bd869c75199b764afe535897a8d"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/MainViewModel.Export.cs",
+      "status": "Unchanged",
+      "oldSha256": "31886b92beee8ddfbf828484f1656f57d55edfc7b1e868843d4d9ad3aba71e4f",
+      "newSha256": "31886b92beee8ddfbf828484f1656f57d55edfc7b1e868843d4d9ad3aba71e4f"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/MainViewModel.Library.cs",
+      "status": "Modified",
+      "oldSha256": "3d4cd38db298ebdc860e0ca4f84c1aee4738fa8aff6ee6f078f64ba671510ea2",
+      "newSha256": "a4fd23651bdd8caef4410b271d6174c285b8197091e6df8d7d21f14a4379c3fd"
+    },
+    {
+      "path": "src/ProceduralFlora.App/ViewModels/MainViewModel.cs",
+      "status": "Modified",
+      "oldSha256": "55addb5f48a87a0898f35e1beddcd1320fcdbec4705037448f5e8c9092dd0e7c",
+      "newSha256": "194b859c68bc5874c4fe33974c534b002efd40e732f3d0bd0e508d5e2c6e60b4"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Views/MainWindow.Library.cs",
+      "status": "Unchanged",
+      "oldSha256": "f422c326dcc4419c9d521274cab3fca9511608e3959d9bd0c2cf967451605002",
+      "newSha256": "f422c326dcc4419c9d521274cab3fca9511608e3959d9bd0c2cf967451605002"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Views/MainWindow.axaml",
+      "status": "Unchanged",
+      "oldSha256": "568856889a06b8345d393f536f493e6c83eee42c2eaa0c99b63928fcfc53356f",
+      "newSha256": "568856889a06b8345d393f536f493e6c83eee42c2eaa0c99b63928fcfc53356f"
+    },
+    {
+      "path": "src/ProceduralFlora.App/Views/MainWindow.axaml.cs",
+      "status": "Unchanged",
+      "oldSha256": "72dfe875da5a57e6c4c6e0e84cc83d037e042c2da72656dd4ab91dcbd25a4455",
+      "newSha256": "72dfe875da5a57e6c4c6e0e84cc83d037e042c2da72656dd4ab91dcbd25a4455"
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/CliParser.cs",
+      "status": "Modified",
+      "oldSha256": "da43d9d0cebeed53674c928895681ba46a37305f48ef1180ef15c833ff51f074",
+      "newSha256": "91f185a067f35d3152a8c2c623823988b49669921e3954c31e03e62b775701b1"
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/LeafGallery.cs",
+      "status": "Unchanged",
+      "oldSha256": "b2120186822d21ab4f02d1262d9dcae68344754be82487b528b3d363b78a712f",
+      "newSha256": "b2120186822d21ab4f02d1262d9dcae68344754be82487b528b3d363b78a712f"
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassCompositeStudy.cs",
+      "status": "Removed",
+      "oldSha256": "f5aafd3d1a4cdcb92607be14c2540be730a65fe5e0acfa7d1d92e47545593d04",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassGalleryProfile.cs",
+      "status": "Removed",
+      "oldSha256": "ab762ba13c5390c94589f2cbafbfd089deb046a0fc8f43a020e4ad408f52d9b1",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassHatchingStudy.cs",
+      "status": "Removed",
+      "oldSha256": "a6f80a909a502c2ff18638c8a461ac125b2e9c2abd4712b46e5234b077f64f00",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassInteriorArcStudy.cs",
+      "status": "Removed",
+      "oldSha256": "bf03f1b32e65133b57091fecc34d9637af395eacb9ae6f1e922fdf31f22ffcfe",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassLightingStudy.cs",
+      "status": "Removed",
+      "oldSha256": "6bb6ab4371fc1fcf766dc6e631443d99ef8eefd6ac5dbee5e832ec0a78241d12",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassMicroStudy.cs",
+      "status": "Removed",
+      "oldSha256": "0f13d77fa122214bff82e6fcd8fe6abbaefaef8166d0f9f8dee105fbfd4ffe40",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassNormalStudy.cs",
+      "status": "Removed",
+      "oldSha256": "b35d4f656828cd72d790a8c24ee00718b8791c75168f256553b270bef4dd473d",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTemplateGallery.Compact.cs",
+      "status": "Removed",
+      "oldSha256": "8e93a7b819bcf73a5c4e84a13626b0991a81ca2835b3dcf26d87ba454f00e2d1",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTemplateGallery.Contours.cs",
+      "status": "Removed",
+      "oldSha256": "352e6b21a58c93ef4117bf0728d073eabac826d95bbcb1edfe1e8e54d75605a7",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTemplateGallery.Hatching.cs",
+      "status": "Removed",
+      "oldSha256": "d3dbf053d422f11b658aaa0628ae9df44086fec0982905a1f2c2abc0e680814e",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTemplateGallery.Tree.cs",
+      "status": "Removed",
+      "oldSha256": "97f099e1778705e325bb9a162290187b83334448fdbb281b0b2bb46366f314b9",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTemplateGallery.cs",
+      "status": "Removed",
+      "oldSha256": "55d98414947302d7764516f9e18a3fdb7dc743f82e638dd733899ad8ba8c1b1d",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTreeDrawing.cs",
+      "status": "Removed",
+      "oldSha256": "31e4f3f291df1d29b6fa91f6c8428b04e2bf419db720e22961a4d0e20bd0d805",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/MassTreeLayout.cs",
+      "status": "Removed",
+      "oldSha256": "0340a850045be58e1fc87d111b3d1155ea32f63808e5fe868138d0a5c65e7c44",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj",
+      "status": "Unchanged",
+      "oldSha256": "7b826593758a5ff38583f2609b8f0c7ecf2aab3b1e5775e6787b0a7cb27e97e6",
+      "newSha256": "7b826593758a5ff38583f2609b8f0c7ecf2aab3b1e5775e6787b0a7cb27e97e6"
+    },
+    {
+      "path": "src/ProceduralFlora.Cli/Program.cs",
+      "status": "Modified",
+      "oldSha256": "bd871765a5d3787ef893b6565779fd0c1b3a82764f098ea891bdeb6295c99625",
+      "newSha256": "485910a98264556cfcdeed9f3e9503f1abb5980b993d1b3cf6d6cd8bb0f7ec21"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/BotanicalPlant.cs",
+      "status": "Unchanged",
+      "oldSha256": "a13d7073f8c41df91917033578fbb70607dd6c7d7e4221a5eb57d74d648474a2",
+      "newSha256": "a13d7073f8c41df91917033578fbb70607dd6c7d7e4221a5eb57d74d648474a2"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/BranchJunctions.cs",
+      "status": "Unchanged",
+      "oldSha256": "17c3a91b5a8b2ef1730e3cac3a5b6fc66cc9d7aa46a14467e5015a20a2eae9bb",
+      "newSha256": "17c3a91b5a8b2ef1730e3cac3a5b6fc66cc9d7aa46a14467e5015a20a2eae9bb"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/BranchMorphology.cs",
+      "status": "Unchanged",
+      "oldSha256": "8c9c9b816cd8d9dd7c7903dd52529db513e976ced2a066be487b7646df48f6bd",
+      "newSha256": "8c9c9b816cd8d9dd7c7903dd52529db513e976ced2a066be487b7646df48f6bd"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/ColonizationPlant.Catalog.cs",
+      "status": "Removed",
+      "oldSha256": "6c745ab4b422fe8bcccffa16542581c7fa263a1c553d3fbe055a63fd73fb5051",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/ColonizationPlant.CatalogRendering.cs",
+      "status": "Removed",
+      "oldSha256": "8a5ebd39619566542232870ae74b8417b296526705fc693a083c9bd56b8e3a4c",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/ColonizationPlant.Skeleton.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "5fd4fed82081011d7fa864e2dae58060114b231800d4c183817e374608d95287"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/ColonizationPlant.cs",
+      "status": "Modified",
+      "oldSha256": "8915af5978774c0e586cefd086116c90a5102c70c7d41caad955a8b3aee29e54",
+      "newSha256": "a05adc606ca074cd6ba292cc0a2b8bea81c13abb58a36614851c8ca16c2e024e"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/ComplexLeafMorphology.cs",
+      "status": "Unchanged",
+      "oldSha256": "58c752db796d042ee9ecaab087ee59287d869a26b3a89b2d6888135aef1d9960",
+      "newSha256": "58c752db796d042ee9ecaab087ee59287d869a26b3a89b2d6888135aef1d9960"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/CompoundLeafMorphology.cs",
+      "status": "Unchanged",
+      "oldSha256": "da51d2e2df26d90638215329bfe71f06d0c82c06588604e73df7042c6afd3eb9",
+      "newSha256": "da51d2e2df26d90638215329bfe71f06d0c82c06588604e73df7042c6afd3eb9"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/FoliageMassGeometry.cs",
+      "status": "Removed",
+      "oldSha256": "27b6ffece553b3d50d0e8ae6944b3841f880ed79e5e4603c207e7ef13dffc4c8",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/FoliageMassTemplate.cs",
+      "status": "Removed",
+      "oldSha256": "1eeac28cb4a15418877b9af862a4a3899012ea58979b7a2076e683be8e7ce7ef",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/GrassTuft.cs",
+      "status": "Unchanged",
+      "oldSha256": "3ffe96b48e565701e7159da098a073f769bc7219b38cd4951c8209c436f42f42",
+      "newSha256": "3ffe96b48e565701e7159da098a073f769bc7219b38cd4951c8209c436f42f42"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/LayeredConifer.cs",
+      "status": "Unchanged",
+      "oldSha256": "224e18381f53b02f69f0ed8476eb7a833505bab3fe8233302f270c7c6d439508",
+      "newSha256": "224e18381f53b02f69f0ed8476eb7a833505bab3fe8233302f270c7c6d439508"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/LeafEdgeStudy.cs",
+      "status": "Unchanged",
+      "oldSha256": "2d369e249e61eec6912ac5a3ccf6bf697b546af00d33d9ad47d7bce4daacd279",
+      "newSha256": "2d369e249e61eec6912ac5a3ccf6bf697b546af00d33d9ad47d7bce4daacd279"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/LeafMorphology.cs",
+      "status": "Unchanged",
+      "oldSha256": "6ff7eab6d491d5979e05c031717661f28073b4f19bd3014583f3feb88809cc03",
+      "newSha256": "6ff7eab6d491d5979e05c031717661f28073b4f19bd3014583f3feb88809cc03"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/OrganDevelopment.cs",
+      "status": "Unchanged",
+      "oldSha256": "ebf29b26610cc5619a683cf3df7c0b2aa961d04a93dafbffb7bb5fb6b9c3fd66",
+      "newSha256": "ebf29b26610cc5619a683cf3df7c0b2aa961d04a93dafbffb7bb5fb6b9c3fd66"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/OrganicFoliageForm.cs",
+      "status": "Unchanged",
+      "oldSha256": "9c6579dbe2515f98958ce120012d497d15029e47898b9f679858db2fab2a590b",
+      "newSha256": "9c6579dbe2515f98958ce120012d497d15029e47898b9f679858db2fab2a590b"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/Palm.cs",
+      "status": "Unchanged",
+      "oldSha256": "ac2312d926e983b04ab14d27de5fd914cee19a4a49c1ed822f95c23b9bc542ad",
+      "newSha256": "ac2312d926e983b04ab14d27de5fd914cee19a4a49c1ed822f95c23b9bc542ad"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/Rock.cs",
+      "status": "Unchanged",
+      "oldSha256": "3c5cbc1c97384821452ab8e0e724557ca37773a6cb7b12d13cd35fce9dedafdc",
+      "newSha256": "3c5cbc1c97384821452ab8e0e724557ca37773a6cb7b12d13cd35fce9dedafdc"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/SceneElement.cs",
+      "status": "Unchanged",
+      "oldSha256": "42d503dc16e3ae359f1f0aff1c5cde07353a573eb9f21123f9fe7cac030d2494",
+      "newSha256": "42d503dc16e3ae359f1f0aff1c5cde07353a573eb9f21123f9fe7cac030d2494"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/Shading.cs",
+      "status": "Unchanged",
+      "oldSha256": "eabaceb3999b46527380db263cad5e00403b02bfaf0cae32fe2232b98c9a8f38",
+      "newSha256": "eabaceb3999b46527380db263cad5e00403b02bfaf0cae32fe2232b98c9a8f38"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/StemLeafStudy.cs",
+      "status": "Unchanged",
+      "oldSha256": "349e09fb3a83c7aa74699ac63852d20628cb6da23662ad0d971b694b53c57f8e",
+      "newSha256": "349e09fb3a83c7aa74699ac63852d20628cb6da23662ad0d971b694b53c57f8e"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Elements/TreeArchitecture.cs",
+      "status": "Unchanged",
+      "oldSha256": "991328eb740d505fa463750f35903d879d510aabeb92c463e8750f580cf12e40",
+      "newSha256": "991328eb740d505fa463750f35903d879d510aabeb92c463e8750f580cf12e40"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Export/DxfExporter.cs",
+      "status": "Unchanged",
+      "oldSha256": "1a9d26eded47f9051d35e627a9426792abb7010d47413f62f45dd8967d7a4161",
+      "newSha256": "1a9d26eded47f9051d35e627a9426792abb7010d47413f62f45dd8967d7a4161"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Export/ExportPaths.cs",
+      "status": "Unchanged",
+      "oldSha256": "b32261aef4f24cd124d8e95c5781e41c9270a1891468593ecde96392f1aa30c5",
+      "newSha256": "b32261aef4f24cd124d8e95c5781e41c9270a1891468593ecde96392f1aa30c5"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Export/ExportProfiles.cs",
+      "status": "Unchanged",
+      "oldSha256": "14f1fb27f4e7eb17b817101d45a9ae489c41f9c4300c438a9c34638012e677d7",
+      "newSha256": "14f1fb27f4e7eb17b817101d45a9ae489c41f9c4300c438a9c34638012e677d7"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Export/StrokeSorter.cs",
+      "status": "Unchanged",
+      "oldSha256": "bee611885898fbf8003c92549b28c136fb4a49e16e76bddfe2c947a5cb361eba",
+      "newSha256": "bee611885898fbf8003c92549b28c136fb4a49e16e76bddfe2c947a5cb361eba"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Export/SvgExporter.cs",
+      "status": "Unchanged",
+      "oldSha256": "07111085283700bcaf24e9b828fbb58a65b292418e27f016afc88464070f57b0",
+      "newSha256": "07111085283700bcaf24e9b828fbb58a65b292418e27f016afc88464070f57b0"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/FloraFactory.cs",
+      "status": "Modified",
+      "oldSha256": "8ab08d9e44c564e4f4a30fb71e40edaaddf355f8bd2af7f30e6345b9b9b8d3e8",
+      "newSha256": "da079c46512ef55308fd76559aee4f56fcbc3810ad3ab1c5056788cb0e9bf3f1"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/BoundaryGeometry.cs",
+      "status": "Unchanged",
+      "oldSha256": "a4e7eadc9cb43158504eff5873ebc00abc37707e3db98a665fb11dc1cfa052c3",
+      "newSha256": "a4e7eadc9cb43158504eff5873ebc00abc37707e3db98a665fb11dc1cfa052c3"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/Clip.cs",
+      "status": "Unchanged",
+      "oldSha256": "7550403a20e9dcedbc3878ef63d42611e2c22fd1467490ad4689d034e8be135e",
+      "newSha256": "7550403a20e9dcedbc3878ef63d42611e2c22fd1467490ad4689d034e8be135e"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/ConvexHull3D.cs",
+      "status": "Unchanged",
+      "oldSha256": "8037beb62112157d764cc342a5dfb368cef3cad6d9e60c96a0dcb593428e12e9",
+      "newSha256": "8037beb62112157d764cc342a5dfb368cef3cad6d9e60c96a0dcb593428e12e9"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/EngravingHatch.cs",
+      "status": "Unchanged",
+      "oldSha256": "be17a327b246253f669d8351f0e4466fe6667de9d851f70189a37d68334b978a",
+      "newSha256": "be17a327b246253f669d8351f0e4466fe6667de9d851f70189a37d68334b978a"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/FacetedHatch.cs",
+      "status": "Unchanged",
+      "oldSha256": "4532f02454c12e5d74c9a7b5d370ed333408f68ef6aaa9b38148bb8be6f00db3",
+      "newSha256": "4532f02454c12e5d74c9a7b5d370ed333408f68ef6aaa9b38148bb8be6f00db3"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/FoliageMassEngine.cs",
+      "status": "Modified",
+      "oldSha256": "e99a7f80d1eb25b6ff3ce0e92579bc1156cd6bc09b1b9071fcf07686d2da3478",
+      "newSha256": "e801dc79735b947f5d7683c4e75b6ddf1cab9918f3526518dd16afc0822bac69"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/Hatching.cs",
+      "status": "Unchanged",
+      "oldSha256": "54e841f7189c7ba17062497d62965513246a4aff1fbe0610976783c5fa143491",
+      "newSha256": "54e841f7189c7ba17062497d62965513246a4aff1fbe0610976783c5fa143491"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/LobeUnion.cs",
+      "status": "Removed",
+      "oldSha256": "fb04000ac95233e4bb0f1aab0ed71506707768ced0903eb9366474b0dec423c0",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassBotanicalHatching.cs",
+      "status": "Removed",
+      "oldSha256": "da7bf4e11077a376a38435ff63c863d0e8cdcfa235ed7e8240f54fc1f0b0f551",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassContourQuality.cs",
+      "status": "Removed",
+      "oldSha256": "c374c63e8557380e43b4df30f416180625c1da5e76c9790fc762aa43d79f739f",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassFringe.cs",
+      "status": "Removed",
+      "oldSha256": "05fb1575e35b48452e900e5b7d9b533e41d6936f5710a022357e137c4c0ff221",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassFringeStudy.cs",
+      "status": "Removed",
+      "oldSha256": "0b6bd230d5aa2fd6000250f24d06ed6b8da50bb922cfbd8783aef049e7728386",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassGraphicCompaction.cs",
+      "status": "Removed",
+      "oldSha256": "3d91f1deeccdecb2857fe8ba4c246bc3026f2095a4efc679d280de4e8bfb3227",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassInteriorArcs.cs",
+      "status": "Removed",
+      "oldSha256": "258fa01046129ff953fac09b481a0ab01f35b8ccd6caf16d4b5092b6d4f4ced8",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassLighting.cs",
+      "status": "Removed",
+      "oldSha256": "9cf84316263d93de9c4b340f7df633e748fd97db76ceeac95b9503a45fc897ae",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassMicroGeometry.cs",
+      "status": "Removed",
+      "oldSha256": "d47bfe1a69d33514230ee82c67262fb7d09d6912f8f6ad48bad753b2a87ca3a4",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassMicroLighting.cs",
+      "status": "Removed",
+      "oldSha256": "6e7022fe9d0d26302d2c619cc7694b7ed783af32ece1dc49b03efac3d7f5528a",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassShadows.cs",
+      "status": "Removed",
+      "oldSha256": "893160e46ce9b9a15bcfec4a6aef23201a9d25630d1f7d995a976008b9af373f",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/MassSurfaceNormals.cs",
+      "status": "Removed",
+      "oldSha256": "f3e75b8283c1abf10160d34c797fd887ddc22f5f2672d7dcb23469f5be3476da",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/PolyOps.cs",
+      "status": "Unchanged",
+      "oldSha256": "3cf3ba4bb27e041cecb8cd43df36721d838e79dd8ec585249ea290ed4608b239",
+      "newSha256": "3cf3ba4bb27e041cecb8cd43df36721d838e79dd8ec585249ea290ed4608b239"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/Polygon.cs",
+      "status": "Unchanged",
+      "oldSha256": "e3cb9fca9b96fbf2eece1d0961dc9abdca1d36eb29e9fc6558f32a9500f0de44",
+      "newSha256": "e3cb9fca9b96fbf2eece1d0961dc9abdca1d36eb29e9fc6558f32a9500f0de44"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/Shapes.cs",
+      "status": "Unchanged",
+      "oldSha256": "2b0fa4d1d203406bcc5d28cfbd4fdc65567280b5000aa018e757ba94b9fe62dd",
+      "newSha256": "2b0fa4d1d203406bcc5d28cfbd4fdc65567280b5000aa018e757ba94b9fe62dd"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Geometry/Vectors.cs",
+      "status": "Unchanged",
+      "oldSha256": "6812090177edb0c0c9a0a7d1736e5c11afd8f083bca6e820f82e2486d37eaab0",
+      "newSha256": "6812090177edb0c0c9a0a7d1736e5c11afd8f083bca6e820f82e2486d37eaab0"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Mathx/Perlin.cs",
+      "status": "Unchanged",
+      "oldSha256": "03ef066faf3e90c82279eac230bba64c9652ea1d42f510c21bac002d738457df",
+      "newSha256": "03ef066faf3e90c82279eac230bba64c9652ea1d42f510c21bac002d738457df"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Mathx/Rng.cs",
+      "status": "Unchanged",
+      "oldSha256": "52ef160bf656ebce9bfbe317271897897c5e2d346d09c99425fd46dae560d637",
+      "newSha256": "52ef160bf656ebce9bfbe317271897897c5e2d346d09c99425fd46dae560d637"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Naming/Binomen.cs",
+      "status": "Unchanged",
+      "oldSha256": "b1115a555dc6e8bff93b197a147741cc7e3761b13459e1638db1f02fe0d07666",
+      "newSha256": "b1115a555dc6e8bff93b197a147741cc7e3761b13459e1638db1f02fe0d07666"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/ProceduralFlora.Core.csproj",
+      "status": "Unchanged",
+      "oldSha256": "9263fd8ce2ee51fc6aba64eb9c697ff7df1e4c3173d69a64281fc45dcd9c8678",
+      "newSha256": "9263fd8ce2ee51fc6aba64eb9c697ff7df1e4c3173d69a64281fc45dcd9c8678"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Processing/PlateHistoryStore.cs",
+      "status": "Modified",
+      "oldSha256": "8fa5e8a7a2de71ee94aa9cff8345a4ea4f092be2ae7211b05da8a8bb5de0b598",
+      "newSha256": "41cead7336c9281a8c84d9c5dce643f57033945168a24e7cec53568b3bb30454"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Processing/PresetLibraryStore.cs",
+      "status": "Modified",
+      "oldSha256": "b799a348b849c6bb263619ec5d12ece64a24297002aba70a5c5fe14c005e9a37",
+      "newSha256": "9ffd614f9a0d613082baaeb47900f919df6db23b4b659201c0a9eeae0d5464af"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Processing/RenderWorkCoordinator.cs",
+      "status": "Unchanged",
+      "oldSha256": "4e87998c134dbb67cef470c6e4df2149bbb7a9922d5adf1668ad6b0e38fb52ab",
+      "newSha256": "4e87998c134dbb67cef470c6e4df2149bbb7a9922d5adf1668ad6b0e38fb52ab"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Processing/RetiredEngineCompatibility.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "c3fb683c04b8e1659df3007a5c937d9b075eb868fbb6965623c1ad68c8a9460d"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Processing/WorkCancellation.cs",
+      "status": "Unchanged",
+      "oldSha256": "9340391c2622c19dd34a9aba0a90770b6f136ddc3d9343fdf01f83582203cfd7",
+      "newSha256": "9340391c2622c19dd34a9aba0a90770b6f136ddc3d9343fdf01f83582203cfd7"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/Camera.cs",
+      "status": "Unchanged",
+      "oldSha256": "5a01aefe299c2bb0b73153b7c636482b776605db652ff33183aa8aca5c591057",
+      "newSha256": "5a01aefe299c2bb0b73153b7c636482b776605db652ff33183aa8aca5c591057"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/CatalogCrownSeams.cs",
+      "status": "Removed",
+      "oldSha256": "437598c70854e1490d9cf7b1bc27a781221738813b331c577ec5b84fe76b7422",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/DetailLevels.cs",
+      "status": "Unchanged",
+      "oldSha256": "f5789b224b79c887c46c46903394c2e39d7f123d98517bdd5b00e997975e80c8",
+      "newSha256": "f5789b224b79c887c46c46903394c2e39d7f123d98517bdd5b00e997975e80c8"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/Drawing.cs",
+      "status": "Unchanged",
+      "oldSha256": "2a08c53ce608dcb5e43bd0e78d001d3b133945bab00ed0d5d8bcf648585e8c15",
+      "newSha256": "2a08c53ce608dcb5e43bd0e78d001d3b133945bab00ed0d5d8bcf648585e8c15"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/DrawingStyles.cs",
+      "status": "Unchanged",
+      "oldSha256": "665ff8656ae310e162abc98c2c50f300fbc9e047f75c1d754fda7fe3ff01f0c9",
+      "newSha256": "665ff8656ae310e162abc98c2c50f300fbc9e047f75c1d754fda7fe3ff01f0c9"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/FoliageOutlines.cs",
+      "status": "Unchanged",
+      "oldSha256": "3c6550acddcc5613f3a16f01727145e730398861be5f495d6aec7e598211c09e",
+      "newSha256": "3c6550acddcc5613f3a16f01727145e730398861be5f495d6aec7e598211c09e"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/FoliageVolume.cs",
+      "status": "Unchanged",
+      "oldSha256": "faf6ddf838218f8fb1f68dbd2ba9f1328a53103ddf2c3d7406d7281e8ad8cbdf",
+      "newSha256": "faf6ddf838218f8fb1f68dbd2ba9f1328a53103ddf2c3d7406d7281e8ad8cbdf"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/GeometryDiagnostics.cs",
+      "status": "Unchanged",
+      "oldSha256": "b7566020c4a063cd1a610110af11adca8f7cd3f02590bd27777d9b9afe8fd153",
+      "newSha256": "b7566020c4a063cd1a610110af11adca8f7cd3f02590bd27777d9b9afe8fd153"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/LocalSurfaceDepth.cs",
+      "status": "Unchanged",
+      "oldSha256": "cd734954c6f24f2e165ddee9ebbfec305d702fe0ea35394ed56a1a203bd6525f",
+      "newSha256": "cd734954c6f24f2e165ddee9ebbfec305d702fe0ea35394ed56a1a203bd6525f"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/MaterialEngravingHatch.cs",
+      "status": "Modified",
+      "oldSha256": "064ed1617bfd9fe8027aa7c0c1a572d72eb27f796e5d76d7cc1b129ff92dcb4d",
+      "newSha256": "625bfe4838dec5b3cb7b121143a15f1383f25d585c62064baad6feba2e6b1038"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/MaterialLeafTexture.cs",
+      "status": "Removed",
+      "oldSha256": "354bf3454ad51d48f3b35d3bbeb79735f5db0d036bee736a5c575776584902aa",
+      "newSha256": null
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/MaterialRegion.cs",
+      "status": "Unchanged",
+      "oldSha256": "f9f943a9fab626b26ec07ca535daeb9c799da603536473066ec50e054541dc78",
+      "newSha256": "f9f943a9fab626b26ec07ca535daeb9c799da603536473066ec50e054541dc78"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/PlanSymbols.cs",
+      "status": "Unchanged",
+      "oldSha256": "166846dc2f770c2e65a43eeb8f9f5c61d534d60c51f8d1d3df7cc49574971b52",
+      "newSha256": "166846dc2f770c2e65a43eeb8f9f5c61d534d60c51f8d1d3df7cc49574971b52"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Rendering/ShadowCasters.cs",
+      "status": "Unchanged",
+      "oldSha256": "cccc64bebd74df3045d559ac57d1e1e56155f3f9d49564727330c4ed43828901",
+      "newSha256": "cccc64bebd74df3045d559ac57d1e1e56155f3f9d49564727330c4ed43828901"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Scene/Annotations.cs",
+      "status": "Unchanged",
+      "oldSha256": "463f5815f3c0e823dcd8e82c9be4b24d9ce06de69dddcffedc18e97081c2298e",
+      "newSha256": "463f5815f3c0e823dcd8e82c9be4b24d9ce06de69dddcffedc18e97081c2298e"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Scene/ModulorFigure.cs",
+      "status": "Unchanged",
+      "oldSha256": "88b374d73df2f0d02f1070519c93c906f7a488d5cfba98c625bf91a2fee8c702",
+      "newSha256": "88b374d73df2f0d02f1070519c93c906f7a488d5cfba98c625bf91a2fee8c702"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Scene/Scene.cs",
+      "status": "Unchanged",
+      "oldSha256": "1bc28eab5abc5edd304667cad05760fb8e6d2754e1372fb8fea72574575b3fff",
+      "newSha256": "1bc28eab5abc5edd304667cad05760fb8e6d2754e1372fb8fea72574575b3fff"
+    },
+    {
+      "path": "src/ProceduralFlora.Core/Scene/ShadowHatcher.cs",
+      "status": "Unchanged",
+      "oldSha256": "38fc08424a7be4586547b99c8407176d1892f6c169f2a46aea0c41e46f4c7303",
+      "newSha256": "38fc08424a7be4586547b99c8407176d1892f6c169f2a46aea0c41e46f4c7303"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ArchitecturalEngravingTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "9e7503415c9e655cd7e8df7ceea52aae75965a2cd0b6dee3920d8b88874e2671",
+      "newSha256": "9e7503415c9e655cd7e8df7ceea52aae75965a2cd0b6dee3920d8b88874e2671"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ArchitecturalOutlineTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "9f55e271f6927c783c8a1b776dad327d3ab6fee97ab522404b751fca7377afbd",
+      "newSha256": "9f55e271f6927c783c8a1b776dad327d3ab6fee97ab522404b751fca7377afbd"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/BotanicalPlantTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "bcb87fe04d1586600f162759b59efab23ce9138986d3dacdacb8d5ea5b4a8a7d",
+      "newSha256": "bcb87fe04d1586600f162759b59efab23ce9138986d3dacdacb8d5ea5b4a8a7d"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/BranchJunctionTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "8a07a1d92ee2483c385e9c6a0d8eedf07963387871c037ead3b40cf7c21b7797",
+      "newSha256": "8a07a1d92ee2483c385e9c6a0d8eedf07963387871c037ead3b40cf7c21b7797"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/BranchMorphologyTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "757a9bb2b43410409d76187287c2a1c684662a1a6f23523a9af831fcb735323a",
+      "newSha256": "757a9bb2b43410409d76187287c2a1c684662a1a6f23523a9af831fcb735323a"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/CatalogCrownContinuityTests.cs",
+      "status": "Removed",
+      "oldSha256": "ebda64b75c044d7ad4593870b519425160affcb45d3582b069f138f8c73a646b",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/CatalogCrownGeometryTests.cs",
+      "status": "Removed",
+      "oldSha256": "bc8918749f5562a3dd70436d2db064cbc4cb2d1f3742f1cd808f9aacd981c1c8",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/CatalogDesktopControlsTests.cs",
+      "status": "Removed",
+      "oldSha256": "ef5d5afab726fe482d7a4ac0cda4f425482c98fecdfc883e21941dbc9e419573",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/CatalogRenderingTests.cs",
+      "status": "Removed",
+      "oldSha256": "b6c74865e937ac28f8b807f7904ac78a7d332fa8c29c183de2d790eb4504779c",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/CliRegressionTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "5959f3638052846790a0609acd6755272bfdee1fcb4e942578c7409ece554442",
+      "newSha256": "5959f3638052846790a0609acd6755272bfdee1fcb4e942578c7409ece554442"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ComplexLeafMorphologyTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "f2da09a0b94f388fcbb8490ab861b5987da521c7b0c0c77772465bab66765066",
+      "newSha256": "f2da09a0b94f388fcbb8490ab861b5987da521c7b0c0c77772465bab66765066"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ConiferTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "939d2602156b8169c35bb6e7818f39f1ddca63fc85f19baa2e4838e295e17269",
+      "newSha256": "939d2602156b8169c35bb6e7818f39f1ddca63fc85f19baa2e4838e295e17269"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ConsolidationTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "4eb6be6d79e31838414f2c0da08f2680d2bd9b77219dc1d1aa7ea98e6335f82c",
+      "newSha256": "4eb6be6d79e31838414f2c0da08f2680d2bd9b77219dc1d1aa7ea98e6335f82c"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/DetailLevelTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "76e991d9d82b2b351a90e64d63438cf631b4dfb60b68f4747277d2c1e7cefeea",
+      "newSha256": "76e991d9d82b2b351a90e64d63438cf631b4dfb60b68f4747277d2c1e7cefeea"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/DrawingStyleTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "30616605e75dceb097e0c0030b6b3abe45d4cf2e03bd4909a564b385d42f460c",
+      "newSha256": "30616605e75dceb097e0c0030b6b3abe45d4cf2e03bd4909a564b385d42f460c"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/DxfClosureTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "a3ef29894ab2502418d66c20851c849fc4f6b24b529aaf5ec005cdb3e467007c",
+      "newSha256": "a3ef29894ab2502418d66c20851c849fc4f6b24b529aaf5ec005cdb3e467007c"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ExportProfileTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "5e04fd5f523a036704cb1bf3ecf4c69eef24cc20793e89fadac8fad520efda6a",
+      "newSha256": "5e04fd5f523a036704cb1bf3ecf4c69eef24cc20793e89fadac8fad520efda6a"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ExportRegressionTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "639e6c0caf413432b9d1bb3dad2823a8659ecda257c3f64f685efdc24007847d",
+      "newSha256": "639e6c0caf413432b9d1bb3dad2823a8659ecda257c3f64f685efdc24007847d"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ExportTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "f8f0a67c51096e7d4214f1ebc3346239230e53d68787ee97f6f4425bc6c141b0",
+      "newSha256": "f8f0a67c51096e7d4214f1ebc3346239230e53d68787ee97f6f4425bc6c141b0"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/FacetedSketchTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "daf3c77deb93af8c84eeefb9075112a853a91e426d598b01d7c91dc0d9fa0a53",
+      "newSha256": "daf3c77deb93af8c84eeefb9075112a853a91e426d598b01d7c91dc0d9fa0a53"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/FoliageEngineDesktopControlsTests.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "5fbc05728e6ae76e7239c1fff49289bc68c861a51fe669f7aa48238dc1bf7e1e"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/FoliageMassSettingsTests.cs",
+      "status": "Modified",
+      "oldSha256": "5aecb248bf71734b35cd913149f15943b2835d39813541eeea2587cd02e17405",
+      "newSha256": "11f9208723a583005f957fd539c78f6edf0c375f50cecf67f2e1330d5e1b879c"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/FoliageMassTemplateTests.cs",
+      "status": "Removed",
+      "oldSha256": "5a743678e96db6e16bb4c88b7b31526a950c089074b2e271e1335125821043a5",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/FoliageOutlineTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "3ad3cdc680ef3b06a48673064707b1f793fe8afd8e81b81d9c17e013f9a22d27",
+      "newSha256": "3ad3cdc680ef3b06a48673064707b1f793fe8afd8e81b81d9c17e013f9a22d27"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/GenerationTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "c6cdc52a86e55c01cb9230e1d000a594e98accfe161c4dd718a1594fec85143b",
+      "newSha256": "c6cdc52a86e55c01cb9230e1d000a594e98accfe161c4dd718a1594fec85143b"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/GeometryContractTests.cs",
+      "status": "Modified",
+      "oldSha256": "471395cc744314e450ebe8cae7cf42e1fcb5664a11bc9f4e3d5aec0aff42fa1f",
+      "newSha256": "17257da78035ce012e97b8e49e61d206f0ee149e3ed40300e927ede704eb0389"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/GeometryDiagnosticsTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "7a641af6873facdbbf1137dac3e44c58442918d4b1eb9cb3651f3779367dcdef",
+      "newSha256": "7a641af6873facdbbf1137dac3e44c58442918d4b1eb9cb3651f3779367dcdef"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/GeometryTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "680139953de0cff85b5ccadede5239c7dfdd285672e03d734fc02fa17ddc71bc",
+      "newSha256": "680139953de0cff85b5ccadede5239c7dfdd285672e03d734fc02fa17ddc71bc"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/LeafEdgeStudyTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "1cbc9e2c45676d1924c2dee830612e123cf9e559ec9527877818b6d5b8c61e13",
+      "newSha256": "1cbc9e2c45676d1924c2dee830612e123cf9e559ec9527877818b6d5b8c61e13"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/LeafMorphologyTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "dbf3607a3b3ba9b651b936aae6992e80fbeb451a80d15737600c5ed6c921b2d1",
+      "newSha256": "dbf3607a3b3ba9b651b936aae6992e80fbeb451a80d15737600c5ed6c921b2d1"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/LegacyEnhancedTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "5d05f7505c3d67c452334ba7cf550c28805bd3c3bf39e554f1ef68e4cff84278",
+      "newSha256": "5d05f7505c3d67c452334ba7cf550c28805bd3c3bf39e554f1ef68e4cff84278"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/LocalSurfaceDepthTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "46b40be6a6fe458cc1b2e3c8e0a9489edffb882d2b1676af97f8120c6177b067",
+      "newSha256": "46b40be6a6fe458cc1b2e3c8e0a9489edffb882d2b1676af97f8120c6177b067"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassBotanicalHatchingTests.cs",
+      "status": "Removed",
+      "oldSha256": "c08a0bddc364a9995d0ce9b912198dcc8921c49e6c3efe5cdb66720f214b9783",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassContourQualityTests.cs",
+      "status": "Removed",
+      "oldSha256": "6a451100194e04d12cdea2b18404f7f38e7b2f0ad36ac3ec66d71f017407cfc5",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassFringeTests.cs",
+      "status": "Removed",
+      "oldSha256": "648b931e2329651bebd487cebea8e39a5714fd94aa5a5153ad488241610116f3",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassInteriorArcsTests.cs",
+      "status": "Removed",
+      "oldSha256": "c5cb7f6903d863f22fed13b47c40520280ef284f25ac0b5a6b5576633733cc3e",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassLightingTests.cs",
+      "status": "Removed",
+      "oldSha256": "efc95c288076f57109f6dd12e9b273a79e0b49345396d26c551f1b905bc866e4",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassMicroGeometryTests.cs",
+      "status": "Removed",
+      "oldSha256": "f68f4b845a6c0a340901af39eb5e7f77740a4803e3a3bb8866a86e01d6690ae4",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassMicroLightingTests.cs",
+      "status": "Removed",
+      "oldSha256": "72cc64a0d006f135560027fe48280b9bcd9db25017c3964f0b3d7c59453eda9b",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassShadowsTests.cs",
+      "status": "Removed",
+      "oldSha256": "9fb61ccf7ae42b333944a8af124d799ce8c6277d07ec2f3ce8af40043bdd955b",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassSurfaceNormalsTests.cs",
+      "status": "Removed",
+      "oldSha256": "1a3b1349181f93bd5333e6452a9408ea5d67040f2363493e9d4a1fe876bce063",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MassTreeDrawingTests.cs",
+      "status": "Removed",
+      "oldSha256": "73ef1add2a58ef407005bb9f67e26fb614c0a56f964d081f50a0120a60512ad7",
+      "newSha256": null
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MaterialEngravingHatchTests.cs",
+      "status": "Modified",
+      "oldSha256": "3a4436743cce15b76b7f82174504da6c8bc8865635246dc8766e6dbc980d84b1",
+      "newSha256": "1335805233f4aa7f278740d57e2c8068f529222d6f07fe3596c2ff115d7c2bf4"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/MaterialRegionRenderingTests.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "b6c9a59aacd8748c7edbf6f6c5ca578735e7515a2169dce2c62c038e0186f001"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ModulorTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "216aca6c218005c20bfde663d37ae4c48462fe4a8d5793696deeeffc082fd3af",
+      "newSha256": "216aca6c218005c20bfde663d37ae4c48462fe4a8d5793696deeeffc082fd3af"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/OrganDevelopmentTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "1ae2331c9e843bc3d823e6cd091c0fcf25f501084231990de765fabb4119abdd",
+      "newSha256": "1ae2331c9e843bc3d823e6cd091c0fcf25f501084231990de765fabb4119abdd"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/OrganicFoliageTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "7032bf213aa9cf5477b3498ce519e4784723bcea73b3ea930da391fa31a70b95",
+      "newSha256": "7032bf213aa9cf5477b3498ce519e4784723bcea73b3ea930da391fa31a70b95"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/OrganicSketchTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "63210308ade219566529d8011b18ea9943b8c4db3319a6c6f522d3366da873e7",
+      "newSha256": "63210308ade219566529d8011b18ea9943b8c4db3319a6c6f522d3366da873e7"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/PlanSymbolTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "5480c6d9336dfc1aef401d04e5b395494763f30866e9a8afbe3a91127af8d8c3",
+      "newSha256": "5480c6d9336dfc1aef401d04e5b395494763f30866e9a8afbe3a91127af8d8c3"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/PlateHistoryTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "d53fef923c218b748aadbd9fddbbb7366b86d9a137e6dcf794c6720450333078",
+      "newSha256": "d53fef923c218b748aadbd9fddbbb7366b86d9a137e6dcf794c6720450333078"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/PreflightTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "fd20dabbed40553a9216f80c01f6e78e515b5a6fd3e0d9109722d8045deee126",
+      "newSha256": "fd20dabbed40553a9216f80c01f6e78e515b5a6fd3e0d9109722d8045deee126"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/PresetLibraryTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "dde7c3617198e94b844ed77e8536df2cc233267329617a244751c2aec3291eaf",
+      "newSha256": "dde7c3617198e94b844ed77e8536df2cc233267329617a244751c2aec3291eaf"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ProceduralFlora.Tests.csproj",
+      "status": "Modified",
+      "oldSha256": "3543f477a46e6903a30d3d49f5e84a44bb1d67eccbda8e1c5e77f53a99d39918",
+      "newSha256": "d0accd9d815921b0a86d7e339d132d9cb156408a4079f4a7f3810b357777b1d0"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/RobustClippingTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "0ad24349a2494eb435ebe22c1405f7fa3e8889e75a9263224f9a0a77a6788007",
+      "newSha256": "0ad24349a2494eb435ebe22c1405f7fa3e8889e75a9263224f9a0a77a6788007"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/ShrubRockTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "160d5c10f0ce42abe48d1f99f9c090abcab307e8c1543dea03cd04f469012b9b",
+      "newSha256": "160d5c10f0ce42abe48d1f99f9c090abcab307e8c1543dea03cd04f469012b9b"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/SkeletonGeometryTests.cs",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "9550bed20f5a6fa279ea8b1bd0a8ec2d603c3e8f726bf9afe57501717db2e710"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/StabilityTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "e9902a17bd61539bce1f0c70a8531367a0c2c33b6882c5c82b647c675d77429b",
+      "newSha256": "e9902a17bd61539bce1f0c70a8531367a0c2c33b6882c5c82b647c675d77429b"
+    },
+    {
+      "path": "tests/ProceduralFlora.Tests/TreeArchitectureTests.cs",
+      "status": "Unchanged",
+      "oldSha256": "8acf505215e74724326f8a246ff275fcc353d21b1aa950efccd873be56a236f4",
+      "newSha256": "8acf505215e74724326f8a246ff275fcc353d21b1aa950efccd873be56a236f4"
+    },
+    {
+      "path": "tests/reference/audit/le07-full-validation-original.zip",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "2633522e65204478b26785b033463929acb7dcfcf9fc4fad1d2815cab7b0890a"
+    },
+    {
+      "path": "tests/reference/audit/le07-parity-benchmark-reported.json",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "835f177dd600d71b6340f282247f8dd8f6762858668d390196678ab28fa2d379"
+    },
+    {
+      "path": "tests/reference/audit/le07-removed-tests.txt",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "8fc398f65e1910e17d6f1c6994be8621cc11df0ed729a77e54d836695879bcee"
+    },
+    {
+      "path": "tests/reference/audit/le07-test-register.csv",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "541ccf66672c28a24507eeb9cd411749892b183c3baa9d5ea3e06c7e03bb1115"
+    },
+    {
+      "path": "tests/reference/audit/le08-expected-tests.txt",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "eb82c260b294d11f4a2bebae77cea383574a0f7b5de03e39b6e1707bd935566a"
+    },
+    {
+      "path": "tests/reference/audit/test-mapping.csv",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "09d5b30f5dbbb58655919d7011d1e4eee6a88785148b9785841d1173f1e4ac41"
+    },
+    {
+      "path": "tests/reference/le07-r1-source.sha256",
+      "status": "Unchanged",
+      "oldSha256": "b11691c107d95f21547c8d6287521fc00596d71d0cd50f13dbdfbcf3905166ca",
+      "newSha256": "b11691c107d95f21547c8d6287521fc00596d71d0cd50f13dbdfbcf3905166ca"
+    },
+    {
+      "path": "tests/reference/le07-source.sha256",
+      "status": "Unchanged",
+      "oldSha256": "bca4951c46b7686191cdc8b3e0132431508a36ecf78bbd8c7d45dc448968edb0",
+      "newSha256": "bca4951c46b7686191cdc8b3e0132431508a36ecf78bbd8c7d45dc448968edb0"
+    },
+    {
+      "path": "tools/LE08Parity.Tests/LE08Parity.Tests.csproj",
+      "status": "Unchanged",
+      "oldSha256": "c1ae8b94b3eecacac7e2108aa4502532f1ada854e47337b89967b79295cf8939",
+      "newSha256": "c1ae8b94b3eecacac7e2108aa4502532f1ada854e47337b89967b79295cf8939"
+    },
+    {
+      "path": "tools/LE08Parity.Tests/ParityTests.cs",
+      "status": "Modified",
+      "oldSha256": "54b775b627457428b8186fe028d7c02133f1fac2c8ebfc38a467de00342a0dbd",
+      "newSha256": "b681698f3820c59fb5b394f36d2393bd40406ae822ca081a7dfc7a145c80bc66"
+    },
+    {
+      "path": "tools/LE08Parity/LE08Parity.csproj",
+      "status": "Unchanged",
+      "oldSha256": "9de5adc3a3326361b4c170bea7204736704d4c4265003700bc260b84cbef5c18",
+      "newSha256": "9de5adc3a3326361b4c170bea7204736704d4c4265003700bc260b84cbef5c18"
+    },
+    {
+      "path": "tools/LE08Parity/Program.cs",
+      "status": "Modified",
+      "oldSha256": "f2fcec0505817abb8fa3f0fba90f53ee185c7f520c64fdf60206a7feada42fec",
+      "newSha256": "3c2e385a1b87d0b37baed2486813ef65b65a3ea68191345c741149f770c0ede3"
+    },
+    {
+      "path": "tools/LegacyBenchmark/LegacyBenchmark.csproj",
+      "status": "Unchanged",
+      "oldSha256": "ee553f701db09516e37e2dfb4d902b86259618879b033c05e350f38ff7c5db39",
+      "newSha256": "ee553f701db09516e37e2dfb4d902b86259618879b033c05e350f38ff7c5db39"
+    },
+    {
+      "path": "tools/LegacyBenchmark/Program.cs",
+      "status": "Modified",
+      "oldSha256": "4a92a421dafe79326ed664379d9c4ae5cc80fe518b8c4e198ba899fc64599cd7",
+      "newSha256": "5b181ea04936542a5858715148cea583d0c18f1368efdd118015a4d5b7d51077"
+    },
+    {
+      "path": "tools/LegacyFormLab/AnalyticForm.cs",
+      "status": "Unchanged",
+      "oldSha256": "940e238aff1e6680deddad7848d1876fd69444f9281538dac873e07e972a1c6b",
+      "newSha256": "940e238aff1e6680deddad7848d1876fd69444f9281538dac873e07e972a1c6b"
+    },
+    {
+      "path": "tools/LegacyFormLab/LegacyFormLab.csproj",
+      "status": "Unchanged",
+      "oldSha256": "6edb1444788c06919d8eb699da027b5b0b6afb88f9447827076b72c741ee6c81",
+      "newSha256": "6edb1444788c06919d8eb699da027b5b0b6afb88f9447827076b72c741ee6c81"
+    },
+    {
+      "path": "tools/LegacyFormLab/Program.cs",
+      "status": "Modified",
+      "oldSha256": "641ca17430d7cea21a8edc9a9d4c9cdc0ed54e15ccb520c775328537c80b620e",
+      "newSha256": "9bb4b697b96acf6299bc1706a2bb9ef131bb79ab81df4b1b94ea45de940df368"
+    },
+    {
+      "path": "tools/LegacyMatrix/LegacyMatrix.csproj",
+      "status": "Unchanged",
+      "oldSha256": "13bebb2e6213c4588e38497a04535b0d1272b995f21148c7bcdf94701be5847c",
+      "newSha256": "13bebb2e6213c4588e38497a04535b0d1272b995f21148c7bcdf94701be5847c"
+    },
+    {
+      "path": "tools/LegacyMatrix/Program.cs",
+      "status": "Modified",
+      "oldSha256": "d802231957e7bcb4c483310cd0204e940502ab4dcc36619a0d9d9fd9e8442194",
+      "newSha256": "97812782bc8df32c30633423ca2f7a293a537ea329ff38b56f24a8c6fc5d718f"
+    },
+    {
+      "path": "tools/benchmark-legacy.ps1",
+      "status": "Modified",
+      "oldSha256": "d137067e4cdf47aae21e96020dd53442f51cb4b90a347c647a9fe7259b270c2d",
+      "newSha256": "be60b2236dafef5315ceaf95c5963998f3191b4fad58964275c0fb1a31d9d28d"
+    },
+    {
+      "path": "tools/benchmark-mass-gallery.ps1",
+      "status": "Removed",
+      "oldSha256": "31a799226192a0ae2a6ce0fb51e11297685e7a94b0e6d16c40555a9d024460a1",
+      "newSha256": null
+    },
+    {
+      "path": "tools/compare-botanical.ps1",
+      "status": "Unchanged",
+      "oldSha256": "9df167b2df32fab92ba0ad6dfb6f420d5826a0164e411dad61b8d30df4137e5e",
+      "newSha256": "9df167b2df32fab92ba0ad6dfb6f420d5826a0164e411dad61b8d30df4137e5e"
+    },
+    {
+      "path": "tools/compare-broadleaf.ps1",
+      "status": "Unchanged",
+      "oldSha256": "28d68be6a63c2b07761dabc76079e89f54a63c345ca0bfdca256d47304a4a317",
+      "newSha256": "28d68be6a63c2b07761dabc76079e89f54a63c345ca0bfdca256d47304a4a317"
+    },
+    {
+      "path": "tools/compare-conifers.ps1",
+      "status": "Unchanged",
+      "oldSha256": "2a25557727e0f6cb6cac7bde064336c1e303148593afa0a88953ecb210b1b8db",
+      "newSha256": "2a25557727e0f6cb6cac7bde064336c1e303148593afa0a88953ecb210b1b8db"
+    },
+    {
+      "path": "tools/compare-drawing-styles.ps1",
+      "status": "Unchanged",
+      "oldSha256": "41fe258edb03c3de1ce25a22f9a1a478914d3efbf2d05eeb9de0a93d467231f0",
+      "newSha256": "41fe258edb03c3de1ce25a22f9a1a478914d3efbf2d05eeb9de0a93d467231f0"
+    },
+    {
+      "path": "tools/compare-export-profiles.ps1",
+      "status": "Unchanged",
+      "oldSha256": "2713d827fc43ebd081d0fe51a5745815b11d3d678743a8d36df447812853f0ae",
+      "newSha256": "2713d827fc43ebd081d0fe51a5745815b11d3d678743a8d36df447812853f0ae"
+    },
+    {
+      "path": "tools/compare-geometry.ps1",
+      "status": "Unchanged",
+      "oldSha256": "02d9e82e808348feb65c4d77e3a78f43d7acd1db1f3eb61d13ba346a4cd3b16c",
+      "newSha256": "02d9e82e808348feb65c4d77e3a78f43d7acd1db1f3eb61d13ba346a4cd3b16c"
+    },
+    {
+      "path": "tools/compare-le08-performance.ps1",
+      "status": "Added",
+      "oldSha256": null,
+      "newSha256": "2c9d28c6f81b6e25a333fce3c25d406d93df1e286606dbd1fcd9080976f06bd2"
+    },
+    {
+      "path": "tools/compare-outlines.ps1",
+      "status": "Unchanged",
+      "oldSha256": "3cbad2056f7b37917dcccec617d3ab65f87de713084d37e9bc46f53626e2a022",
+      "newSha256": "3cbad2056f7b37917dcccec617d3ab65f87de713084d37e9bc46f53626e2a022"
+    },
+    {
+      "path": "tools/compare-r34c-production.ps1",
+      "status": "Unchanged",
+      "oldSha256": "d4248e192b7a039d629f153ef6b11ceb23dcd87d11cb0a851fe84242d7099743",
+      "newSha256": "d4248e192b7a039d629f153ef6b11ceb23dcd87d11cb0a851fe84242d7099743"
+    },
+    {
+      "path": "tools/compare-shrubs-rocks.ps1",
+      "status": "Unchanged",
+      "oldSha256": "417fb896208bde12cb87f63564056979f90239d5eb326cd56669cfbc53d17479",
+      "newSha256": "417fb896208bde12cb87f63564056979f90239d5eb326cd56669cfbc53d17479"
+    },
+    {
+      "path": "tools/le08-parity.ps1",
+      "status": "Modified",
+      "oldSha256": "a98c4b13a561d97f20f5e8b38c60cf12647a775cb990e1b570d9e95a7af05b17",
+      "newSha256": "a015ac443f9b1709522462465eb5694ce2367619a135db60746e9ebe5c14a739"
+    },
+    {
+      "path": "tools/refresh-readme-previews.ps1",
+      "status": "Unchanged",
+      "oldSha256": "13a6a40c83542f6cd6df798df83865d0677b3573bc101272e5d4b2a037beecfa",
+      "newSha256": "13a6a40c83542f6cd6df798df83865d0677b3573bc101272e5d4b2a037beecfa"
+    },
+    {
+      "path": "tools/review-catalog-production.ps1",
+      "status": "Removed",
+      "oldSha256": "d77f83f8e1bed46e50fba5146a048cb4e1f6df83b55950feddc662f8a702b9fc",
+      "newSha256": null
+    },
+    {
+      "path": "tools/review-diagnostics.ps1",
+      "status": "Unchanged",
+      "oldSha256": "3ea09c5220a8a426ddf20f168232c582c36d7d7fd00a709d08fcda148c208b6f",
+      "newSha256": "3ea09c5220a8a426ddf20f168232c582c36d7d7fd00a709d08fcda148c208b6f"
+    },
+    {
+      "path": "tools/review-gallery.ps1",
+      "status": "Unchanged",
+      "oldSha256": "af805259eef48a70ada4a4e91adc077e648cc546b8a49b22fa4acbdfcf28ca77",
+      "newSha256": "af805259eef48a70ada4a4e91adc077e648cc546b8a49b22fa4acbdfcf28ca77"
+    },
+    {
+      "path": "tools/review-legacy-enhanced.ps1",
+      "status": "Modified",
+      "oldSha256": "1dcc4a787648c88e5fe04f790cff471ce0e67c0bfb284a597a7b918dbba87ba7",
+      "newSha256": "cfcbd97d4ee79f1d43e10dbc05f73b7a6b6895eada7ff4534e2183a9fc8c24ac"
+    },
+    {
+      "path": "tools/review-legacy-forms.ps1",
+      "status": "Unchanged",
+      "oldSha256": "894cd5d827c1318846846ddac43a566864f583e6ee99de83147e06557ad53def",
+      "newSha256": "894cd5d827c1318846846ddac43a566864f583e6ee99de83147e06557ad53def"
+    },
+    {
+      "path": "tools/review-legacy-matrix.ps1",
+      "status": "Modified",
+      "oldSha256": "616ca12d5ef7472e39746f53a0126a5d9e39d59a0e106fcff62f8977e3709b10",
+      "newSha256": "59593909865fe0bca5c13008d4bc74eaa05a60a600671442669f257cb95cea95"
+    },
+    {
+      "path": "tools/validate.ps1",
+      "status": "Modified",
+      "oldSha256": "1b8d6db8d5cf0d28c4c4c7dc7f955d3ad9533a5a62b59c94f9aada6c479348f7",
+      "newSha256": "0603f27e8e5a4feb9db226bb6536b79f84f1721cbaafc68f195d833a0b17a2a0"
+    }
+  ]
+}

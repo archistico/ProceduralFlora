@@ -12,7 +12,7 @@ public enum LeafEdge
     /// <summary>Irregular small bumps (fine-leaved species).</summary>
     Fine,
     /// <summary>
-    /// Small, almost regular round tufts on a lobed mass, as in the STANDARD broadleaf drawings: the border reads
+    /// Small, almost regular rounded scallops on a lobed mass, as in the STANDARD broadleaf drawings: the border reads
     /// as a crisp chain of semicircles.
     /// </summary>
     Tufted,
@@ -48,6 +48,15 @@ public static class Shapes
     /// the border lobes vary in size and a few notches separate leaf clusters.
     /// Returned as an open list of points (closing edge implied).
     /// </summary>
+    /// <param name="c">Projected centre.</param>
+    /// <param name="r">Nominal radius in drawing units.</param>
+    /// <param name="leafSize">Nominal edge-detail size in drawing units, clamped to at least 0.2.</param>
+    /// <param name="edge">Graphical edge treatment.</param>
+    /// <param name="irregularity">Strength of shape variation.</param>
+    /// <param name="rng">Random stream for shape and edge variation.</param>
+    /// <param name="noise">Coherent shape noise.</param>
+    /// <param name="lobing">Relative base lobing, clamped to [0,1].</param>
+    /// <returns>Boundary vertices without an explicit closing duplicate.</returns>
     public static List<Vec2> LeafyOutline(Vec2 c, double r, double leafSize, LeafEdge edge, double irregularity, Rng rng, Perlin noise, double lobing = 0)
     {
         leafSize = Math.Max(leafSize, 0.2);
@@ -168,6 +177,15 @@ public static class Shapes
     /// "Lost edges": breaks a closed outline where it faces the light and the shape is bright, as pen-and-ink
     /// illustrators do. Bright masses then merge with their neighbours instead of reading as separate balloons.
     /// </summary>
+    /// <param name="closed">Explicitly closed projected outline.</param>
+    /// <param name="center">Projected centre.</param>
+    /// <param name="towardLight">Projected direction towards light.</param>
+    /// <param name="amount">Lost-edge intensity; nonpositive values return the original outline.</param>
+    /// <param name="tone">Optional darkness evaluator.</param>
+    /// <param name="noise">Coherent noise for edge retention.</param>
+    /// <param name="freq">Spatial noise frequency in inverse drawing units.</param>
+    /// <param name="minLength">Minimum retained stroke length in drawing units.</param>
+    /// <returns>Retained outline fragments; does not determine silhouette ownership.</returns>
     public static List<List<Vec2>> OpenOutline(List<Vec2> closed, Vec2 center, Vec2 towardLight, double amount,
                                                Func<Vec2, double>? tone, Perlin noise, double freq, double minLength)
     {
@@ -200,6 +218,11 @@ public static class Shapes
         };
 
     /// <summary>Pushes points of a closed outline outward/inward alternately, giving a serrated edge.</summary>
+    /// <param name="poly">Closed boundary to resample.</param>
+    /// <param name="step">Resampling distance in drawing units.</param>
+    /// <param name="amplitude">Nominal displacement in drawing units.</param>
+    /// <param name="rng">Random stream for alternating tooth heights.</param>
+    /// <returns>Serrated boundary vertices.</returns>
     public static List<Vec2> Serrate(IReadOnlyList<Vec2> poly, double step, double amplitude, Rng rng)
     {
         var pts = PolyOps.ResampleClosed(poly, step);
@@ -219,6 +242,12 @@ public static class Shapes
     }
 
     /// <summary>Small leaf texture mark centred on <paramref name="p"/>, opening away from the light.</summary>
+    /// <param name="kind">Graphic mark type.</param>
+    /// <param name="p">Projected mark centre.</param>
+    /// <param name="size">Nominal mark size in drawing units.</param>
+    /// <param name="towardLight">Projected direction towards light.</param>
+    /// <param name="rng">Random stream for mark orientation and shape.</param>
+    /// <returns>Mark polyline or null when the type produces no mark.</returns>
     public static List<Vec2>? Mark(LeafMark kind, Vec2 p, double size, Vec2 towardLight, Rng rng)
     {
         double baseAngle = Math.Atan2(towardLight.Y, towardLight.X) + rng.Range(-0.6, 0.6);
@@ -282,7 +311,11 @@ public static class Shapes
         }
     }
 
-    /// <summary>A tiny five-petal flower glyph (outline of petals) and its occluding disc.</summary>
+    /// <summary>A tiny five- or six-petal flower glyph (outline and centre) and its occluding polygon.</summary>
+    /// <param name="c">Projected flower centre.</param>
+    /// <param name="r">Nominal flower radius in drawing units.</param>
+    /// <param name="rng">Random stream for petal count and angular phase.</param>
+    /// <returns>Explicitly closed flower and centre strokes, with an implicitly closed occluding polygon.</returns>
     public static (List<List<Vec2>> strokes, Polygon disc) Flower(Vec2 c, double r, Rng rng)
     {
         int petals = rng.Chance(0.3) ? 6 : 5;

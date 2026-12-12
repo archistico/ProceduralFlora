@@ -75,10 +75,14 @@ public sealed class DepthItem
 
     /// <summary>Camera depth of the group; larger is closer.</summary>
     public double Depth { get; }
+    /// <summary>Optional local front-depth cap; absent items retain their scalar camera depth.</summary>
+    public SurfaceDepthProfile? SurfaceDepth { get; set; }
     /// <summary>Decorations (fallen leaves...) are drawn but not measured by dimension lines.</summary>
     public bool Decoration { get; init; }
     /// <summary>Projected polygons that hide earlier geometry.</summary>
     public List<Polygon> Occluders { get; } = [];
+    /// <summary>Multi-ring material regions, with empty holes; independent of ordinary solid occluders.</summary>
+    public List<MaterialRegion> MaterialOccluders { get; } = [];
     /// <summary>Projected strokes in drawing order.</summary>
     public List<Stroke> Strokes { get; } = [];
     /// <summary>Optional solid fills of the darkest shadow zones (see <see cref="RenderOptions.ShadowFills"/>).</summary>
@@ -130,9 +134,11 @@ public enum FillKind
 }
 
 /// <summary>A filled polygon. Fills are painted in list order (painter's algorithm) under all the strokes.</summary>
+/// <param name="Shape">Exterior polygon in projected coordinates.</param>
+/// <param name="Kind">Paint role determining the export colour.</param>
 public sealed record Fill(Polygon Shape, FillKind Kind)
 {
-    /// <summary>Optional interior rings excluded by the even-odd fill rule; used by the Modulor silhouette.</summary>
+    /// <summary>Optional interior rings excluded by the even-odd fill rule; used by Modulor and multi-ring material masks.</summary>
     public IReadOnlyList<Polygon> Holes { get; init; } = [];
 }
 
@@ -196,18 +202,104 @@ public sealed class Drawing
     /// </param>
     /// <param name="items">Projected groups to order back-to-front.</param>
     public void Compose(IEnumerable<DepthItem> items, bool fills = false)
+        => Compose(items, fills, null);
+
+    /// <summary>Composition with an optional observer of the existing linework before and after each item's occlusion.</summary>
+    /// <param name="items">Projected depth items; equal depths retain emission order.</param>
+    /// <param name="fills">Whether to collect paint masks and shade fills.</param>
+    /// <param name="observe">Optional callback with item and prior stroke counts and lengths before and after clipping.</param>
+    internal void Compose(IEnumerable<DepthItem> items, bool fills, Action<DepthItem, int, double, int, double>? observe)
     {
         foreach (var item in items.OrderBy(i => i.Depth))
         {
             WorkCancellation.Check();
+            int before = Strokes.Count;
+            double lengthBefore = observe is null ? 0 : Strokes.Sum(s => PolyOps.Length(s.Points));
             foreach (var occ in item.Occluders)
                 if (occ.Count >= 3) Occlude(occ);
+            foreach (var region in item.MaterialOccluders)
+            {
+                var kept = new List<Stroke>();
+                foreach (var stroke in Strokes)
+                {
+                    WorkCancellation.Check();
+                    if (region.Bounds.IsEmpty || !BoundaryGeometry.Intersects(region.Bounds,stroke.Bounds)) { kept.Add(stroke); continue; }
+                    foreach (var piece in region.ClipLine(stroke.Points, false))
+                        kept.Add(piece.SequenceEqual(stroke.Points) ? stroke : new Stroke(piece,stroke.Kind,stroke.Boundary));
+                }
+                Strokes.Clear(); Strokes.AddRange(kept);
+            }
+            if (observe is not null)
+                observe(item, before, lengthBefore, Strokes.Count, Strokes.Sum(s => PolyOps.Length(s.Points)));
             Strokes.AddRange(item.Strokes);
             if (!fills || (Fills.Count == 0 && item.Fills.Count == 0)) continue;
             foreach (var occ in item.Occluders)
                 if (occ.Count >= 3) Fills.Add(new Fill(occ, FillKind.Surface));
+            foreach (var region in item.MaterialOccluders) Fills.AddRange(region.SurfaceFills());
             foreach (var f in item.Fills)
                 if (f.Count >= 3) Fills.Add(new Fill(f, FillKind.Shade));
+        }
+    }
+
+    /// <summary>Composes linework with local depth where a profile is available, otherwise using scalar depth.
+    /// Solid fills require the original painter and are deliberately not handled here.</summary>
+    /// <param name="items">Projected groups with stable emission order and optional depth profiles.</param>
+    public void ComposeLocalDepth(IEnumerable<DepthItem> items) => ComposeLocalDepth(items, null);
+
+    /// <summary>Local-depth composition with per-source removal metrics; background is clipped independently.</summary>
+    /// <param name="items">Projected depth items with optional local profiles.</param>
+    /// <param name="observe">Optional callback with the source item and counts and lengths before and after clipping.</param>
+    /// <remarks>A multi-ring occluder triggers the scalar compositor for the entire call. Solid fills are not composed here.</remarks>
+    internal void ComposeLocalDepth(IEnumerable<DepthItem> items, Action<DepthItem, int, double, int, double>? observe)
+    {
+        var ordered = items.OrderBy(i => i.Depth).ToArray();
+        if (ordered.Any(i=>i.MaterialOccluders.Count>0)) { Compose(ordered,false,observe); return; }
+        foreach (var item in ordered)
+        {
+            WorkCancellation.Check();
+            foreach (var polygon in item.Occluders)
+                if (polygon.Count >= 3) Occlude(polygon);
+        }
+        for (int i = 0; i < ordered.Length; i++)
+        {
+            WorkCancellation.Check();
+            var source = ordered[i];
+            var lines = source.Strokes.ToList();
+            int before = lines.Count;
+            double lengthBefore = observe is null ? 0 : lines.Sum(s => PolyOps.Length(s.Points));
+            if (lines.Count > 0)
+            {
+                var bounds = lines.Aggregate(BBox.Empty, (box, stroke) => box.Union(stroke.Bounds));
+                for (int j = 0; j < ordered.Length && lines.Count > 0; j++)
+                {
+                    WorkCancellation.Check();
+                    if (i == j) continue;
+                    var other = ordered[j];
+                    bool local = source.SurfaceDepth.HasValue || other.SurfaceDepth.HasValue;
+                    if (!local && j < i) continue;
+                    double sourceMin = source.SurfaceDepth?.BaseDepth ?? source.Depth;
+                    double otherMax = (other.SurfaceDepth?.BaseDepth ?? other.Depth) + (other.SurfaceDepth?.Thickness ?? 0);
+                    if (local && otherMax < sourceMin - 1e-8) continue;
+                    foreach (var polygon in other.Occluders)
+                    {
+                        if (polygon.Count < 3 || !BoundaryGeometry.Intersects(bounds, polygon.Bounds)) continue;
+                        if (!local) lines = OccludeList(lines, polygon);
+                        else
+                        {
+                            var remaining = new List<Stroke>();
+                            foreach (var stroke in lines)
+                            {
+                                WorkCancellation.Check();
+                                remaining.AddRange(LocalSurfaceDepth.Visible(stroke, source, other, polygon, j > i));
+                            }
+                            lines = remaining;
+                        }
+                    }
+                }
+            }
+            if (observe is not null)
+                observe(source, before, lengthBefore, lines.Count, lines.Sum(s => PolyOps.Length(s.Points)));
+            Strokes.AddRange(lines);
         }
     }
 

@@ -134,13 +134,14 @@ public static class PresetLibraryStore
     /// <returns>Independent list of validated entries.</returns>
     /// <exception cref="InvalidDataException">Unsupported format, invalid entries or oversized payload.</exception>
     /// <exception cref="JsonException">Malformed JSON.</exception>
-    public static List<LibraryPreset> Deserialize(ReadOnlySpan<byte> bytes)
+    /// <param name="compatibilityWarning">Optional callback when a retired engine is restored as Legacy.</param>
+    public static List<LibraryPreset> Deserialize(ReadOnlySpan<byte> bytes, Action<string>? compatibilityWarning = null)
     {
         if (bytes.Length > MaxBytes) throw new InvalidDataException("Library file exceeds the size limit.");
         if (bytes.StartsWith(new byte[] { 0xEF, 0xBB, 0xBF })) bytes = bytes[3..];
         using var shape = JsonDocument.Parse(bytes.ToArray());
         ValidateShape(shape.RootElement);
-        var document = JsonSerializer.Deserialize<LibraryDocument>(bytes, JsonOptions);
+        var document = JsonSerializer.Deserialize<LibraryDocument>(bytes, RetiredEngineCompatibility.ReadOptions(JsonOptions, false, compatibilityWarning));
         if (document is null || document.Format != Format || document.Version != Version || document.Entries is null)
             throw new InvalidDataException("Unsupported preset library format or version.");
         ValidateList(document.Entries);
@@ -168,14 +169,15 @@ public static class PresetLibraryStore
     internal static void ValidateConfigurationShape(JsonElement config, bool allowComputedLight)
     {
         RequireFields(config, "Settings", "View", "Azimuth", "Options");
-        RequireFields(config.GetProperty("Settings"), "Type", "Seed", "Variant", "ClearTrunk", "CrownWidth",
+        // Retired botanical-branch options are accepted only on read for v1 compatibility.
+        CheckFields(config.GetProperty("Settings"), ["Type", "Seed", "Variant", "ClearTrunk", "CrownWidth",
             "WoodThickness", "Foliage", "MassSize", "Irregularity", "BranchDensity", "HeightScale", "LeafSizeScale",
-            "Roughness", "Leafless", "Flowers", "Companions");
+            "Roughness", "Leafless", "Flowers", "Companions"], ["HarmonicBranches", "SmoothJunctions", "Architecture", "DevelopingOrgans", "MassEngine", "TuftsEnabled", "TuftCount"]);
         var options = config.GetProperty("Options");
         // The R17 additive field is optional for older v1 snapshots; its default is false.
         CheckFields(options, ["Layout", "Light", "Lighting", "Hatch", "HatchAngle", "ShadowFills", "FillThreshold",
             "Shading", "Shadows", "HatchSpacing", "TextureDensity", "Leafless", "Season", "LostEdges", "OutlineStyle",
-            "ShowGround", "Dimensions", "Growth", "SeriesStages"], ["ShowScaleFigure", "DrawingStyle", "PlanStyle"]);
+            "ShowGround", "Dimensions", "Growth", "SeriesStages"], ["ShowScaleFigure", "DrawingStyle", "PlanStyle", "DetailLevel", "LocalSurfaceDepth"]);
         var light = options.GetProperty("Light");
         CheckFields(light, ["X", "Y", "Z"], allowComputedLight ? ["Length", "LengthSquared"] : []);
     }
@@ -203,12 +205,13 @@ public static class PresetLibraryStore
     /// <summary>Reads a file or returns an empty library if the file is absent.</summary>
     /// <param name="path">Library file path.</param>
     /// <returns>Validated entries; no writes are performed.</returns>
-    public static List<LibraryPreset> Read(string path)
+    /// <param name="compatibilityWarning">Optional callback when a retired engine is restored as Legacy.</param>
+    public static List<LibraryPreset> Read(string path, Action<string>? compatibilityWarning = null)
     {
         try
         {
             using var stream = File.OpenRead(path);
-            return Deserialize(ReadPayload(stream));
+            return Deserialize(ReadPayload(stream), compatibilityWarning);
         }
         catch (FileNotFoundException) { return []; }
         catch (DirectoryNotFoundException) { return []; }

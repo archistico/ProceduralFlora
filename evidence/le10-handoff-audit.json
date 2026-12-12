@@ -1,0 +1,59 @@
+{
+  "release": "LE10-HANDOFF-R1",
+  "baseline": {
+    "zip": "ProceduralFlora_LE10_COMPLETO.zip",
+    "sha256": "13316cc3040494980239a74b8b780e6ced9c5358ee3a741a31f1c6184314d356",
+    "manifestSha256": "a7f7b130c811cd979f1bdd9fca988875f3c6750257aa94ec49f8c64e10a754a8",
+    "entries": 200
+  },
+  "previousBaseline": {
+    "zip": "ProceduralFlora_LE09_COMPLETO.zip",
+    "sha256": "000e3cd64f875a60ea4ed0a7d8df66e11c3528d29997832674f9163a1631eadb",
+    "manifestSha256": "4da3c27332f6916bc7937a456e11991b29f637db5186b332f300fa0849a5f468",
+    "entries": 200
+  },
+  "historicalRemovalBaseline": {
+    "zip": "ProceduralFlora_LE08_CANDIDATA_COMPLETO.zip",
+    "sha256": "0e13a357be4ef74b446ce11c35ca9de0eec1a2ca345d1b1a3be5cfd936ffb439",
+    "manifestSha256": "9ea930b972b03446f3140cd8a4fb8ba5dcc6015b86f722e300330a0d9e85569c",
+    "entries": 197
+  },
+  "productionAndTestProjectFilesUnchanged": true,
+  "expectedTests": 575,
+  "addedExpectedTestIdentity": "ProceduralFlora.Tests.LegacyEnhancedTests.EnhancedIntroducesDeterministicMassHierarchy",
+  "changedFilesExcludingManifest": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/ARCHITECTURE.md",
+    "docs/AUDIT.md",
+    "docs/PIANO_LEGACY_ENHANCED.md",
+    "docs/RIPRESA_NUOVA_CHAT.md",
+    "docs/ROADMAP.md",
+    "docs/STATUS.md",
+    "docs/TESTING.md",
+    "evidence/README.md",
+    "tools/LegacyBenchmark/Program.cs",
+    "tools/LegacyMatrix/Program.cs",
+    "tools/benchmark-legacy.ps1",
+    "tools/le08-parity.ps1",
+    "tools/review-legacy-enhanced.ps1",
+    "tools/review-legacy-matrix.ps1",
+    "tools/validate.ps1"
+  ],
+  "addedFilesBeforeAudit": [
+    "evidence/le09-production-review-original.zip",
+    "evidence/visual-review-summary.json",
+    "tests/reference/audit/le10-expected-tests.txt"
+  ],
+  "removedFiles": [],
+  "runtimeValidation": "not executed; no .NET SDK or PowerShell available",
+  "visualAssessment": "user reports worsening; no LE10 original review received; no causal claim",
+  "decisions": [
+    "stop aesthetic changes",
+    "restore single root ProceduralFlora",
+    "update tool checkpoint labels and test identity gate only",
+    "preserve all original reference files",
+    "retain latest LE09 review verbatim and concise derived earlier review metrics",
+    "compact canonical docs and changelog"
+  ]
+}

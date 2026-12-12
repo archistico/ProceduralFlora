@@ -1,0 +1,107 @@
+{
+  "archive": "le03-form-lab.zip",
+  "archiveSha256": "d6dc2617cd18403b3612567ca7c7e0ad399db0668b21d9ec7e62c00de0af30d6",
+  "manifestMatches": true,
+  "version": {
+    "Checkpoint": "LE03",
+    "ManifestSha256": "A521149383A2092941DEDB9BC7C2F6831DB39D70AA377ACD717FE6A94BA80867",
+    "LabSha256": "FA3ECB23D989859D552E5488B9F6C7EB2053E8A7770C549428BC32E8498DE345"
+  },
+  "svgHashesVerified": 126,
+  "baseHashesComparedToLE02": 54,
+  "reportedChecks": 24318,
+  "reportedContainmentChecks": 13824,
+  "maxReportedRayError": 1.7763568394002505e-15,
+  "statistics": [
+    {
+      "family": "O",
+      "profile": "LE02",
+      "count": 18,
+      "medianConcaveAngle": 21.752614433886933,
+      "improved": 0,
+      "same": 18,
+      "worse": 0,
+      "medianAreaIncreasePct": 0.0,
+      "maxAreaIncreasePct": 0,
+      "medianProjectionUs": 4.870749999999999
+    },
+    {
+      "family": "I",
+      "profile": "LE02",
+      "count": 18,
+      "medianConcaveAngle": 17.948655138449034,
+      "improved": 0,
+      "same": 18,
+      "worse": 0,
+      "medianAreaIncreasePct": 0.0,
+      "maxAreaIncreasePct": 0,
+      "medianProjectionUs": 1.384
+    },
+    {
+      "family": "I",
+      "profile": "Moderate",
+      "count": 18,
+      "medianConcaveAngle": 18.74614029874831,
+      "improved": 2,
+      "same": 11,
+      "worse": 5,
+      "medianAreaIncreasePct": 0.03679335246117299,
+      "maxAreaIncreasePct": 0.5796956556142208,
+      "medianProjectionUs": 1.9215
+    },
+    {
+      "family": "I",
+      "profile": "Broad",
+      "count": 18,
+      "medianConcaveAngle": 23.173447265893856,
+      "improved": 4,
+      "same": 2,
+      "worse": 12,
+      "medianAreaIncreasePct": 1.1071143987655185,
+      "maxAreaIncreasePct": 2.5293601018323564,
+      "medianProjectionUs": 1.93975
+    },
+    {
+      "family": "T",
+      "profile": "LE02",
+      "count": 18,
+      "medianConcaveAngle": 53.55605186113873,
+      "improved": 0,
+      "same": 18,
+      "worse": 0,
+      "medianAreaIncreasePct": 0.0,
+      "maxAreaIncreasePct": 0,
+      "medianProjectionUs": 1.3384999999999998
+    },
+    {
+      "family": "T",
+      "profile": "Moderate",
+      "count": 18,
+      "medianConcaveAngle": 38.7289918260359,
+      "improved": 12,
+      "same": 6,
+      "worse": 0,
+      "medianAreaIncreasePct": 0.6604229828027441,
+      "maxAreaIncreasePct": 2.152632679848887,
+      "medianProjectionUs": 1.9237499999999998
+    },
+    {
+      "family": "T",
+      "profile": "Broad",
+      "count": 18,
+      "medianConcaveAngle": 32.17696324760085,
+      "improved": 14,
+      "same": 4,
+      "worse": 0,
+      "medianAreaIncreasePct": 1.958539704688178,
+      "maxAreaIncreasePct": 5.729059126496527,
+      "medianProjectionUs": 1.9217500000000003
+    }
+  ],
+  "selected": {
+    "O": "LE02",
+    "I": "LE02",
+    "T": "Broad"
+  },
+  "limitations": "Checks and projection times are reported by original lab, not independently rerun. Angles are sampled turns, not continuous surface curvature. Warmup/order effects possible. No tree benchmark."
+}

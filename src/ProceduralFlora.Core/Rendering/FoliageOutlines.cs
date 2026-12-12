@@ -49,7 +49,8 @@ public static class FoliageOutlines
     /// <summary>Resolve the union boundary of one element, before composition or uniform growth scaling.
     /// Original depth items retain ownership, including foreground occlusion by other scene elements.</summary>
     /// <param name="items">Projected depth items belonging to that element; modified in place.</param>
-    public static void Resolve(IEnumerable<DepthItem> items)
+    /// <param name="localDepth">Defer depth decisions involving a local profile to the global vector compositor.</param>
+    public static void Resolve(IEnumerable<DepthItem> items, bool localDepth = false)
     {
         var original = items.ToArray();
         var sources = original.Select((item, index) => (item, index))
@@ -59,7 +60,7 @@ public static class FoliageOutlines
             .OrderBy(x => x.Item.Depth).ThenBy(x => x.Order).ToArray();
 
         // Group in original generator order, not the camera-sorted source order. Skip the work for legacy styles.
-        var groups = sources.Any(source => source.Item.FoliageVolume.HasValue)
+        var groups = !localDepth && sources.Any(source => source.Item.FoliageVolume.HasValue)
             ? FoliageVolume.Group(original.Select(item => item.FoliageBoundary is { Count: >= 3 }
                 ? item.FoliageVolume : null).ToArray()) : null;
 
@@ -89,15 +90,16 @@ public static class FoliageOutlines
                     int rear = -1; // nearest covering rear source, not a group-average depth
                     foreach (var (other, j) in neighbors)
                     {
+                        bool defer = localDepth && (source.Item.SurfaceDepth.HasValue || other.Item.SurfaceDepth.HasValue);
                         if (BoundaryGeometry.TryBoundaryDirection(other.Polygon, mid, out var direction))
                         {
                             // Shared edge: the frontmost item owns it. Opposite-side interiors make it internal.
-                            if (j > i) { hidden = true; break; }
+                            if (!defer && j > i) { hidden = true; break; }
                             if ((direction.Perp * other.Winding).Dot(outward) > 0) { external = false; rear = j; }
                         }
                         else if (other.Polygon.Contains(mid))
                         {
-                            if (j > i) { hidden = true; break; }
+                            if (!defer && j > i) { hidden = true; break; }
                             external = false;
                             rear = j;
                         }

@@ -1,0 +1,111 @@
+{
+  "release": "LE07",
+  "date": "2026-12-11",
+  "source": "User-reported console, not original files. No local Windows/.NET execution.",
+  "reference": {
+    "captured": 4530,
+    "matched": 4530,
+    "fixtures_verified": 6,
+    "sha256": "e683da62a53e9ca39d728768afe31e0c5fba7aceb18cf0467a7069a2296a8a1d",
+    "original_files_received": false
+  },
+  "benchmark": {
+    "groups_stable_reported": 45,
+    "repetitions": 3,
+    "full": [
+      {
+        "engine": "Legacy",
+        "view": "Elevation",
+        "median_ms": 129.2877,
+        "min_ms": 126.5943,
+        "max_ms": 286.807,
+        "strokes": 867
+      },
+      {
+        "engine": "Legacy",
+        "view": "Plan",
+        "median_ms": 112.5345,
+        "min_ms": 110.9855,
+        "max_ms": 125.0697,
+        "strokes": 824
+      },
+      {
+        "engine": "Legacy",
+        "view": "Axonometric",
+        "median_ms": 124.9924,
+        "min_ms": 124.9121,
+        "max_ms": 130.844,
+        "strokes": 805
+      },
+      {
+        "engine": "LegacyEnhanced",
+        "view": "Elevation",
+        "median_ms": 118.4445,
+        "min_ms": 116.0606,
+        "max_ms": 119.3779,
+        "strokes": 923
+      },
+      {
+        "engine": "LegacyEnhanced",
+        "view": "Plan",
+        "median_ms": 94.493,
+        "min_ms": 93.8147,
+        "max_ms": 95.0921,
+        "strokes": 984
+      },
+      {
+        "engine": "LegacyEnhanced",
+        "view": "Axonometric",
+        "median_ms": 107.3721,
+        "min_ms": 106.7679,
+        "max_ms": 109.9952,
+        "strokes": 961
+      },
+      {
+        "engine": "Catalog",
+        "view": "Elevation",
+        "median_ms": 7464.6049,
+        "min_ms": 7455.0151,
+        "max_ms": 7504.0442,
+        "strokes": 1116
+      },
+      {
+        "engine": "Catalog",
+        "view": "Plan",
+        "median_ms": 7623.5712,
+        "min_ms": 7621.2367,
+        "max_ms": 7669.2949,
+        "strokes": 985
+      },
+      {
+        "engine": "Catalog",
+        "view": "Axonometric",
+        "median_ms": 7660.2741,
+        "min_ms": 7638.4854,
+        "max_ms": 7988.7684,
+        "strokes": 981
+      }
+    ],
+    "original_files_received": false
+  },
+  "r1_independent_arithmetic_replica": {
+    "seed_definition": "Rng.FromString(\"rare-test\").Fork(seed), seed 0..999, count=5, irregularity=1",
+    "old": {
+      "I": 1000,
+      "T": 0
+    },
+    "new": {
+      "I": 510,
+      "T": 490
+    },
+    "first32": {
+      "I": 16,
+      "T": 16
+    },
+    "positions_unchanged_by_construction": true,
+    "not_dotnet_test": true
+  },
+  "r1_gate_expected": 669,
+  "r1_capture_executed": false,
+  "catalog_removed": false
+}

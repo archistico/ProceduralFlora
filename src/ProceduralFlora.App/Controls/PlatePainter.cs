@@ -61,7 +61,7 @@ public static class PlatePainter
         public Plate Plate { get; }
         /// <summary>Cached line geometry grouped by semantic pen kind.</summary>
         public Dictionary<StrokeKind, StreamGeometry> Geometries { get; } = [];
-        /// <summary>Fills in painting order; consecutive fills of the same kind share one geometry.</summary>
+        /// <summary>Fills in painting order; simple consecutive fills of the same kind may share a geometry. Masks with holes and scale figures remain separate.</summary>
         public List<(FillKind Kind, StreamGeometry Geometry)> Fills { get; }
     }
 
@@ -75,21 +75,30 @@ public static class PlatePainter
         while (i < fills.Count)
         {
             var kind = fills[i].Kind;
+            bool single = kind == FillKind.ScaleFigure || fills[i].Holes.Count > 0;
+            int start = i;
             var g = new StreamGeometry();
             using (var ctx = g.Open())
             {
-                ctx.SetFillRule(kind == FillKind.ScaleFigure ? FillRule.EvenOdd : FillRule.NonZero);
-                for (; i < fills.Count && fills[i].Kind == kind; i++)
+                ctx.SetFillRule(single ? FillRule.EvenOdd : FillRule.NonZero);
+                for (; i < fills.Count && fills[i].Kind == kind && (i == start || fills[i].Holes.Count == 0); i++)
                 {
                     foreach (var ring in new[] { fills[i].Shape }.Concat(fills[i].Holes))
                     {
                         var pts = ring.Points;
                         if (pts.Length < 3) continue;
                         ctx.BeginFigure(new Point(pts[0].X, pts[0].Y), true);
-                        for (int k = 1; k < pts.Length; k++) ctx.LineTo(new Point(pts[k].X, pts[k].Y));
+                        // NonZero batches represent a union of same-colour simple fills.
+                        // Opposite winding would subtract overlapping material. EvenOdd masks stay independent.
+                        bool reverse = !single && ring.SignedArea() < 0;
+                        for (int k = 1; k < pts.Length; k++)
+                        {
+                            var p = pts[reverse ? pts.Length-k : k];
+                            ctx.LineTo(new Point(p.X, p.Y));
+                        }
                         ctx.EndFigure(true);
                     }
-                    if (kind == FillKind.ScaleFigure) { i++; break; }
+                    if (single) { i++; break; }
                 }
             }
             runs.Add((kind, g));

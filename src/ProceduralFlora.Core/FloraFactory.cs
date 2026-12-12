@@ -139,6 +139,17 @@ public sealed class GenerationSettings
     public bool Leafless { get; set; }
     /// <summary>Enables flowers for generators with optional flowering.</summary>
     public bool Flowers { get; set; }
+    /// <summary>Enables experimental harmonic axes for plants using space colonization (ignored by other generators).</summary>
+    public bool HarmonicBranches { get; set; }
+    /// <summary>Enables experimental anchored and flared wood junctions in colonization plants.</summary>
+    public bool SmoothJunctions { get; set; }
+    /// <summary>Experimental broadleaf skeleton selection; other families ignore it.</summary>
+    public BranchArchitecture Architecture { get; set; }
+    /// <summary>Enables experimental organ arrangement and local development for ferns, agaves and flowering herbs.</summary>
+    public bool DevelopingOrgans { get; set; }
+    /// <summary>Foliage mass generator; Legacy preserves existing production geometry.</summary>
+    public FoliageMassEngine MassEngine { get; set; } = FoliageMassEngine.Legacy;
+
     /// <summary>Number of shrubs and rocks added around the tree in a composition.</summary>
     public int Companions { get; set; } = 7;
 
@@ -243,6 +254,8 @@ public static class FloraFactory
     /// <param name="cancellationToken">Optional cooperative cancellation token.</param>
     public static FloraScene Create(GenerationSettings s, CancellationToken cancellationToken = default)
     {
+        FoliageMassPolicy.Validate(s);
+        FoliageMassPolicy.EnsureAvailable(s.MassEngine);
         using var operation = WorkCancellation.Enter(cancellationToken);
         var scene = new FloraScene { Seed = s.Seed };
         var rng = Rng.FromString(s.Seed + "|" + s.Type);
@@ -274,23 +287,30 @@ public static class FloraFactory
     /// <param name="rng">Deterministic element stream.</param>
     /// <param name="name">Display name assigned to the element.</param>
     /// <returns>Generated element with the supplied name.</returns>
-    public static SceneElement CreateSingle(ElementType type, GenerationSettings s, Rng rng, string name) => type switch
+    public static SceneElement CreateSingle(ElementType type, GenerationSettings s, Rng rng, string name)
     {
-        ElementType.BroadleafTree => new ColonizationPlant(BroadleafSpec(s, rng.Fork("spec")), rng, "Broadleaf tree") { Name = name },
-        ElementType.RoundedShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant == Variant.Spreading, flowering: s.Flowers), rng, "Rounded shrub") { Name = name },
-        ElementType.SpreadingShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant != Variant.Round, flowering: s.Flowers), rng, "Spreading shrub") { Name = name },
-        ElementType.FloweringShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant == Variant.Auto ? rng.Chance(0.4) : s.Variant == Variant.Spreading, flowering: true), rng, "Flowering shrub") { Name = name },
-        ElementType.ConiferTree => new LayeredConifer(LayeredConiferSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
-        ElementType.PineTree => new ColonizationPlant(PineSpec(s, rng.Fork("spec")), rng, "Pine") { Name = name },
-        ElementType.CypressTree => new ColonizationPlant(CypressSpec(s, rng.Fork("spec")), rng, "Cypress") { Name = name },
-        ElementType.PalmTree => new Palm(PalmSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
-        ElementType.GrassTuft => new GrassTuft(GrassSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
-        ElementType.Pebble => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Pebble), rng) { Name = name },
-        ElementType.StratifiedRock => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Stratified), rng) { Name = name },
-        ElementType.Fern or ElementType.FloweringHerb or ElementType.Agave or ElementType.Cactus =>
-            new BotanicalPlant(type, s, rng) { Name = name },
-        _ => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Boulder), rng) { Name = name },
-    };
+        FoliageMassPolicy.Validate(s);
+        FoliageMassPolicy.EnsureAvailable(s.MassEngine);
+        if (s.MassEngine != FoliageMassEngine.Legacy && type != ElementType.BroadleafTree)
+            throw new InvalidDataException("Experimental engines require BroadleafTree.");
+        return type switch
+        {
+            ElementType.BroadleafTree => new ColonizationPlant(BroadleafSpec(s, rng.Fork("spec")), rng, "Broadleaf tree") { Name = name },
+            ElementType.RoundedShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant == Variant.Spreading, flowering: s.Flowers), rng, "Rounded shrub") { Name = name },
+            ElementType.SpreadingShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant != Variant.Round, flowering: s.Flowers), rng, "Spreading shrub") { Name = name },
+            ElementType.FloweringShrub => new ColonizationPlant(ShrubSpec(s, rng.Fork("spec"), spreading: s.Variant == Variant.Auto ? rng.Chance(0.4) : s.Variant == Variant.Spreading, flowering: true), rng, "Flowering shrub") { Name = name },
+            ElementType.ConiferTree => new LayeredConifer(LayeredConiferSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
+            ElementType.PineTree => new ColonizationPlant(PineSpec(s, rng.Fork("spec")), rng, "Pine") { Name = name },
+            ElementType.CypressTree => new ColonizationPlant(CypressSpec(s, rng.Fork("spec")), rng, "Cypress") { Name = name },
+            ElementType.PalmTree => new Palm(PalmSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
+            ElementType.GrassTuft => new GrassTuft(GrassSpec.Random(rng.Fork("spec"), s), rng) { Name = name },
+            ElementType.Pebble => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Pebble), rng) { Name = name },
+            ElementType.StratifiedRock => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Stratified), rng) { Name = name },
+            ElementType.Fern or ElementType.FloweringHerb or ElementType.Agave or ElementType.Cactus =>
+                new BotanicalPlant(type, s, rng) { Name = name },
+            _ => new Rock(RockSpec.Random(rng.Fork("spec"), s, RockStyle.Boulder), rng) { Name = name },
+        };
+    }
 
     // ------------------------------------------------------------------ presets
 
@@ -350,6 +370,9 @@ public static class FloraFactory
         }
         ApplySliders(spec, s, tree: true);
         ApplyIrregularity(spec, s.Irregularity, r.Fork("irregular"), allowTwin: true);
+        spec.Architecture = s.Architecture;
+        FoliageMassPolicy.Validate(s);
+        spec.MassEngine = s.MassEngine;
         return spec;
     }
 
@@ -359,6 +382,8 @@ public static class FloraFactory
     /// <param name="tree">True to apply clear-trunk scaling for trees.</param>
     private static void ApplySliders(ColonizationSpec spec, GenerationSettings s, bool tree)
     {
+        spec.HarmonicBranches = s.HarmonicBranches;
+        spec.SmoothJunctions = s.SmoothJunctions;
         if (tree) spec.CrownBase = Math.Clamp(spec.CrownBase * s.ClearK, 0.04, 0.78);
         spec.CrownWidth *= s.WidthK;
         spec.BaseRadiusRatio *= s.WoodK;
@@ -602,7 +627,11 @@ public static class FloraFactory
         var treeType = rng.PickWeighted(
             [ElementType.BroadleafTree, ElementType.ConiferTree, ElementType.PineTree, ElementType.CypressTree, ElementType.PalmTree],
             [5, 1.5, 1.2, 0.8, 0.8]);
-        var tree = CreateSingle(treeType, s, rng.Fork("tree"), name);
+        var treeSettings = s.Clone();
+        treeSettings.Type = treeType;
+        if (!FoliageMassPolicy.Supports(treeType, treeSettings.MassEngine))
+            treeSettings.MassEngine = FoliageMassEngine.Legacy;
+        var tree = CreateSingle(treeType, treeSettings, rng.Fork("tree"), name);
         scene.Elements.Add(tree);
         var placed = new List<(Vec3 p, double r)> { (Vec3.Zero, Math.Max(6, tree.FootprintRadius * 0.25)) };
         double ring = Math.Max(20, tree.FootprintRadius);
@@ -615,6 +644,8 @@ public static class FloraFactory
                 [ElementType.RoundedShrub, ElementType.SpreadingShrub, ElementType.FloweringShrub, ElementType.GrassTuft, ElementType.Boulder, ElementType.Pebble, ElementType.StratifiedRock],
                 [3, 2, 1.5, 2.5, 2, 1, 0.7]);
             var sub = s.Clone();
+            sub.Type = type;
+            sub.MassEngine = FoliageMassEngine.Legacy;
             sub.HeightScale = (type is ElementType.Boulder or ElementType.Pebble or ElementType.StratifiedRock ? r.Range(1.0, 1.6) : r.Range(1.0, 1.35))
                               * (1 + s.Irregularity * r.Range(-0.35, 0.45));
             sub.CrownWidth = 0.5;

@@ -11,14 +11,17 @@ namespace ProceduralFlora.Scene;
 /// </summary>
 public static class ShadowHatcher
 {
+    /// <summary>Samples hatch lines against the union of ground footprints and projects their retained fragments.</summary>
     /// <param name="groundPolys">Shadow footprints in ground-plane X/Z coordinates.</param>
     /// <param name="camera">Camera used to project the hatch strokes onto the drawing.</param>
     /// <param name="spacing">Desired separation between hatch lines in drawing units.</param>
-    /// <param name="screenAngle">Direction of the hatch lines on screen (radians, y down); null keeps the default 45°.</param>
+    /// <param name="screenAngle">Direction of the hatch lines on screen (radians, y down); null keeps the default −45°.</param>
+    /// <returns>Projected shadow strokes, or an empty list for no footprints or an invalid hatch angle or spacing.</returns>
     public static List<Stroke> Hatch(List<Polygon> groundPolys, Camera camera, double spacing, double? screenAngle = null)
     {
         var result = new List<Stroke>();
-        if (groundPolys.Count == 0) return result;
+        if (groundPolys.Count == 0 || !double.IsFinite(spacing) || spacing <= 0 ||
+            (screenAngle is double angle && !double.IsFinite(angle))) return result;
 
         var bounds = BBox.Empty;
         foreach (var p in groundPolys) bounds = bounds.Union(p.Bounds);
@@ -62,7 +65,10 @@ public static class ShadowHatcher
         }
         // ground spacing compensates for the foreshortening of oblique views
         double groundSpacing = spacing / Math.Max(0.35, Math.Sqrt(Math.Abs(camera.Toward.Y)));
-        for (double o = Math.Ceiling(nMin / groundSpacing) * groundSpacing; o <= nMax; o += groundSpacing)
+        double first = Math.Ceiling(nMin / groundSpacing) * groundSpacing;
+        if (!double.IsFinite(groundSpacing) || !double.IsFinite(first) || !double.IsFinite(nMax) ||
+            first + groundSpacing <= first || nMax + groundSpacing <= nMax) return result;
+        for (double o = first; o <= nMax; o += groundSpacing)
         {
             WorkCancellation.Check();
             var line = PolyOps.Resample([n * o + d * dMin, n * o + d * dMax], sample);
@@ -81,14 +87,30 @@ public static class ShadowHatcher
 /// <summary>Builds ground-line strokes for elevation drawings.</summary>
 public static class Ground
 {
-    /// <summary>Ground line for elevations, with a few tufts and short dashes underneath.</summary>
+    /// <summary>Ground line for elevations, with small grass glyphs and short dashes underneath.</summary>
+    /// <param name="content">Nonempty finite projected content bounds.</param>
+    /// <param name="rng">Deterministic ground-decoration stream.</param>
+    /// <param name="scale">Finite positive paper-scale factor.</param>
+    /// <returns>Ground baseline and decorative strokes in drawing units.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Invalid scale or bounds, or a non-progressing/excessive baseline grid.</exception>
     public static List<Stroke> Elevation(BBox content, Rng rng, double scale = 1)
     {
         var strokes = new List<Stroke>();
+        if (!double.IsFinite(scale) || scale <= 0) throw new ArgumentOutOfRangeException(nameof(scale));
+        if (content.IsEmpty || !double.IsFinite(content.MinX) || !double.IsFinite(content.MaxX) ||
+            !double.IsFinite(content.MinY) || !double.IsFinite(content.MaxY)) throw new ArgumentOutOfRangeException(nameof(content));
         double margin = Math.Max(10 * scale, content.Width * 0.12);
         double x0 = content.MinX - margin, x1 = content.MaxX + margin;
         var line = new List<Vec2>();
-        for (double x = x0; x <= x1; x += 2 * scale) line.Add(new Vec2(x, rng.Range(-0.08, 0.08) * scale));
+        double step = 2 * scale;
+        if (!double.IsFinite(x0) || !double.IsFinite(x1) || !double.IsFinite(step) ||
+            x0 + step <= x0 || x1 + step <= x1 || (x1 - x0) / step > 1_000_000)
+            throw new ArgumentOutOfRangeException(nameof(scale), "Ground baseline grid is not representable or is too dense.");
+        for (double x = x0; x <= x1; x += step)
+        {
+            WorkCancellation.Check();
+            line.Add(new Vec2(x, rng.Range(-0.08, 0.08) * scale));
+        }
         strokes.Add(new Stroke(line, StrokeKind.Ground));
 
         // short dashes below the line (soil texture), denser near the middle

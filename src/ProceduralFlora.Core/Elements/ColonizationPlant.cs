@@ -71,6 +71,15 @@ public sealed class ColonizationSpec
     /// <summary>Magnitude of the initial sideways bias of the stems.</summary>
     public double TrunkLean { get; set; } = 0.05;
 
+    /// <summary>Enables the experimental three-component angular deformation of the adult skeleton.</summary>
+    public bool HarmonicBranches { get; set; }
+    /// <summary>Enables anchored wood axes and bounded child-base flares for true junctions.</summary>
+    public bool SmoothJunctions { get; set; }
+    /// <summary>Optional experimental broadleaf skeleton; default uses attractors.</summary>
+    public BranchArchitecture Architecture { get; set; }
+    /// <summary>Requested mass generator, reserved for the broadleaf integration.</summary>
+    public FoliageMassEngine MassEngine { get; set; } = FoliageMassEngine.Legacy;
+
     // --- pipe model ---
     /// <summary>Exponent relating branch radius to the number of tips it supports.</summary>
     public double PipeExponent { get; set; } = 2.4;
@@ -123,7 +132,7 @@ public sealed class ColonizationSpec
 /// Broadleaf tree or woody shrub: skeleton grown by space colonization, thickness by the pipe model,
 /// foliage grouped in leafy masses drawn in front of the branches with hidden-line removal.
 /// </summary>
-public sealed class ColonizationPlant : SceneElement
+public sealed partial class ColonizationPlant : SceneElement
 {
     /// <summary>Adult foliage cluster centred on grouped branch tips.</summary>
     /// <param name="Center">Local centre of the cluster.</param>
@@ -147,6 +156,7 @@ public sealed class ColonizationPlant : SceneElement
 
     private readonly List<Vec3> _p = [];
     private readonly List<int> _parent = [];
+    private readonly Dictionary<int, int> _continuations = [];
     private readonly List<List<int>> _children = [];
     private readonly List<int> _iter = [];
     private double[] _radius = [];
@@ -163,6 +173,7 @@ public sealed class ColonizationPlant : SceneElement
     /// <param name="category">Human-readable element category.</param>
     public ColonizationPlant(ColonizationSpec spec, Rng rng, string category)
     {
+        FoliageMassPolicy.EnsureAvailable(spec.MassEngine);
         _spec = spec;
         _category = category;
         _renderRng = rng.Fork("render");
@@ -180,6 +191,16 @@ public sealed class ColonizationPlant : SceneElement
     public int NodeCount => _p.Count;
     /// <summary>Maximum recorded growth iteration, or zero for an empty skeleton.</summary>
     public int Iterations => _iter.Count == 0 ? 0 : _iter.Max();
+
+    /// <summary>Returns the adult Enhanced mass families after thinning, in stable mass order.</summary>
+    /// <returns>Empty for other engines or a leafless plant.</returns>
+    public IReadOnlyList<string> GetEnhancedMassFamilies() => _masses.Where(m => m.Form?.AnalyticFamily is not null)
+        .Select(m => m.Form!.AnalyticFamily!).ToArray();
+
+    /// <summary>Returns the adult Enhanced nominal radii after hierarchy, in stable mass order.</summary>
+    /// <returns>Empty for other engines or a leafless plant.</returns>
+    public IReadOnlyList<double> GetEnhancedMassRadii() => _masses.Where(m => m.Form?.AnalyticFamily is not null)
+        .Select(m => m.Radius).ToArray();
 
     // ------------------------------------------------------------------ envelope
 
@@ -279,6 +300,16 @@ public sealed class ColonizationPlant : SceneElement
     private void Grow(Rng rng)
     {
         var s = _spec;
+        if (s.Architecture != BranchArchitecture.Colonization)
+        {
+            foreach (var node in TreeArchitecture.Build(s, rng.Fork("architecture")))
+            {
+                int index = AddNode(node.Position, node.Parent, node.Iteration);
+                if (node.Parent >= 0 && node.Continuation) _continuations.Add(node.Parent, index);
+            }
+            CompleteGrowth(rng);
+            return;
+        }
         double H = s.Height;
         double y0 = H * s.CrownBase, y1 = H;
         double rx = H * s.CrownWidth / 2, rz = rx * s.CrownDepthRatio;
@@ -374,9 +405,37 @@ public sealed class ColonizationPlant : SceneElement
             if (_p.Count == before) break;
         }
 
+        CompleteGrowth(rng);
+    }
+
+    /// <summary>Builds radii, rendering chains, optional deformation, foliage and bounds for either skeleton.</summary>
+    /// <param name="rng">Deterministic growth and foliage stream.</param>
+    private void CompleteGrowth(Rng rng)
+    {
+        var s = _spec;
         ComputeRadii();
         BuildChains();
+        if (s.HarmonicBranches)
+        {
+            // Parent-before-child axes reuse node indices. Deform before fitting any foliage or growth data.
+            var axes = _chains.Select(c => new BranchAxis(c.Nodes, c.Parent)).ToArray();
+            var positions = BranchMorphology.Deform(_p, axes, rng.Fork("harmonic-branches"), s.Height * .06);
+            for (int i = 0; i < _p.Count; i++) _p[i] = positions[i];
+        }
         if (!s.Leafless) BuildMasses(rng);
+        if (s.MassEngine == FoliageMassEngine.LegacyEnhanced)
+        {
+            var stream = rng.Fork("le04-analytic");
+            var families = FoliageMassPolicy.EnhancedFamilies(_masses.Count, s.Irregularity, stream);
+            for (int i=0;i<_masses.Count;i++)
+            {
+                WorkCancellation.Check();
+                var m = _masses[i];
+                if (m.Form is null) throw new InvalidOperationException("Enhanced requires organic foliage.");
+                string family = families[i];
+                _masses[i] = m with { Form=m.Form.WithAnalyticShape(family,m.Form.PrefersHorizontal,stream.Fork(i)) };
+            }
+        }
         ComputeGrowthOrder();
 
         // bounds
@@ -439,7 +498,8 @@ public sealed class ColonizationPlant : SceneElement
                 var kids = _children[cur];
                 if (kids.Count == 0) break;
                 int main = kids[0];
-                foreach (int k in kids) if (_radius[k] > _radius[main]) main = k;
+                if (_continuations.TryGetValue(cur, out int continuation)) main = continuation;
+                else foreach (int k in kids) if (_radius[k] > _radius[main]) main = k;
                 foreach (int k in kids) if (k != main) stack.Push((k, ci, cur));
                 cur = main;
             }
@@ -452,17 +512,21 @@ public sealed class ColonizationPlant : SceneElement
     {
         var tips = new List<Vec3>();
         for (int i = 0; i < _p.Count; i++)
-            if (_children[i].Count == 0 && _parent[i] >= 0) tips.Add(_p[i]);
+            if (_children[i].Count == 0 && _parent[i] >= 0) { tips.Add(_p[i]); }
         // nodes just below the tips also carry foliage
         for (int i = 0; i < _p.Count; i++)
-            if (_children[i].Count == 1 && _children[_children[i][0]].Count == 0 && _radius[i] < 0.35) tips.Add(_p[i]);
+            if (_children[i].Count == 1 && _children[_children[i][0]].Count == 0 && _radius[i] < 0.35) { tips.Add(_p[i]); }
         if (tips.Count == 0) return;
 
         int k = Math.Clamp(_spec.Clumps, 1, Math.Max(1, tips.Count / 3));
         var centers = KMeans(tips, k, rng);
         var members = new List<Vec3>[centers.Count];
         for (int i = 0; i < members.Length; i++) members[i] = [];
-        foreach (var t in tips) members[NearestIndex(centers, t)].Add(t);
+        for (int j = 0; j < tips.Count; j++)
+        {
+            int ci = NearestIndex(centers, tips[j]);
+            members[ci].Add(tips[j]);
+        }
         for (int i = 0; i < centers.Count; i++)
         {
             var m = members[i];
@@ -537,6 +601,7 @@ public sealed class ColonizationPlant : SceneElement
         }
     }
 
+    /// <summary>Growth snapshot used to warp the adult skeleton and evaluate reached branches.</summary>
     /// <param name="Radius">Branch radius at each skeleton node for this growth stage.</param>
     /// <param name="Front">Maximum path distance reached by growth along the branch skeleton.</param>
     /// <param name="Scale">Overall size of the young plant relative to the adult (the whole skeleton is scaled around the base).</param>
@@ -703,6 +768,46 @@ public sealed class ColonizationPlant : SceneElement
 
     // ------------------------------------------------------------------ rendering
 
+    /// <summary>Prepares the same anchored 3D wood axis for projection and approximate shadow proxies.</summary>
+    /// <param name="chain">Actual skeleton chain, including its shared first node for a lateral branch.</param>
+    /// <param name="nodes">Growth-visible prefix of the chain.</param>
+    /// <param name="state">Current growth state.</param>
+    /// <returns>World-space axis and growth-scaled radii; no mutation of the skeleton.</returns>
+    private (List<Vec3> Points, List<double> Radii) PrepareJunctionAxis(Chain chain, List<int> nodes, GrowthState state)
+    {
+        var points = nodes.Select(i => G(_p[i], state)).ToList();
+        var radii = nodes.Select(i => state.Radius[i] * state.Scale).ToList();
+        var anchors = new HashSet<int>();
+        for (int i = 1; i < nodes.Count - 1; i++)
+            if (_children[nodes[i]].Count > 1) anchors.Add(i);
+        double parentRadius = 0;
+        if (chain.Parent >= 0 && nodes.Count > 1)
+        {
+            parentRadius = radii[0]; radii[0] = radii[1];
+        }
+        if (nodes.Count > 1 && (_children[nodes[^1]].Count == 0 || nodes.Count < chain.Nodes.Count)) radii[^1] *= .5;
+        return BranchJunctions.Prepare(points, radii, anchors, parentRadius);
+    }
+
+    /// <summary>Coarsens the prepared axis into bounded-cost shadow segments with effective radii.</summary>
+    /// <param name="chain">Skeleton chain.</param>
+    /// <param name="nodes">Growth-visible node prefix.</param>
+    /// <param name="state">Growth-adjusted dimensions.</param>
+    /// <returns>World endpoints, endpoint radii and maximum sampled radius for each approximate segment.</returns>
+    private IEnumerable<(Vec3 A, Vec3 B, double Ra, double Rb, double MaxRadius)> JunctionShadowSegments(Chain chain, List<int> nodes, GrowthState state)
+    {
+        var (pts, radii) = PrepareJunctionAxis(chain, nodes, state);
+        for (int i = 0; i + 1 < pts.Count; i += 4)
+        {
+            WorkCancellation.Check();
+            int j = Math.Min(i + 4, pts.Count - 1);
+            if (pts[i].DistanceTo(pts[j]) < 1e-9) continue;
+            double max = radii[i];
+            for (int k = i + 1; k <= j; k++) max = Math.Max(max, radii[k]);
+            yield return (pts[i], pts[j], radii[i], radii[j], max);
+        }
+    }
+
     /// <summary>Registers the plant&#x27;s growth-adjusted shadow casters.</summary>
     /// <param name="casters">Destination shadow registry.</param>
     /// <param name="options">Render options including growth and season.</param>
@@ -721,6 +826,13 @@ public sealed class ColonizationPlant : SceneElement
         {
             WorkCancellation.Check();
             var nodes = Visible(_chains[ci].Nodes, state);
+            if (_spec.SmoothJunctions)
+            {
+                foreach (var segment in JunctionShadowSegments(_chains[ci], nodes, state))
+                    if (segment.MaxRadius >= .5 * gs)
+                        casters.AddCapsule(segment.A, segment.B, segment.MaxRadius, 1.0, this, ChainOwner(ci));
+                continue;
+            }
             for (int i = 2; i < nodes.Count; i += 2)
             {
                 int a = nodes[i - 2], b = nodes[i];
@@ -820,6 +932,9 @@ public sealed class ColonizationPlant : SceneElement
         var chainItems = new DepthItem[_chains.Count];
         var chainPoly = new Polygon?[_chains.Count];
         var chainBase = new Polygon?[_chains.Count];
+        var jointAxes = new List<Vec3>?[_chains.Count];
+        var jointLeft = new List<Vec2>?[_chains.Count];
+        var jointRight = new List<Vec2>?[_chains.Count];
         const double twigHalfWidth = 0.2;
         var radius = gs == 1 ? state.Radius : state.Radius.Select(r => r * gs).ToArray();
 
@@ -836,8 +951,19 @@ public sealed class ColonizationPlant : SceneElement
             var rawRad = dec.Select(i => radius[i]).ToList();
             if (ch.Parent >= 0 && nodes.Count > 1) rawRad[0] = radius[nodes[1]];
             if (_children[nodes[^1]].Count == 0 || nodes.Count < ch.Nodes.Count) rawRad[^1] *= 0.5;
-            var (pts, rad) = PolyOps.Chaikin(rawPts, rawRad, 2);
-            var w3 = PolyOps.Chaikin(dec.Select(i => world[i]).ToList(), 2);
+            List<Vec2> pts; List<double> rad; List<Vec3> w3;
+            if (_spec.SmoothJunctions)
+            {
+                (w3, rad) = PrepareJunctionAxis(ch, nodes, state);
+                pts = w3.Select(ctx.Project).ToList();
+                jointAxes[ci] = w3;
+            }
+            else
+            {
+                (pts, rad) = PolyOps.Chaikin(rawPts, rawRad, 2);
+                w3 = PolyOps.Chaikin(dec.Select(i => world[i]).ToList(), 2);
+            }
+            ctx.Diagnostics?.Axis("chain/" + ci, ch.Parent < 0 ? null : "chain/" + ch.Parent, w3, rad, Position, 1);
 
             double depth = nodes.Average(i => dep[i]);
             var item = new DepthItem(depth);
@@ -852,6 +978,7 @@ public sealed class ColonizationPlant : SceneElement
             }
 
             var (left, right) = PolyOps.Tube(pts, rad);
+            if (_spec.SmoothJunctions) { jointLeft[ci] = left; jointRight[ci] = right; }
             var polyPts = new List<Vec2>(left);
             for (int i = right.Count - 1; i >= 0; i--) polyPts.Add(right[i]);
             var poly = new Polygon(polyPts);
@@ -874,7 +1001,7 @@ public sealed class ColonizationPlant : SceneElement
                 int kEnd = 1;
                 for (; kEnd < pts.Count - 1; kEnd++)
                 {
-                    acc += pts[kEnd].DistanceTo(pts[kEnd - 1]);
+                    acc += _spec.SmoothJunctions ? w3[kEnd].DistanceTo(w3[kEnd - 1]) : pts[kEnd].DistanceTo(pts[kEnd - 1]);
                     if (acc > limit) break;
                 }
                 var bp = new List<Vec2>();
@@ -923,8 +1050,19 @@ public sealed class ColonizationPlant : SceneElement
             WorkCancellation.Check();
             int pc = _chains[ci].Parent;
             if (pc < 0 || chainItems[ci] is null || chainItems[pc] is null) continue;
-            if (chainPoly[pc] is { } pp) chainItems[ci].OccludeOwn(pp);
-            if (chainBase[ci] is { } bp && chainPoly[pc] is not null) chainItems[pc].OccludeOwn(bp);
+            if (chainPoly[pc] is { } pp)
+            {
+                if (_spec.SmoothJunctions && jointAxes[pc] is { } axis && jointLeft[pc] is { } l && jointRight[pc] is { } r)
+                {
+                    int joint = _chains[ci].Nodes[0];
+                    var (first, last) = BranchJunctions.LocalWindow(axis, world[joint], Math.Max(2.0, radius[joint] * 2.5));
+                    var patch = new Polygon(l.Skip(first).Take(last-first+1).Concat(r.Skip(first).Take(last-first+1).Reverse()));
+                    if (Math.Abs(patch.SignedArea()) > 1e-10) chainItems[ci].OccludeOwn(patch);
+                }
+                else chainItems[ci].OccludeOwn(pp);
+            }
+            if (chainBase[ci] is { } bp && chainPoly[pc] is not null &&
+                (!_spec.SmoothJunctions || Math.Abs(bp.SignedArea()) > 1e-10)) chainItems[pc].OccludeOwn(bp);
         }
 
         // plan of a tree: the small centre cross of the STANDARD plates marks the trunk
@@ -1009,9 +1147,32 @@ public sealed class ColonizationPlant : SceneElement
 
             // light on the visible hemisphere of the mass + shadows cast by the rest of the scene
             double vScale = Math.Max(0.3, stretch);
+            if (opt.LocalSurfaceDepth)
+            {
+                // Match the projected frame of the existing tone sampler, but use an analytically clippable parabolic cap.
+                Vec2 Unit(Vec2 d)
+                {
+                    if (projection is not null) return projection.ToUnit(d / r);
+                    double along = d.Dot(up);
+                    if (up.Length > 0.1) d -= up * (along * (1 - 1 / vScale));
+                    return d / r;
+                }
+                item.SurfaceDepth = new SurfaceDepthProfile(c, Unit(new Vec2(1,0)), Unit(new Vec2(0,1)),
+                    ctx.Depth(c3), r * (m.Form?.ShadowScale ?? 1));
+            }
             int massIndex = mi; // deferred outline classification must retain this mass index
+            // Keep the new surface treatment exclusive to Enhanced in the inherited classical engraving style.
+            bool analyticEngraving = m.Form?.AnalyticFamily is not null &&
+                opt.DrawingStyle == DrawingStyle.ArchitecturalEngraving && opt.PlanStyle == PlanStyle.Inherit;
             double Tone(Vec2 p)
             {
+                if (analyticEngraving && projection is not null && r > 1e-9 &&
+                    projection.TryFringeSurface((p-c)/r,out var hit,out var hitNormal))
+                {
+                    var physical = c3+hit*r;
+                    return DrawingStyles.EngravingTone(Math.Max(0,hitNormal.Dot(toLight)),
+                        ctx.ShadowAt(physical,this,massIndex),ctx.ContactAt(physical,this,massIndex));
+                }
                 var d = p - c;
                 if (projection is not null) d = projection.ToUnit(d / r);
                 else
@@ -1046,13 +1207,14 @@ public sealed class ColonizationPlant : SceneElement
             Func<Vec2, double>? toneFn = opt.Shading ? Tone : null;
             FoliageVolume? volume = DrawingStyles.GroupsFoliage(opt.DrawingStyle) && m.Form is not null
                 ? new FoliageVolume(c3, m.Radius * bloom * gs * m.Form.ShadowScale) : null;
+            ctx.Diagnostics?.Mass(item, poly, c3, volume?.Radius, Position, 1);
             FoliageOutlines.Add(item, poly, opt, c, light, opt.LostEdges, toneFn, _noise,
                 0.35 / Math.Max(0.5, s.LeafSize), s.LeafSize * 0.6, volume);
 
-            // cauliflower: the lit edge of one or two front tufts inside the mass, so it does not read as a ball
+            // Legacy interior arcs: suggest the lit edge of one or two front sublobes.
             if (projection is not null && r > s.LeafSize * 2.2 && opt.TextureDensity > 0)
             {
-                foreach (var detail in projection.Details(c, r, light, rng.Fork("organic-details")))
+                foreach (var detail in projection.Details(c, r, light, rng.Fork("organic-details"), s.LeafSize))
                 {
                     var visible = opt.Shading ? Clip.ByPredicate(detail, q => Tone(q) < 0.78) : [detail];
                     foreach (var piece in visible) item.AddRange(Clip.Inside(piece, poly), StrokeKind.Detail);
@@ -1067,7 +1229,7 @@ public sealed class ColonizationPlant : SceneElement
                     double ang = Math.Atan2(away.Y, away.X) + rng.Range(-1.1, 1.1);
                     double rr = r * rng.Range(0.38, 0.55);
                     var oc = c + Vec2.FromAngle(ang, r - rr * rng.Range(0.75, 1.05));
-                    // arc facing the light: the visible border of the tuft that sits in front
+                    // Arc facing the light: the visible border of the front sublobe.
                     double a0 = Math.Atan2(light.Y, light.X);
                     var arc = new List<Vec2>();
                     double span = rng.Range(1.1, 1.7);
@@ -1090,7 +1252,10 @@ public sealed class ColonizationPlant : SceneElement
                 }
             }
 
-            Shading.Hatch(ctx, item, poly, Tone, 1, s.HatchAngle, (uint)mi * 7 + 1, facetSurface: true);
+            double? coherentAngle = analyticEngraving ? MaterialEngravingHatch.CoherentAngle(
+                EngravingHatch.PrincipalAngle(poly,opt.HatchAngle),opt.HatchAngle) : null;
+            Shading.Hatch(ctx, item, poly, Tone, 1, s.HatchAngle, (uint)mi * 7 + 1,
+                engravingAngle: coherentAngle, facetSurface: true);
 
             double density = s.FoliageDensity * opt.TextureDensity * season switch { Season.Spring => 0.6, Season.Autumn => 1.3, _ => 1.0 };
             if (density > 0 && markKind != LeafMark.None)
@@ -1246,6 +1411,16 @@ public sealed class ColonizationPlant : SceneElement
         foreach (var ch in _chains)
         {
             var nodes = Visible(ch.Nodes, state);
+            if (_spec.SmoothJunctions)
+            {
+                foreach (var segment in JunctionShadowSegments(ch, nodes, state))
+                {
+                    if (segment.MaxRadius < .3 * gs) continue;
+                    var patch = SegmentShadow(segment.A, segment.B, segment.Ra, segment.Rb, light);
+                    if (patch is not null) ground.Add(patch);
+                }
+                continue;
+            }
             for (int i = 2; i < nodes.Count; i += 2)
             {
                 int a = nodes[i - 2], b = nodes[i];

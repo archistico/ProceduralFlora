@@ -1,0 +1,33 @@
+{
+  "release": "LE09",
+  "baselineZipSha256": "0e13a357be4ef74b446ce11c35ca9de0eec1a2ca345d1b1a3be5cfd936ffb439",
+  "baselineManifestEntriesVerified": 197,
+  "productionFilesChanged": [
+    "src/ProceduralFlora.Core/Elements/OrganicFoliageForm.cs",
+    "src/ProceduralFlora.Core/Geometry/FoliageMassEngine.cs"
+  ],
+  "oldReferenceFilesChanged": false,
+  "originalTestIdentitiesRetained": 573,
+  "addedFact": 1,
+  "expectedTests": 574,
+  "xmlCommentBlocksChecked": 1864,
+  "arithmeticReplica": {
+    "seeds": 1000,
+    "masses": 5,
+    "irregularity": 1,
+    "rareSlots": 1,
+    "counts": {
+      "I": 307,
+      "T": 203,
+      "L": 202,
+      "Delta": 288
+    }
+  },
+  "validation": "static only; dotnet and PowerShell not available; no rendering, build, tests or vector parity performed",
+  "decisions": [
+    "L nominal opening 75\u2013135 degrees before fit; three lobes",
+    "Delta four lobes, tapered apex and broad asymmetric base",
+    "weighted rare assignment 30/20/20/30; same slots and quota",
+    "LE08 parity deferred by explicit user decision; historical references not recaptured"
+  ]
+}

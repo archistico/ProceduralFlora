@@ -20,6 +20,41 @@ public sealed class OrganicFoliageTests
     private static List<Vec2> Outline(OrganicFoliageForm.Projection projection, double leaf = 1.5) =>
         projection.Outline(Vec2.Zero, 8, leaf, LeafEdge.Tufted, 0.6, Rng.FromString("fringe"), new Perlin(Rng.FromString("noise")));
 
+    /// <summary>Interior arcs resolve all four ripples without steep turns or long chords.</summary>
+    [Fact]
+    public void InteriorArcsAreSmoothAndDeterministic()
+    {
+        const double radius = 8, leafSize = 1.5;
+        int count = 0;
+        foreach (var view in new[] { ViewKind.Elevation, ViewKind.Plan, ViewKind.Axonometric })
+        foreach (double stretch in new[] { 0.5, 1.0, 2.2 })
+        {
+            var p = Make(stretch: stretch).Project(Camera.For(view, 31), .57);
+            var arcs = p.Details(Vec2.Zero, radius, new Vec2(-1, -1), Rng.FromString("arcs"), leafSize).ToArray();
+            var repeat = p.Details(Vec2.Zero, radius, new Vec2(-1, -1), Rng.FromString("arcs"), leafSize).ToArray();
+            count += arcs.Length;
+            Assert.Equal(arcs.Length, repeat.Length);
+            for (int j = 0; j < arcs.Length; j++)
+            {
+                var arc = arcs[j];
+                Assert.Equal(arc.ToArray(), repeat[j].ToArray());
+                Assert.True(arc.Count >= 65);
+                for (int i = 1; i < arc.Count; i++)
+                {
+                    var v = arc[i] - arc[i-1];
+                    // 0.59 is the smallest generated unit lobe radius; the leaf bound is tighter.
+                    Assert.True(v.Length <= Math.Min(.15 * leafSize, .2 * .59 * radius) + 1e-10);
+                    if (i > 1)
+                    {
+                        var u = arc[i-1] - arc[i-2];
+                        Assert.True(Math.Abs(Math.Atan2(u.Cross(v), u.Dot(v))) <= 35 * Math.PI / 180 + 1e-10);
+                    }
+                }
+            }
+        }
+        Assert.True(count > 0);
+    }
+
     /// <summary>Checks that the projected frame is invertible and its outline is a simple, positively oriented star shape.</summary>
     [Theory]
     [InlineData(ViewKind.Elevation, 0)]

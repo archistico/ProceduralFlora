@@ -60,9 +60,10 @@ public sealed partial class MainViewModel
     {
         try
         {
-            _library = PresetLibraryStore.Read(LibraryPath);
+            string? compatibilityWarning = null;
+            _library = PresetLibraryStore.Read(LibraryPath, warning => compatibilityWarning = warning);
             RefreshLibrary(null);
-            LibraryStatus = $"{_library.Count} saved presets.";
+            LibraryStatus = $"{_library.Count} saved presets." + (compatibilityWarning is null ? "" : " " + compatibilityWarning);
         }
         catch (Exception ex)
         {
@@ -168,10 +169,11 @@ public sealed partial class MainViewModel
         if (_closed || !LibraryWritable) return;
         try
         {
-            var incoming = PresetLibraryStore.Deserialize(payload);
+            string? compatibilityWarning = null;
+            var incoming = PresetLibraryStore.Deserialize(payload, warning => compatibilityWarning = warning);
             var combined = PresetLibraryStore.Merge(_library, incoming);
             int added = combined.Count - _library.Count;
-            ChangeLibrary(() => combined, SelectedPreset?.Id, $"Imported {added}; skipped {incoming.Count - added} existing IDs.");
+            ChangeLibrary(() => combined, SelectedPreset?.Id, $"Imported {added}; skipped {incoming.Count - added} existing IDs." + (compatibilityWarning is null ? "" : " " + compatibilityWarning));
         }
         catch (Exception ex) { LibraryStatus = "Import rejected: " + ex.Message; }
     }

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "LE02",
+  "archiveSha256": "77900954ee56dcd22dd8ad86d5f6c1b07d782347dd05659d3eabdac1caca0fe2",
+  "releaseIdentity": {
+    "Checkpoint": "LE02",
+    "ManifestSha256": "60C60A3B179B11B6FE85900AB152D27B41277EC445D13B4F6998BE5590C7C197",
+    "LabSha256": "6F77AD0E68F26C9F85285612B07DEA75623B349D3F88508F17CAB38AC301A76F"
+  },
+  "manifestEntriesVerified": 246,
+  "svgHashesVerified": 54,
+  "coordinateHashesVerified": 54,
+  "reportedChecks": 10422,
+  "reportedMaxRayError": 1.7763568394002505e-15,
+  "medianOfProjectionMediansUs": 4.5415,
+  "minMedianUs": 1.4184999999999999,
+  "maxMedianUs": 19.201,
+  "scope": "Original user Windows laboratory JSON; SVG and coordinate hashes independently verified. Not a full renderer or xUnit run. Runtime timing varies substantially with case order; no isolated family speed claim.",
+  "originalResults": "le02-results.json"
+}

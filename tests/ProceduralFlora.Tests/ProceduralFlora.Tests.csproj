@@ -11,6 +11,9 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <ProjectReference Include="../../src/ProceduralFlora.Core/ProceduralFlora.Core.csproj" />
+    <ProjectReference Include="../../src/ProceduralFlora.Cli/ProceduralFlora.Cli.csproj" />
+    <!-- Compile the actual dispatcher-independent desktop state without loading Avalonia. -->
+    <Compile Include="../../src/ProceduralFlora.App/ViewModels/FoliageEngineControlState.cs" Link="Desktop/FoliageEngineControlState.cs" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

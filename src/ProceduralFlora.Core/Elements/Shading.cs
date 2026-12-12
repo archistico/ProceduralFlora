@@ -10,6 +10,16 @@ internal static class Shading
     /// Tone of a tube (trunk, limb): the surface normal is rebuilt from the lateral position across the tube,
     /// lit by Lambert's law and darkened by the shadows cast by the rest of the scene.
     /// </summary>
+    /// <param name="ctx">Effective view and lighting context.</param>
+    /// <param name="axis">Nonempty projected centreline samples.</param>
+    /// <param name="left">Projected left edge with one corresponding point per axis sample.</param>
+    /// <param name="radius">Corresponding radii in world units.</param>
+    /// <param name="world">Nonempty world-space centreline for shadow queries.</param>
+    /// <param name="element">Caster owner to exclude from self-shadow queries.</param>
+    /// <param name="owner">Sub-element identifier.</param>
+    /// <param name="shadowWeight">Multiplier of the cast-shadow contribution.</param>
+    /// <param name="bias">Additive darkness adjustment before clamping.</param>
+    /// <returns>Function mapping a projected point to darkness in [0,1].</returns>
     public static Func<Vec2, double> Cylinder(RenderContext ctx, IReadOnlyList<Vec2> axis, IReadOnlyList<Vec2> left,
         IReadOnlyList<double> radius, IReadOnlyList<Vec3> world, object element, int owner,
         double shadowWeight = 0.45, double bias = -0.12)
@@ -85,6 +95,9 @@ internal static class Shading
     }
 
     /// <summary>Closed polygon of a tube (left side, then right side reversed).</summary>
+    /// <param name="left">Left edge in axis traversal order.</param>
+    /// <param name="right">Right edge in the same traversal order.</param>
+    /// <returns>Implicitly closed polygon joining the two sides.</returns>
     public static Polygon TubePolygon(List<Vec2> left, List<Vec2> right)
     {
         var pts = new List<Vec2>(left);

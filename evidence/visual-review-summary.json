@@ -1,0 +1,461 @@
+{
+  "sourceReviews": {
+    "04": {
+      "archive": "le04-production-review.zip",
+      "archiveSha256": "0dbd7c8832367203a3e13dbb0c523f7337b7db5038a19dc5b6fd953f1f6d6cdd",
+      "version": {
+        "Release": "LE04",
+        "Seed": "Quercolia ventosa",
+        "ManifestSha256": "A334331B5966B38BB3CE2F48EFCD3B0E39D3578D27F2FD183DA9470F998D7E8D",
+        "CliSha256": "E561DB6DC224470B195BC8D3309DF414AC5E2E64A0D71373C54920A7FA6F5F57",
+        "CoreSha256": "FF5929D57FC20EC9578249CEDE1678107D4771DFB192B847E10FDDD9BEA2F11A"
+      },
+      "verifiedExports": 18,
+      "rows": [
+        {
+          "Mode": "Legacy",
+          "View": "Elevation",
+          "ProcessSeconds": "0,81",
+          "GenerateMs": "91",
+          "RenderMs": "624",
+          "Strokes": "867",
+          "SvgBytes": "97888",
+          "DxfBytes": "343988",
+          "SvgSha256": "AC01C934EE67EF432ED4A5D241077886F70AD3216E43C5BC01C74A55815B02C4",
+          "DxfSha256": "05077224962556D70A5DC234AD69061AC5487CC5FC3FC1A344F4F20C05A7D8CF"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Elevation",
+          "ProcessSeconds": "0,799",
+          "GenerateMs": "98",
+          "RenderMs": "621",
+          "Strokes": "845",
+          "SvgBytes": "89542",
+          "DxfBytes": "307033",
+          "SvgSha256": "844E8FE9F27AE7138A63E320A77B1BDECE7070CEA52341BC3C2CFEED060C7A11",
+          "DxfSha256": "E31D8B70091734920A2C259424391D2150ED9F13310948274AE01BB8C8911C11"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Elevation",
+          "ProcessSeconds": "8,468",
+          "GenerateMs": "131",
+          "RenderMs": "8259",
+          "Strokes": "1116",
+          "SvgBytes": "116881",
+          "DxfBytes": "404626",
+          "SvgSha256": "2D5529FAB1D4C718BC5144A366F30442B56E8AE1C87D31AB01449BAC7B30993B",
+          "DxfSha256": "C25CC2CBC454AEBD388A158428DD0256E69E75264A45DEEBC51DC1917F27EBBA"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Plan",
+          "ProcessSeconds": "0,873",
+          "GenerateMs": "93",
+          "RenderMs": "699",
+          "Strokes": "824",
+          "SvgBytes": "94476",
+          "DxfBytes": "329739",
+          "SvgSha256": "048016754F1F888C988195978BDFDF9C5B48DE870BC7C74525268D1EF3DFF50C",
+          "DxfSha256": "FDEF103B39EB271EC17B604CC29D00B0D2A5763B6A27A256235D04108C6C65F3"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Plan",
+          "ProcessSeconds": "0,798",
+          "GenerateMs": "97",
+          "RenderMs": "620",
+          "Strokes": "912",
+          "SvgBytes": "100103",
+          "DxfBytes": "345018",
+          "SvgSha256": "5F862EB1B74805FFAEF9F70D599A8DE15486D3D9CEE0032E36FF71A96F7CA53A",
+          "DxfSha256": "08DCC87AFFF618141ED26120A6D176B637EC3EA41A76558E3BF1E467BCA1B613"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Plan",
+          "ProcessSeconds": "8,621",
+          "GenerateMs": "130",
+          "RenderMs": "8417",
+          "Strokes": "985",
+          "SvgBytes": "115988",
+          "DxfBytes": "409590",
+          "SvgSha256": "88535C93EE8B63C1B29BD3DD3EE9D2E1F73FB64D119C2907E9E70CCAA4B0B56F",
+          "DxfSha256": "B203D58FF4F001E9F17214D1241B17F4E96EC4A7F7F0503A38C245E095FABBFF"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,98",
+          "GenerateMs": "91",
+          "RenderMs": "792",
+          "Strokes": "805",
+          "SvgBytes": "94964",
+          "DxfBytes": "342071",
+          "SvgSha256": "AC36D7F77F79C49CC09F4481EC82848E45FD40E9A20A612C37F9324621B60861",
+          "DxfSha256": "44D4538DF66AB165296DD1408C9220AA86889CAD8191955141EC17F0EB836D28"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,795",
+          "GenerateMs": "100",
+          "RenderMs": "619",
+          "Strokes": "788",
+          "SvgBytes": "87836",
+          "DxfBytes": "313154",
+          "SvgSha256": "E73185E2D51B8B6AC21145BAD92F7000BABA7613A7F1C2552870DE1FB2CD31E0",
+          "DxfSha256": "D27BBA929F0F48666830B769A644E81377CE80E563EDFDCD7603902186569D8F"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Axonometric",
+          "ProcessSeconds": "8,595",
+          "GenerateMs": "133",
+          "RenderMs": "8391",
+          "Strokes": "981",
+          "SvgBytes": "108354",
+          "DxfBytes": "387429",
+          "SvgSha256": "9C12F2047E5E1B04CD455AC2C2C36EE96B34A22D91FA6F89DA2BD3DFB8AF83CD",
+          "DxfSha256": "04ABFB662389E0446C49204CA1CF6AE7DDA4030F74BFFA6FC927844270C194D0"
+        }
+      ]
+    },
+    "05": {
+      "archive": "le05-production-review.zip",
+      "archiveSha256": "2612ef6c9667f425bdd0066af555173eb4c763b7d2c2541eeb3c36d178b4d5d5",
+      "version": {
+        "Release": "LE05",
+        "Seed": "Quercolia ventosa",
+        "ManifestSha256": "BD23CA2CF340D19ACB66808A1C1E04C58D6933DB20669CB5269383C3A1863F8F",
+        "CliSha256": "941C45E1EC7DE0D5BE4EF72779039A3573CFDE06D45E1F2736200B6AA55F6807",
+        "CoreSha256": "4AA3BF8C968E0671376F7D6A84FE76E80F762E8A63B1E464BDCC5BDAF27992E0"
+      },
+      "verifiedExports": 18,
+      "rows": [
+        {
+          "Mode": "Legacy",
+          "View": "Elevation",
+          "ProcessSeconds": "0,783",
+          "GenerateMs": "92",
+          "RenderMs": "610",
+          "Strokes": "867",
+          "SvgBytes": "97888",
+          "DxfBytes": "343988",
+          "SvgSha256": "AC01C934EE67EF432ED4A5D241077886F70AD3216E43C5BC01C74A55815B02C4",
+          "DxfSha256": "05077224962556D70A5DC234AD69061AC5487CC5FC3FC1A344F4F20C05A7D8CF"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Elevation",
+          "ProcessSeconds": "0,902",
+          "GenerateMs": "98",
+          "RenderMs": "723",
+          "Strokes": "852",
+          "SvgBytes": "96055",
+          "DxfBytes": "338708",
+          "SvgSha256": "A3E8A912893B8977E5B466A7729875748FFF1302C46CFB9DE9BA521F68F58024",
+          "DxfSha256": "C5C737EF2B7C31CAEB0E7A56234F0F90155E39A7935A73D3B892E7708F3CC1B7"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Elevation",
+          "ProcessSeconds": "8,362",
+          "GenerateMs": "129",
+          "RenderMs": "8151",
+          "Strokes": "1116",
+          "SvgBytes": "116881",
+          "DxfBytes": "404626",
+          "SvgSha256": "2D5529FAB1D4C718BC5144A366F30442B56E8AE1C87D31AB01449BAC7B30993B",
+          "DxfSha256": "C25CC2CBC454AEBD388A158428DD0256E69E75264A45DEEBC51DC1917F27EBBA"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Plan",
+          "ProcessSeconds": "0,88",
+          "GenerateMs": "94",
+          "RenderMs": "700",
+          "Strokes": "824",
+          "SvgBytes": "94476",
+          "DxfBytes": "329739",
+          "SvgSha256": "048016754F1F888C988195978BDFDF9C5B48DE870BC7C74525268D1EF3DFF50C",
+          "DxfSha256": "FDEF103B39EB271EC17B604CC29D00B0D2A5763B6A27A256235D04108C6C65F3"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Plan",
+          "ProcessSeconds": "0,655",
+          "GenerateMs": "97",
+          "RenderMs": "479",
+          "Strokes": "881",
+          "SvgBytes": "100637",
+          "DxfBytes": "352475",
+          "SvgSha256": "47AB094184DD5C8893F3A65DD6F3579E1060DE24E90BDD2331731E573DF4983E",
+          "DxfSha256": "E9A6127C824A783B5B0B8096C8C920382A6207C2AB605CD1C5A1810FBA4A4568"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Plan",
+          "ProcessSeconds": "8,477",
+          "GenerateMs": "132",
+          "RenderMs": "8273",
+          "Strokes": "985",
+          "SvgBytes": "115988",
+          "DxfBytes": "409590",
+          "SvgSha256": "88535C93EE8B63C1B29BD3DD3EE9D2E1F73FB64D119C2907E9E70CCAA4B0B56F",
+          "DxfSha256": "B203D58FF4F001E9F17214D1241B17F4E96EC4A7F7F0503A38C245E095FABBFF"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,792",
+          "GenerateMs": "98",
+          "RenderMs": "613",
+          "Strokes": "805",
+          "SvgBytes": "94964",
+          "DxfBytes": "342071",
+          "SvgSha256": "AC36D7F77F79C49CC09F4481EC82848E45FD40E9A20A612C37F9324621B60861",
+          "DxfSha256": "44D4538DF66AB165296DD1408C9220AA86889CAD8191955141EC17F0EB836D28"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,861",
+          "GenerateMs": "106",
+          "RenderMs": "681",
+          "Strokes": "835",
+          "SvgBytes": "95267",
+          "DxfBytes": "344485",
+          "SvgSha256": "A8A85FFE9C1E0253DDE4A9FEB6B8F577A00A33B40D44849A70E363AF7A854B0F",
+          "DxfSha256": "3A3F5D43A76F58BC69C34DCEF464CA45C6D152C7EBBC6AC434212C594AAB5684"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Axonometric",
+          "ProcessSeconds": "8,585",
+          "GenerateMs": "134",
+          "RenderMs": "8374",
+          "Strokes": "981",
+          "SvgBytes": "108354",
+          "DxfBytes": "387429",
+          "SvgSha256": "9C12F2047E5E1B04CD455AC2C2C36EE96B34A22D91FA6F89DA2BD3DFB8AF83CD",
+          "DxfSha256": "04ABFB662389E0446C49204CA1CF6AE7DDA4030F74BFFA6FC927844270C194D0"
+        }
+      ]
+    },
+    "06": {
+      "archive": "le06-production-review.zip",
+      "archiveSha256": "25dcf92ac5e0f164963606de565dee8d8327c43d68da2aca0d09f7455ab78abc",
+      "version": {
+        "Release": "LE06",
+        "Seed": "Quercolia ventosa",
+        "ManifestSha256": "D7A0FD2518D10CD6A05F9C4DFE963BF064425EFE6D739AA8A0BAEAC7213FC4CF",
+        "CliSha256": "683BB3DCC096F1684A927C1687067D45034FA413073BF65A2015CFA379AC16DC",
+        "CoreSha256": "F54EAF82971A3E2345ED92908B49372BCB711CD47AF552337BC468A440B67E63"
+      },
+      "verifiedExports": 18,
+      "rows": [
+        {
+          "Mode": "Legacy",
+          "View": "Elevation",
+          "ProcessSeconds": "0,8",
+          "GenerateMs": "92",
+          "RenderMs": "625",
+          "Strokes": "867",
+          "SvgBytes": "97888",
+          "DxfBytes": "343988",
+          "SvgSha256": "AC01C934EE67EF432ED4A5D241077886F70AD3216E43C5BC01C74A55815B02C4",
+          "DxfSha256": "05077224962556D70A5DC234AD69061AC5487CC5FC3FC1A344F4F20C05A7D8CF"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Elevation",
+          "ProcessSeconds": "0,906",
+          "GenerateMs": "100",
+          "RenderMs": "724",
+          "Strokes": "924",
+          "SvgBytes": "95937",
+          "DxfBytes": "325100",
+          "SvgSha256": "91A773226CCAF531EED4015FAC6F9282E3F9EE704E542797DE7C038702434DDC",
+          "DxfSha256": "1C0A049F2D6D76F5FA3EAB08B853B5222F5645DD07ED5C3B3905ED4031AB56DE"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Elevation",
+          "ProcessSeconds": "8,535",
+          "GenerateMs": "130",
+          "RenderMs": "8326",
+          "Strokes": "1116",
+          "SvgBytes": "116881",
+          "DxfBytes": "404626",
+          "SvgSha256": "2D5529FAB1D4C718BC5144A366F30442B56E8AE1C87D31AB01449BAC7B30993B",
+          "DxfSha256": "C25CC2CBC454AEBD388A158428DD0256E69E75264A45DEEBC51DC1917F27EBBA"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Plan",
+          "ProcessSeconds": "0,87",
+          "GenerateMs": "93",
+          "RenderMs": "689",
+          "Strokes": "824",
+          "SvgBytes": "94476",
+          "DxfBytes": "329739",
+          "SvgSha256": "048016754F1F888C988195978BDFDF9C5B48DE870BC7C74525268D1EF3DFF50C",
+          "DxfSha256": "FDEF103B39EB271EC17B604CC29D00B0D2A5763B6A27A256235D04108C6C65F3"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Plan",
+          "ProcessSeconds": "0,808",
+          "GenerateMs": "105",
+          "RenderMs": "614",
+          "Strokes": "997",
+          "SvgBytes": "104965",
+          "DxfBytes": "354716",
+          "SvgSha256": "44A89546EC5C399F7337D3EF872C46FA691AD45A147194B733B8F7A407198CFA",
+          "DxfSha256": "0566E8DA9CB637E2B9F8BEA2787F08A749F2D2ADAF58C85245473E13684A56E0"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Plan",
+          "ProcessSeconds": "8,606",
+          "GenerateMs": "145",
+          "RenderMs": "8386",
+          "Strokes": "985",
+          "SvgBytes": "115988",
+          "DxfBytes": "409590",
+          "SvgSha256": "88535C93EE8B63C1B29BD3DD3EE9D2E1F73FB64D119C2907E9E70CCAA4B0B56F",
+          "DxfSha256": "B203D58FF4F001E9F17214D1241B17F4E96EC4A7F7F0503A38C245E095FABBFF"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,796",
+          "GenerateMs": "96",
+          "RenderMs": "611",
+          "Strokes": "805",
+          "SvgBytes": "94964",
+          "DxfBytes": "342071",
+          "SvgSha256": "AC36D7F77F79C49CC09F4481EC82848E45FD40E9A20A612C37F9324621B60861",
+          "DxfSha256": "44D4538DF66AB165296DD1408C9220AA86889CAD8191955141EC17F0EB836D28"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,778",
+          "GenerateMs": "130",
+          "RenderMs": "562",
+          "Strokes": "967",
+          "SvgBytes": "98134",
+          "DxfBytes": "336422",
+          "SvgSha256": "798F9563726608972239EBECEED88E5A56A2835435BE7614249D102581DE3797",
+          "DxfSha256": "E3B42BF0110E7EE345F9164FC7F7B3651D245E0E60B1604D92AC0E25D7C3C146"
+        },
+        {
+          "Mode": "Catalog",
+          "View": "Axonometric",
+          "ProcessSeconds": "8,502",
+          "GenerateMs": "134",
+          "RenderMs": "8296",
+          "Strokes": "981",
+          "SvgBytes": "108354",
+          "DxfBytes": "387429",
+          "SvgSha256": "9C12F2047E5E1B04CD455AC2C2C36EE96B34A22D91FA6F89DA2BD3DFB8AF83CD",
+          "DxfSha256": "04ABFB662389E0446C49204CA1CF6AE7DDA4030F74BFFA6FC927844270C194D0"
+        }
+      ]
+    },
+    "09": {
+      "archive": "le09-production-review.zip",
+      "archiveSha256": "8edebe86d1d2dfea8bd46f3627240ea514099e547760cc19ae3035af3ebe4932",
+      "version": {
+        "Release": "LE09",
+        "Seed": "Quercolia ventosa",
+        "ManifestSha256": "4DA3C27332F6916BC7937A456E11991B29F637DB5186B332F300FA0849A5F468",
+        "CliSha256": "DEB4EAC3AB8A6FC7C12A1A8FC817D1592BDE49A1ED70B619DE49C99D1C3E9CDA",
+        "CoreSha256": "E1D53EBF7CE7DADDD9C33355B2D6F7B09928095654E6ECE16E335BDE72FFDB13"
+      },
+      "verifiedExports": 12,
+      "rows": [
+        {
+          "Mode": "Legacy",
+          "View": "Elevation",
+          "ProcessSeconds": "0,833",
+          "GenerateMs": "99",
+          "RenderMs": "625",
+          "Strokes": "867",
+          "SvgBytes": "97888",
+          "DxfBytes": "343988",
+          "SvgSha256": "AC01C934EE67EF432ED4A5D241077886F70AD3216E43C5BC01C74A55815B02C4",
+          "DxfSha256": "05077224962556D70A5DC234AD69061AC5487CC5FC3FC1A344F4F20C05A7D8CF"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Elevation",
+          "ProcessSeconds": "0,927",
+          "GenerateMs": "97",
+          "RenderMs": "750",
+          "Strokes": "926",
+          "SvgBytes": "96158",
+          "DxfBytes": "325618",
+          "SvgSha256": "2E8E09D7E3E702452EC30F26031BC699927CFB362EFDD996E40910EF7A0B1D2C",
+          "DxfSha256": "AD120589FD7BEB42313E0C0FEE6D16F2EFB9FD4E9402F3BF538CDDE0E6E0C7A5"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Plan",
+          "ProcessSeconds": "0,885",
+          "GenerateMs": "91",
+          "RenderMs": "706",
+          "Strokes": "824",
+          "SvgBytes": "94476",
+          "DxfBytes": "329739",
+          "SvgSha256": "048016754F1F888C988195978BDFDF9C5B48DE870BC7C74525268D1EF3DFF50C",
+          "DxfSha256": "FDEF103B39EB271EC17B604CC29D00B0D2A5763B6A27A256235D04108C6C65F3"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Plan",
+          "ProcessSeconds": "0,821",
+          "GenerateMs": "99",
+          "RenderMs": "631",
+          "Strokes": "985",
+          "SvgBytes": "103481",
+          "DxfBytes": "349093",
+          "SvgSha256": "8CE4DC4B6F556DDEFFBECFACA40F93C6A2C4D361150359A5A4A14002C5C5333C",
+          "DxfSha256": "3739CBB3BDB0B714ABEDFA4EF287BFD2E6F728A3C3BCCED4D0568C7E9994CD55"
+        },
+        {
+          "Mode": "Legacy",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,788",
+          "GenerateMs": "89",
+          "RenderMs": "614",
+          "Strokes": "805",
+          "SvgBytes": "94964",
+          "DxfBytes": "342071",
+          "SvgSha256": "AC36D7F77F79C49CC09F4481EC82848E45FD40E9A20A612C37F9324621B60861",
+          "DxfSha256": "44D4538DF66AB165296DD1408C9220AA86889CAD8191955141EC17F0EB836D28"
+        },
+        {
+          "Mode": "LegacyEnhanced",
+          "View": "Axonometric",
+          "ProcessSeconds": "0,902",
+          "GenerateMs": "96",
+          "RenderMs": "730",
+          "Strokes": "946",
+          "SvgBytes": "96606",
+          "DxfBytes": "330682",
+          "SvgSha256": "1E968F616877B9C41D797D66C94DC4246992F8CB697F1C3AE849057FFE8F622A",
+          "DxfSha256": "DD731A3CAA49B8F481989BD45471B322436DD3785B6A9BDB9C815A4425B25670"
+        }
+      ]
+    }
+  },
+  "classicParityAcrossFourReviews": {
+    "filesPerRelease": 6,
+    "allIdentical": true
+  },
+  "limitations": "Single seed Round, azimuth 31, ArchitecturalEngraving, auto-fit; fresh-process CLI, not repeated benchmark. No LE10 original plates supplied. User rejects current aesthetic."
+}

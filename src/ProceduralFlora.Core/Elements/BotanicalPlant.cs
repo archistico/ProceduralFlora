@@ -10,20 +10,22 @@ namespace ProceduralFlora.Elements;
 /// </summary>
 /// <remarks>Orthographic visibility is approximate (one depth per organ), as for other generators.
 /// The organs retain closed visible outlines in every outline mode; seasons do not change these
-/// stylized specimens. Growth uses the scene renderer's uniform scaling, not organ development.</remarks>
+/// stylized specimens. R31 optionally staggers blade emergence in ferns and agaves, and uses spiral
+/// leaf placement and disk detail in flowering herbs. Other growth remains uniform.</remarks>
 public sealed class BotanicalPlant : SceneElement
 {
     /// <summary>Local planar organ boundary and its interior vein polylines.</summary>
-    private sealed record Blade(Vec3[] Ring, Vec3[][] Details);
+    private sealed record Blade(Vec3[] Ring, Vec3[][] Details, double Birth);
     /// <summary>Local stalk segment and nominal shadow radius.</summary>
     private sealed record Stalk(Vec3 A, Vec3 B, double Radius);
     /// <summary>Local oriented rounded body, dimensions and surface detail policy.</summary>
     private sealed record Body(Vec3 Center, Vec3 Axis, Vec3 Across, Vec3 Side,
-        double HalfLength, double Width, double Thickness, int Ribs, bool Spines);
+        double HalfLength, double Width, double Thickness, int Ribs, bool Spines, bool PhyllotacticDisk);
     private readonly List<Blade> _blades = [];
     private readonly List<Stalk> _stalks = [];
     private readonly List<Body> _bodies = [];
     private readonly string _category;
+    private readonly bool _organExperiment, _development, _groundRosette;
     private double _height;
     private double _radius;
 
@@ -37,6 +39,9 @@ public sealed class BotanicalPlant : SceneElement
         if (type is not (ElementType.Fern or ElementType.FloweringHerb or ElementType.Agave or ElementType.Cactus))
             throw new ArgumentOutOfRangeException(nameof(type));
         _category = FloraFactory.Describe(type);
+        _organExperiment = settings.DevelopingOrgans && type != ElementType.Cactus;
+        _development = _organExperiment && (type is ElementType.Fern or ElementType.Agave);
+        _groundRosette = type == ElementType.Agave;
         var r = rng.Fork("organs");
         var choices = FloraFactory.VariantsOf(type);
         Variant form = settings.Variant == Variant.Auto || !choices.Contains(settings.Variant)
@@ -60,6 +65,36 @@ public sealed class BotanicalPlant : SceneElement
     public override double Height => _height;
     /// <inheritdoc/>
     public override double FootprintRadius => _radius;
+
+    /// <inheritdoc/>
+    public override bool SupportsGrowth => _development;
+
+    /// <summary>Returns the effective local age of a blade, preserving mature and legacy geometry.</summary>
+    /// <param name="blade">Adult blade and emergence time.</param>
+    /// <param name="growth">Normalized global growth.</param>
+    /// <returns>Local maturity from zero to one.</returns>
+    private double BladeMaturity(Blade blade, double growth) => !_development || growth >= .999
+        ? 1 : OrganDevelopment.Maturity(Math.Clamp(growth, .02, 1), blade.Birth);
+
+    /// <summary>Transforms adult blade coordinates into the same staged geometry for drawing and ground shadows.</summary>
+    /// <param name="blade">Adult blade containing the attachment and tip.</param>
+    /// <param name="p">Adult local vertex or vein point.</param>
+    /// <param name="growth">Normalized global growth.</param>
+    /// <param name="maturity">Local blade maturity.</param>
+    /// <returns>World point with the original element transform applied.</returns>
+    private Vec3 BladeWorld(Blade blade, Vec3 p, double growth, double maturity)
+    {
+        if (!_development || growth >= .999) return ToWorld(p);
+        var q = OrganDevelopment.BladePoint(p, blade.Ring[0], blade.Ring[blade.Ring.Length / 2], growth, maturity);
+        if (_groundRosette && q.Y < 0) q = new Vec3(q.X, 0, q.Z);
+        return ToWorld(q);
+    }
+
+    /// <summary>Scales a supporting stalk point only when the local development model owns growth.</summary>
+    /// <param name="p">Adult local stalk point.</param>
+    /// <param name="growth">Normalized global growth.</param>
+    /// <returns>World point at the requested growth stage.</returns>
+    private Vec3 StalkWorld(Vec3 p, double growth) => ToWorld(_development ? OrganDevelopment.ScalePlant(p, growth) : p);
 
     /// <summary>Accumulates local geometry bounds, excluding decorative spines.</summary>
     /// <param name="points">Local organ vertices, in world units.</param>
@@ -86,7 +121,8 @@ public sealed class BotanicalPlant : SceneElement
     /// <param name="power">Width-envelope exponent; larger values narrow the ends.</param>
     /// <param name="veins">Number of paired interior vein marks; zero keeps only the midrib.</param>
     /// <param name="grounded">Clamp sampled vertices and veins to the local ground plane for basal rosette leaves.</param>
-    private void AddBlade(Vec3 start, Vec3 end, Vec3 across, double width, double bend, double power, int veins, bool grounded = false)
+    /// <param name="birth">Normalized blade emergence time for the optional development model.</param>
+    private void AddBlade(Vec3 start, Vec3 end, Vec3 across, double width, double bend, double power, int veins, bool grounded = false, double birth = 0)
     {
         var axis = (end - start).Normalized();
         if (axis.Length < 1e-8 || width <= 0) return;
@@ -113,9 +149,9 @@ public sealed class BotanicalPlant : SceneElement
         if (grounded)
         {
             static Vec3 AboveGround(Vec3 p) => p.Y < 0 ? new Vec3(p.X, 0, p.Z) : p;
-            _blades.Add(new Blade(ring.Select(AboveGround).ToArray(), details.Select(line => line.Select(AboveGround).ToArray()).ToArray()));
+            _blades.Add(new Blade(ring.Select(AboveGround).ToArray(), details.Select(line => line.Select(AboveGround).ToArray()).ToArray(), birth));
         }
-        else _blades.Add(new Blade(ring.ToArray(), details.ToArray()));
+        else _blades.Add(new Blade(ring.ToArray(), details.ToArray(), birth));
     }
 
     /// <summary>Registers a slender stalk centreline with a radius for its ground shadow.</summary>
@@ -139,12 +175,20 @@ public sealed class BotanicalPlant : SceneElement
         {
             WorkCancellation.Check();
             var f = r.Fork(i);
-            double a = phase + Math.Tau * i / count + f.Range(-.3, .3) * s.Irregularity;
+            double a = phase + (_organExperiment ? i * OrganDevelopment.GoldenAngle : Math.Tau * i / count) + f.Range(-.3, .3) * s.Irregularity;
             var d = Radial(a); var side = Radial(a + Math.PI / 2);
             double length = size * f.Range(.65, 1.15), reach = length * s.WidthK * (form == Variant.Upright ? .48 : .95);
             double rise = length * (form == Variant.Upright ? .94 : .8);
             Vec3 P(double t) => d * (reach * t * t) + Vec3.UnitY * (rise * (form == Variant.Upright ? t : Math.Sin(t * 2.08)));
             const int segments = 12;
+            // In the experimental model attach to the actual sampled rachis, not the ideal curve between samples.
+            Vec3 Attachment(double t)
+            {
+                if (!_organExperiment) return P(t);
+                double position = Math.Clamp(t, 0, 1) * segments;
+                int k = Math.Min(segments - 1, (int)position);
+                return Vec3.Lerp(P(k / (double)segments), P((k + 1d) / segments), position - k);
+            }
             for (int k = 1; k <= segments; k++)
                 AddStalk(P((k - 1d) / segments), P((double)k / segments), length * .009);
             int pairs = Math.Clamp((int)Math.Round(f.Range(9, 14) * s.FoliageK), 5, 20);
@@ -155,12 +199,12 @@ public sealed class BotanicalPlant : SceneElement
                 var tangent = (P(Math.Min(1, t + .02)) - P(t)).Normalized();
                 for (int sign = -1; sign <= 1; sign += 2)
                 {
-                    var basePt = P(t + (sign > 0 ? .012 : 0));
+                    var basePt = Attachment(t + (sign > 0 ? .012 : 0));
                     var tip = basePt + side * (span * sign * f.Range(.88, 1.12)) + tangent * (span * .52);
-                    AddBlade(basePt, tip, tangent + Vec3.UnitY * f.Range(-.4, .4), span * .17, span * .09 * sign, .9, 1);
+                    AddBlade(basePt, tip, tangent + Vec3.UnitY * f.Range(-.4, .4), span * .17, span * .09 * sign, .9, 1, birth: .04 + .54 * t + .13 * i / count);
                 }
             }
-            AddBlade(P(.92), P(1), side, length * .025, 0, .8, 0);
+            AddBlade(Attachment(.92), P(1), side, length * .025, 0, .8, 0, birth: .65 + .13 * i / count);
         }
     }
 
@@ -185,9 +229,11 @@ public sealed class BotanicalPlant : SceneElement
             for (int k = 0; k < leaves; k++)
             {
                 double t = .17 + .53 * k / leaves;
-                var leafDir = (d * .55 + side * (k % 2 == 0 ? 1 : -1) + Vec3.UnitY * .48).Normalized();
+                var leafDir = _organExperiment
+                    ? (Radial(a + k * OrganDevelopment.GoldenAngle) + Vec3.UnitY * .48).Normalized()
+                    : (d * .55 + side * (k % 2 == 0 ? 1 : -1) + Vec3.UnitY * .48).Normalized();
                 double len = h * .23 * s.LeafSizeScale * (1 - .5 * t);
-                AddBlade(P(t), P(t) + leafDir * len, Vec3.UnitY + d, len * .24, len * .09, .85, 3);
+                AddBlade(P(t), P(t) + leafDir * len, (_organExperiment ? Vec3.UnitY.Cross(leafDir) + Vec3.UnitY * .25 : Vec3.UnitY + d), len * .24, len * .09, .85, 3);
             }
             var center = P(1);
             var normal = (Vec3.UnitY + d * f.Range(.45, 1.05)).Normalized();
@@ -223,7 +269,7 @@ public sealed class BotanicalPlant : SceneElement
             AddBlade(center + d * radius * .10, center + d * radius * r.Range(.86, 1.1) + normal * radius * r.Range(.07, .25),
                 tangent, radius * (count <= 5 ? .32 : .19), radius * r.Range(-.05, .05), .48, 0);
         }
-        AddBody(center - normal * radius * .065, center + normal * radius * .19, u, radius * .24, radius * .24, 0, false);
+        AddBody(center - normal * radius * .065, center + normal * radius * .19, u, radius * .24, radius * .24, 0, false, phyllotacticDisk: _organExperiment);
     }
 
     /// <summary>Builds two whorls of tapered succulent leaves around a common ground rosette.</summary>
@@ -248,7 +294,7 @@ public sealed class BotanicalPlant : SceneElement
             var tip = oldBase + d * (length * Math.Cos(lift) * s.WidthK) + Vec3.UnitY * (length * Math.Sin(lift));
             // A tilted blade plane makes both the rosette and its individual leaves readable from above.
             AddBlade(Vec3.Zero, tip, side + Vec3.UnitY * f.Range(-.25, .25),
-                length * .12 * s.LeafSizeScale, length * f.Range(-.09, .09) * s.Irregularity, .8, 0, grounded: true);
+                length * .12 * s.LeafSizeScale, length * f.Range(-.09, .09) * s.Irregularity, .8, 0, grounded: true, birth: .65 * i / Math.Max(1, count - 1));
         }
     }
 
@@ -302,13 +348,14 @@ public sealed class BotanicalPlant : SceneElement
     /// <param name="thickness">Second transverse semi-axis in world units.</param>
     /// <param name="ribs">Number of meridian rib marks; zero for smooth pads or disks.</param>
     /// <param name="spines">Whether to draw visible areoles and spines.</param>
-    private void AddBody(Vec3 a, Vec3 b, Vec3 across, double width, double thickness, int ribs, bool spines)
+    /// <param name="phyllotacticDisk">Use the optional Vogel arrangement for visible flower disk detail.</param>
+    private void AddBody(Vec3 a, Vec3 b, Vec3 across, double width, double thickness, int ribs, bool spines, bool phyllotacticDisk = false)
     {
         var axis = (b - a).Normalized();
         var u = (across - axis * across.Dot(axis)).Normalized();
         if (u.Length < 1e-8) u = axis.Cross(Math.Abs(axis.Y) < .9 ? Vec3.UnitY : new Vec3(1, 0, 0)).Normalized();
         _bodies.Add(new Body((a + b) * .5, axis, u, axis.Cross(u).Normalized(), (b - a).Length * .5,
-            width, thickness, ribs, spines));
+            width, thickness, ribs, spines, phyllotacticDisk));
     }
 
     /// <summary>Evaluates a body surface and outward normal from spherical parameters.</summary>
@@ -346,7 +393,7 @@ public sealed class BotanicalPlant : SceneElement
         foreach (var stem in _stalks)
         {
             WorkCancellation.Check();
-            var a = ToWorld(stem.A); var b = ToWorld(stem.B);
+            var a = StalkWorld(stem.A, ctx.Options.Growth); var b = StalkWorld(stem.B, ctx.Options.Growth);
             var p = ctx.Project(a); var q = ctx.Project(b);
             var dir = (q - p).Normalized();
             if (dir.Length < 1e-8) continue;
@@ -360,7 +407,9 @@ public sealed class BotanicalPlant : SceneElement
         foreach (var b in _blades)
         {
             WorkCancellation.Check();
-            var world = b.Ring.Select(ToWorld).ToArray();
+            double maturity = BladeMaturity(b, ctx.Options.Growth);
+            if (maturity <= 0) continue;
+            var world = b.Ring.Select(p => BladeWorld(b, p, ctx.Options.Growth, maturity)).ToArray();
             var ring = world.Select(ctx.Project).ToList();
             var item = new DepthItem(world.Average(ctx.Depth));
             var polygon = new Polygon(ring);
@@ -377,7 +426,7 @@ public sealed class BotanicalPlant : SceneElement
                 }
                 if (ctx.Options.TextureDensity > 0)
                     foreach (var line in b.Details)
-                        item.AddRange(Clip.Inside(line.Select(p => ctx.Project(ToWorld(p))).ToList(), polygon), StrokeKind.Detail);
+                        item.AddRange(Clip.Inside(line.Select(p => ctx.Project(BladeWorld(b, p, ctx.Options.Growth, maturity))).ToList(), polygon), StrokeKind.Detail);
             }
             else
             {
@@ -412,7 +461,9 @@ public sealed class BotanicalPlant : SceneElement
                 double radius = Math.Max(1e-8, hull.Max(p => Math.Abs((p - c).Dot(ctx.TowardLight))));
                 Shading.Hatch(ctx, item, polygon, p => Math.Clamp(.42 - .45 * (p - c).Dot(ctx.TowardLight) / radius, 0, 1), spacingFactor: 1.25);
             }
-            if (ctx.Options.TextureDensity > 0)
+            if (ctx.Options.TextureDensity > 0 && b.PhyllotacticDisk)
+                EmitDiskDetail(ctx, item, polygon, b);
+            else if (ctx.Options.TextureDensity > 0)
             {
                 for (int j = 0; j < b.Ribs; j++)
                 {
@@ -446,19 +497,56 @@ public sealed class BotanicalPlant : SceneElement
         }
     }
 
+    /// <summary>Projects Vogel samples on the existing rounded receptacle, emitting only visible, clipped vector marks.</summary>
+    /// <param name="ctx">Camera and texture density.</param>
+    /// <param name="item">Owner of the receptacle's projected strokes.</param>
+    /// <param name="polygon">Projected body outline.</param>
+    /// <param name="body">Adult flower receptacle.</param>
+    private void EmitDiskDetail(RenderContext ctx, DepthItem item, Polygon polygon, Body body)
+    {
+        int count = Math.Clamp((int)Math.Round(48 * ctx.Options.TextureDensity), 1, 96);
+        double len = body.Width * .095;
+        for (int i = 0; i < count; i++)
+        {
+            var v = OrganDevelopment.Vogel(i, count);
+            var sample = Surface(body, Math.Acos(.88 * v.Length), Math.Atan2(v.Y, v.X));
+            // Avoid the singular normal exactly at the pole in the rounded-body formula.
+            if (i == 0) sample = (body.Center + body.Axis * body.HalfLength, body.Axis);
+            if (sample.Normal.RotateY(Yaw).Dot(ctx.Camera.Toward) <= .12) continue;
+            var p = ctx.Project(ToWorld(sample.Point));
+            item.AddRange(Clip.Inside([p - new Vec2(len, 0), p + new Vec2(len, 0)], polygon), StrokeKind.Detail);
+        }
+    }
+
     /// <inheritdoc/>
-    public override void EmitShadows(Vec3 light, List<Polygon> ground)
+    public override void EmitShadows(Vec3 light, List<Polygon> ground) => EmitStageShadows(light, ground, 1);
+
+    /// <inheritdoc/>
+    public override void EmitShadows(Vec3 light, List<Polygon> ground, RenderOptions options)
+    {
+        if (_development) EmitStageShadows(light, ground, options.Growth);
+        else base.EmitShadows(light, ground, options);
+    }
+
+    /// <summary>Emits ground shadows using the same staged organ geometry as the visible drawing.</summary>
+    /// <param name="light">Light travel direction.</param>
+    /// <param name="ground">Destination ground plane polygons.</param>
+    /// <param name="growth">Normalized global growth.</param>
+    private void EmitStageShadows(Vec3 light, List<Polygon> ground, double growth)
     {
         foreach (var stem in _stalks)
         {
             WorkCancellation.Check();
-            var p = SegmentShadow(ToWorld(stem.A), ToWorld(stem.B), stem.Radius, stem.Radius, light);
+            double radius = _development && growth < .999 ? stem.Radius * Math.Pow(Math.Clamp(growth, .02, 1), .85) : stem.Radius;
+            var p = SegmentShadow(StalkWorld(stem.A, growth), StalkWorld(stem.B, growth), radius, radius, light);
             if (p is not null) ground.Add(p);
         }
         foreach (var b in _blades)
         {
             WorkCancellation.Check();
-            var p = new Polygon(b.Ring.Select(q => ToGround(ToWorld(q), light)));
+            double maturity = BladeMaturity(b, growth);
+            if (maturity <= 0) continue;
+            var p = new Polygon(b.Ring.Select(q => ToGround(BladeWorld(b, q, growth, maturity), light)));
             if (Math.Abs(p.SignedArea()) > 1e-8) ground.Add(p);
         }
         foreach (var b in _bodies)

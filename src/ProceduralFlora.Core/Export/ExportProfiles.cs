@@ -79,6 +79,7 @@ public static class ExportProfiles
         var options = source.Options;
         DrawingStyles.Validate(options.DrawingStyle);
         if (!Enum.IsDefined(options.PlanStyle)) throw new ArgumentOutOfRangeException(nameof(source));
+        DetailLevels.Validate(options.DetailLevel);
         var view = source.View;
         var svg = new SvgOptions();
         bool title = true;

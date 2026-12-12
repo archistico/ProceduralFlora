@@ -140,6 +140,10 @@ public sealed record RenderOptions
     public DrawingStyle DrawingStyle { get; init; } = DrawingStyle.BotanicalDetailed;
     /// <summary>Independent graphic convention for plan views; ignored in other projections.</summary>
     public PlanStyle PlanStyle { get; init; } = PlanStyle.Inherit;
+    /// <summary>Manual vector detail level; Illustrative preserves the full drawing-style output.</summary>
+    public DetailLevel DetailLevel { get; init; } = DetailLevel.Illustrative;
+    /// <summary>Experimental local camera-depth clipping of vector linework; inactive with effective solid fills or independent plan symbols.</summary>
+    public bool LocalSurfaceDepth { get; init; }
     /// <summary>Arrangement of the elevation and plan when rendering a sheet.</summary>
     public SheetLayout Layout { get; init; } = SheetLayout.SideBySide;
     /// <summary>Direction the light travels (from the sun towards the ground). Used as is in <see cref="LightMode.Sun"/>.</summary>
@@ -208,6 +212,8 @@ public sealed class RenderContext
 
     /// <summary>Scene-wide shadow occluders; null when shading is disabled.</summary>
     public ShadowCasters? Casters { get; init; }
+    /// <summary>Optional per-render diagnostic observer; absent for normal drawing.</summary>
+    internal DiagnosticCapture? Diagnostics { get; init; }
 
     /// <summary>
     /// Light of the drafting convention for a camera: from the upper left of the drawing, 45° towards the viewer.

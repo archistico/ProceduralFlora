@@ -139,6 +139,11 @@
             </Grid>
             <Slider Minimum="0" Maximum="1" Value="{Binding MassSize, Mode=TwoWay}" IsVisible="{Binding ShowLegacyForm}"
                     ToolTip.Tip="Size of the foliage masses: few big masses or many small ones" />
+            <StackPanel IsVisible="{Binding ShowMassEngineControl}" Spacing="6">
+              <TextBlock Classes="label" Text="Foliage mass engine" />
+              <ComboBox ItemsSource="{Binding MassEngineNames}" SelectedIndex="{Binding MassEngineIndex, Mode=TwoWay}"
+                        ToolTip.Tip="Enhanced affects broadleaf trees, including the broadleaf tree in a composition; other species remain classic" />
+            </StackPanel>
           </StackPanel>
           <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowIrregularityControl}">
             <TextBlock Classes="label" Text="Irregularity" />
@@ -152,6 +157,15 @@
           </Grid>
           <Slider Minimum="0" Maximum="1" Value="{Binding BranchDensity, Mode=TwoWay}" IsVisible="{Binding ShowBranchControl}"
                   ToolTip.Tip="Number of branches (conifers: tiers, palms: fronds)" />
+          <CheckBox Content="Developing organs (experimental)" IsChecked="{Binding DevelopingOrgans, Mode=TwoWay}"
+                    IsVisible="{Binding ShowDevelopingOrgansControl}" ToolTip.Tip="Staggered fern/agave leaf growth, spiral fern/herb organs and flower disk detail" />
+          <TextBlock Classes="label" Text="Branch architecture" IsVisible="{Binding ShowArchitectureControl}" />
+          <ComboBox ItemsSource="{Binding ArchitectureNames}" SelectedIndex="{Binding ArchitectureIndex, Mode=TwoWay}"
+                    IsVisible="{Binding ShowArchitectureControl}" ToolTip.Tip="Experimental broadleaf adult skeleton; other families ignore this setting" />
+          <CheckBox Content="Harmonic branches (experimental)" IsChecked="{Binding HarmonicBranches, Mode=TwoWay}"
+                    IsVisible="{Binding ShowHarmonicBranchesControl}" ToolTip.Tip="Regenerate woody axes with bounded 3D curvature, angular deviation and harmonic oscillation" />
+          <CheckBox Content="Smooth branch junctions (experimental)" IsChecked="{Binding SmoothJunctions, Mode=TwoWay}"
+                    IsVisible="{Binding ShowHarmonicBranchesControl}" ToolTip.Tip="Retain actual attachment points and flare child branch bases locally" />
           <Grid ColumnDefinitions="*,Auto">
             <TextBlock Classes="label" Text="Height" />
             <TextBlock Grid.Column="1" Classes="value" Text="{Binding HeightScale, StringFormat={}{0:0.00}}" />
@@ -193,6 +207,11 @@
           <TextBlock Classes="label" Text="Drawing style" />
           <ComboBox ItemsSource="{Binding DrawingStyleNames}" SelectedIndex="{Binding DrawingStyleIndex, Mode=TwoWay}"
                     ToolTip.Tip="Depth study enhances computed shadows. Architectural outline joins nearby organic masses, keeps silhouettes and sparse fine detail, and suppresses shading. Organic sketch uses selective shading, spatial contacts and fine detail. Architectural engraving uses local hatch orientation and layered contrast." />
+          <TextBlock Classes="label" Text="Level of detail" />
+          <ComboBox ItemsSource="{Binding DetailLevelNames}" SelectedIndex="{Binding DetailLevelIndex, Mode=TwoWay}"
+                    ToolTip.Tip="Manual vector detail level for every view. Illustrative preserves the original style. Lower levels retain silhouette geometry and reduce fine marks after visibility has been resolved." />
+          <CheckBox Content="Local surface depth (experimental)" IsChecked="{Binding LocalSurfaceDepth, Mode=TwoWay}"
+                    ToolTip.Tip="Local vector visibility for woody foliage. Inactive with effective solid shadow fills or independent plan symbols; switches off foliage seam grouping for this experiment." />
           <TextBlock Classes="label" Text="Plan style" IsVisible="{Binding HasPlanView}" />
           <ComboBox ItemsSource="{Binding PlanStyleNames}" SelectedIndex="{Binding PlanStyleIndex, Mode=TwoWay}" IsVisible="{Binding HasPlanView}"
                     ToolTip.Tip="Independent plan convention. Branch axes use the actual tree skeleton; individual organs retain their projected structure." />

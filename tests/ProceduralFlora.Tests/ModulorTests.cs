@@ -65,7 +65,7 @@ public sealed class ModulorTests
     public void SvgRetainsTransparentApertures()
     {
         var doc = XDocument.Parse(SvgExporter.Export(Sample()));
-        var path = Assert.Single(doc.Descendants().Where(e => (string?)e.Attribute("data-kind") == "scale-figure"));
+        var path = Assert.Single(doc.Descendants(), e => (string?)e.Attribute("data-kind") == "scale-figure");
         Assert.Equal("#000000", (string?)path.Attribute("fill"));
         Assert.Equal("evenodd", (string?)path.Attribute("fill-rule"));
         Assert.Equal(3, ((string)path.Attribute("d")!).Count(c => c == 'Z'));

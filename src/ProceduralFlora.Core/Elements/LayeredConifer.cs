@@ -324,6 +324,16 @@ public sealed class LayeredConifer : SceneElement
 
         // trunk (behind the foliage)
         var tp = _trunk.Select(p => ctx.Project(ToWorld(p))).ToList();
+        if (ctx.Diagnostics is { } diagnostic)
+        {
+            double g = Math.Clamp(opt.Growth, 0.02, 1);
+            double k = g < 0.999 ? Math.Pow(g, 0.85) : 1;
+            diagnostic.Axis("trunk", null, _trunk.Select(ToWorld).ToList(), _trunkR, Position, k);
+            diagnostic.Axis("leader", "trunk", [ToWorld(_trunk[^1]), ToWorld(_leaderTop)], [], Position, k);
+            for (int pi = 0; pi < _pads.Count; pi++)
+                diagnostic.Axis("spray/" + pi, "trunk", Enumerable.Range(0, 9)
+                    .Select(i => ToWorld(Spine(_pads[pi], i / 8d))).ToList(), [], Position, k);
+        }
         var (tl, tr) = PolyOps.Tube(tp, _trunkR);
         var trunkPoly = Shading.TubePolygon(tl, tr);
         var trunk = new DepthItem(ctx.Depth(ToWorld(_trunk[0])) - _footprint * 1.2);
@@ -411,6 +421,9 @@ public sealed class LayeredConifer : SceneElement
         var bb = BBox.From(env);
         double hw = Math.Max(bb.Width / 2, 1e-3), hh = Math.Max(bb.Height / 2, 1e-3);
         var mid = new Vec2((bb.MinX + bb.MaxX) / 2, (bb.MinY + bb.MaxY) / 2);
+        if (opt.LocalSurfaceDepth)
+            item.SurfaceDepth = new SurfaceDepthProfile(mid, new Vec2(1/hw,0), new Vec2(0,1/hh),
+                ctx.Depth(cw), Math.Max(0, p.Thickness));
         var toLight = ctx.ToLight;
         double Tone(Vec2 q)
         {
@@ -432,6 +445,12 @@ public sealed class LayeredConifer : SceneElement
             return Math.Clamp(1.02 * (1 - diffuse) + 0.43 * shadow + 0.32 * under - 0.30, 0, 1);
         }
 
+        if (ctx.Diagnostics is { } diagnostic)
+        {
+            double g = Math.Clamp(opt.Growth, 0.02, 1);
+            double k = g < 0.999 ? Math.Pow(g, 0.85) : 1;
+            diagnostic.Mass(item, poly, cw, null, Position, k);
+        }
         FoliageOutlines.Add(item, poly, opt, c, ctx.TowardLight, opt.LostEdges * 0.6,
             opt.Shading ? Tone : null, _noise, 0.4 / _spec.Needle, _spec.Needle * 0.8);
         var sprayAxis = ctx.Project(ToWorld(Spine(p, 1))) - ctx.Project(ToWorld(Spine(p, p.Start)));

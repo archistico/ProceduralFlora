@@ -1,0 +1,585 @@
+{
+  "method": "Independent numerical reimplementation; not .NET output. Local convex hulls and interval union, coarse/fine as in lab.",
+  "projections": 60,
+  "frame_samples": 1935,
+  "normal_samples": 30480,
+  "separation_checks": 15,
+  "max_relative_area_change": 0.005011355505740305,
+  "max_analytic_error": 0.0016467124451738924,
+  "min_margin": 0.8511620671222992,
+  "min_outward_dot": 0.24253546496424697,
+  "shapes": [
+    {
+      "case": "V30",
+      "variant": "S0",
+      "margin": 10.0,
+      "min_outward_dot": 0.30928905986643673
+    },
+    {
+      "case": "V30",
+      "variant": "D",
+      "margin": 10.0,
+      "min_outward_dot": 0.2632076948702974
+    },
+    {
+      "case": "V30",
+      "variant": "S1",
+      "margin": 4.521646272121268,
+      "min_outward_dot": 0.346071747609922
+    },
+    {
+      "case": "V30",
+      "variant": "S2",
+      "margin": 4.426398364632442,
+      "min_outward_dot": 0.2895103701699889
+    },
+    {
+      "case": "V30",
+      "variant": "S3",
+      "margin": 3.821731586636229,
+      "min_outward_dot": 0.2892545093732475
+    },
+    {
+      "case": "V47",
+      "variant": "S0",
+      "margin": 10.0,
+      "min_outward_dot": 0.30928905986643673
+    },
+    {
+      "case": "V47",
+      "variant": "D",
+      "margin": 10.0,
+      "min_outward_dot": 0.24253546496424697
+    },
+    {
+      "case": "V47",
+      "variant": "S1",
+      "margin": 1.816230256431976,
+      "min_outward_dot": 0.3948442973983283
+    },
+    {
+      "case": "V47",
+      "variant": "S2",
+      "margin": 1.68489892774,
+      "min_outward_dot": 0.3324035802728854
+    },
+    {
+      "case": "V47",
+      "variant": "S3",
+      "margin": 0.8511620671222992,
+      "min_outward_dot": 0.33211848179919656
+    },
+    {
+      "case": "H35",
+      "variant": "S0",
+      "margin": 10.0,
+      "min_outward_dot": 0.30928905986643673
+    },
+    {
+      "case": "H35",
+      "variant": "D",
+      "margin": 10.0,
+      "min_outward_dot": 0.26357815121183914
+    },
+    {
+      "case": "H35",
+      "variant": "S1",
+      "margin": 3.136528253399989,
+      "min_outward_dot": 0.3616905970566817
+    },
+    {
+      "case": "H35",
+      "variant": "S2",
+      "margin": 3.0188570131753707,
+      "min_outward_dot": 0.3029109209680827
+    },
+    {
+      "case": "H35",
+      "variant": "S3",
+      "margin": 2.2718391356667675,
+      "min_outward_dot": 0.30264473170061895
+    }
+  ],
+  "views": [
+    {
+      "case": "V30",
+      "variant": "S0",
+      "view": "Elevation",
+      "area_m2": 1.727468362842991,
+      "relative_area_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "V30",
+      "variant": "S0",
+      "view": "Plan",
+      "area_m2": 1.4133832059624474,
+      "relative_area_change": 0.0005186181343502218,
+      "analytic_error": 0.00023589461336048778
+    },
+    {
+      "case": "V30",
+      "variant": "S0",
+      "view": "Axonometric",
+      "area_m2": 1.500359568977598,
+      "relative_area_change": 0.0018992947439551724,
+      "analytic_error": 0.0006865495650285602
+    },
+    {
+      "case": "V30",
+      "variant": "S0",
+      "view": "EndOn",
+      "area_m2": 0.7762637900826914,
+      "relative_area_change": 0.00487736847533036,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "V30",
+      "variant": "D",
+      "view": "Elevation",
+      "area_m2": 1.7274683628429914,
+      "relative_area_change": 0.0005186181343502035,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "D",
+      "view": "Plan",
+      "area_m2": 1.4133832059624474,
+      "relative_area_change": 0.0005186181343500208,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "D",
+      "view": "Axonometric",
+      "area_m2": 1.4799209335212624,
+      "relative_area_change": 0.001706881969395849,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "D",
+      "view": "EndOn",
+      "area_m2": 0.7769347059551097,
+      "relative_area_change": 0.004775083605158389,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S1",
+      "view": "Elevation",
+      "area_m2": 1.8043847491540703,
+      "relative_area_change": 0.0008916953819136225,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S1",
+      "view": "Plan",
+      "area_m2": 1.4571288724021008,
+      "relative_area_change": 0.0015603300961988145,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S1",
+      "view": "Axonometric",
+      "area_m2": 1.545833245173422,
+      "relative_area_change": 0.002195406363775537,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S1",
+      "view": "EndOn",
+      "area_m2": 0.7762637900826914,
+      "relative_area_change": 0.00487736847533036,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S2",
+      "view": "Elevation",
+      "area_m2": 1.8046674370500504,
+      "relative_area_change": 0.0008935754449022782,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S2",
+      "view": "Plan",
+      "area_m2": 1.4602142536076042,
+      "relative_area_change": 0.0015574822291025971,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S2",
+      "view": "Axonometric",
+      "area_m2": 1.5436546963352213,
+      "relative_area_change": 0.001992016908349989,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S2",
+      "view": "EndOn",
+      "area_m2": 0.8214508487496568,
+      "relative_area_change": 0.004806354329228028,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S3",
+      "view": "Elevation",
+      "area_m2": 1.8353228677169187,
+      "relative_area_change": 0.00090249253044588,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S3",
+      "view": "Plan",
+      "area_m2": 1.4982921569018872,
+      "relative_area_change": 0.0018045739397457446,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S3",
+      "view": "Axonometric",
+      "area_m2": 1.5705875201634558,
+      "relative_area_change": 0.0017966076517590408,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": "S3",
+      "view": "EndOn",
+      "area_m2": 0.9094956504993016,
+      "relative_area_change": 0.004994530239058557,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S0",
+      "view": "Elevation",
+      "area_m2": 1.727468362842991,
+      "relative_area_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "V47",
+      "variant": "S0",
+      "view": "Plan",
+      "area_m2": 1.4133832059624474,
+      "relative_area_change": 0.0005186181343502218,
+      "analytic_error": 0.00023589461336048778
+    },
+    {
+      "case": "V47",
+      "variant": "S0",
+      "view": "Axonometric",
+      "area_m2": 1.500359568977598,
+      "relative_area_change": 0.0018992947439551724,
+      "analytic_error": 0.0006865495650285602
+    },
+    {
+      "case": "V47",
+      "variant": "S0",
+      "view": "EndOn",
+      "area_m2": 0.7762637900826914,
+      "relative_area_change": 0.00487736847533036,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "V47",
+      "variant": "D",
+      "view": "Elevation",
+      "area_m2": 1.7274683628429912,
+      "relative_area_change": 0.000518618134350039,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "D",
+      "view": "Plan",
+      "area_m2": 1.413383205962447,
+      "relative_area_change": 0.0005186181343496187,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "D",
+      "view": "Axonometric",
+      "area_m2": 1.4990726388739912,
+      "relative_area_change": 0.0018149032326376597,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "D",
+      "view": "EndOn",
+      "area_m2": 0.8175698158389036,
+      "relative_area_change": 0.004071107453676393,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S1",
+      "view": "Elevation",
+      "area_m2": 1.9020922153729174,
+      "relative_area_change": 0.000865222787600018,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S1",
+      "view": "Plan",
+      "area_m2": 1.4894454503341399,
+      "relative_area_change": 0.0018283382124729794,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S1",
+      "view": "Axonometric",
+      "area_m2": 1.6219616373023897,
+      "relative_area_change": 0.0022134768304265516,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S1",
+      "view": "EndOn",
+      "area_m2": 0.7818145631375589,
+      "relative_area_change": 0.004425454958550808,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S2",
+      "view": "Elevation",
+      "area_m2": 1.9022192255302313,
+      "relative_area_change": 0.0008841349393474714,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S2",
+      "view": "Plan",
+      "area_m2": 1.494382023008979,
+      "relative_area_change": 0.0018542112079041162,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S2",
+      "view": "Axonometric",
+      "area_m2": 1.6238395512550239,
+      "relative_area_change": 0.0022146687650724055,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S2",
+      "view": "EndOn",
+      "area_m2": 0.8393635029261705,
+      "relative_area_change": 0.004373644942567595,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S3",
+      "view": "Elevation",
+      "area_m2": 1.9346295147438861,
+      "relative_area_change": 0.0008838184406044244,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S3",
+      "view": "Plan",
+      "area_m2": 1.5330237308404593,
+      "relative_area_change": 0.0018618992021960294,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S3",
+      "view": "Axonometric",
+      "area_m2": 1.6493083797051566,
+      "relative_area_change": 0.0020101148332451256,
+      "analytic_error": null
+    },
+    {
+      "case": "V47",
+      "variant": "S3",
+      "view": "EndOn",
+      "area_m2": 0.9114000088007416,
+      "relative_area_change": 0.005011355505740305,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S0",
+      "view": "Elevation",
+      "area_m2": 1.727468362842991,
+      "relative_area_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "H35",
+      "variant": "S0",
+      "view": "Plan",
+      "area_m2": 1.4133832059624474,
+      "relative_area_change": 0.0005186181343502218,
+      "analytic_error": 0.00023589461336048778
+    },
+    {
+      "case": "H35",
+      "variant": "S0",
+      "view": "Axonometric",
+      "area_m2": 1.500359568977598,
+      "relative_area_change": 0.0018992947439551724,
+      "analytic_error": 0.0006865495650285602
+    },
+    {
+      "case": "H35",
+      "variant": "S0",
+      "view": "EndOn",
+      "area_m2": 0.7762637900826914,
+      "relative_area_change": 0.00487736847533036,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "H35",
+      "variant": "D",
+      "view": "Elevation",
+      "area_m2": 1.7274683628429912,
+      "relative_area_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "D",
+      "view": "Plan",
+      "area_m2": 1.413383205962447,
+      "relative_area_change": 0.0005186181343494175,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "D",
+      "view": "Axonometric",
+      "area_m2": 1.516195739197757,
+      "relative_area_change": 0.0019377006516092434,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "D",
+      "view": "EndOn",
+      "area_m2": 0.80464408364555,
+      "relative_area_change": 0.004322760380575646,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S1",
+      "view": "Elevation",
+      "area_m2": 1.7796373016646276,
+      "relative_area_change": 0.0015143928021668842,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S1",
+      "view": "Plan",
+      "area_m2": 1.4994668892643563,
+      "relative_area_change": 0.0009936757918433566,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S1",
+      "view": "Axonometric",
+      "area_m2": 1.549989343145793,
+      "relative_area_change": 0.0020613708800809394,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S1",
+      "view": "EndOn",
+      "area_m2": 0.7804284436944278,
+      "relative_area_change": 0.004314823107415838,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S2",
+      "view": "Elevation",
+      "area_m2": 1.7814319119296151,
+      "relative_area_change": 0.0014999455580916336,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S2",
+      "view": "Plan",
+      "area_m2": 1.502506997256392,
+      "relative_area_change": 0.0010130952698184667,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S2",
+      "view": "Axonometric",
+      "area_m2": 1.5560193501439066,
+      "relative_area_change": 0.0018459985483473304,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S2",
+      "view": "EndOn",
+      "area_m2": 0.8411705631777157,
+      "relative_area_change": 0.004705462256342388,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S3",
+      "view": "Elevation",
+      "area_m2": 1.8123553548419542,
+      "relative_area_change": 0.0013819101063093553,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S3",
+      "view": "Plan",
+      "area_m2": 1.5402670986809193,
+      "relative_area_change": 0.0010134085470979908,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S3",
+      "view": "Axonometric",
+      "area_m2": 1.5928486467623173,
+      "relative_area_change": 0.0023350545765762004,
+      "analytic_error": null
+    },
+    {
+      "case": "H35",
+      "variant": "S3",
+      "view": "EndOn",
+      "area_m2": 0.9166752463877017,
+      "relative_area_change": 0.004747300757293223,
+      "analytic_error": null
+    }
+  ]
+}

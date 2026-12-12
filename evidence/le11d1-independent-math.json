@@ -1,0 +1,344 @@
+{
+  "Method": "Independent Python/NumPy/Shapely check of specified geometry and sampled interval union; not C# runtime evidence",
+  "Views": 48,
+  "MaxRelativeAreaChange": 0.006683988201479753,
+  "MaxG0AnalyticError": 0.0016467124451738924,
+  "Cases": [
+    {
+      "case": "V30",
+      "variant": 0,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336082085
+    },
+    {
+      "case": "V30",
+      "variant": 0,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "V30",
+      "variant": 0,
+      "view": "Axonometric",
+      "relative_change": 0.001899294743955551,
+      "analytic_error": 0.0006865495650283382
+    },
+    {
+      "case": "V30",
+      "variant": 0,
+      "view": "EndOn",
+      "relative_change": 0.004877368475330177,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "V30",
+      "variant": 1,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 1,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 1,
+      "view": "Axonometric",
+      "relative_change": 0.0018949717800754958,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 1,
+      "view": "EndOn",
+      "relative_change": 0.0047515487125770065,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 2,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 2,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 2,
+      "view": "Axonometric",
+      "relative_change": 0.0016808912179145897,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 2,
+      "view": "EndOn",
+      "relative_change": 0.004833971463903357,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 3,
+      "view": "Elevation",
+      "relative_change": 0.0004949261412556628,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 3,
+      "view": "Plan",
+      "relative_change": 0.0005401022108254582,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 3,
+      "view": "Axonometric",
+      "relative_change": 0.002390178440765465,
+      "analytic_error": null
+    },
+    {
+      "case": "V30",
+      "variant": 3,
+      "view": "EndOn",
+      "relative_change": 0.006296666369496431,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 0,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336082085
+    },
+    {
+      "case": "V50",
+      "variant": 0,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "V50",
+      "variant": 0,
+      "view": "Axonometric",
+      "relative_change": 0.001899294743955551,
+      "analytic_error": 0.0006865495650283382
+    },
+    {
+      "case": "V50",
+      "variant": 0,
+      "view": "EndOn",
+      "relative_change": 0.004877368475330177,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "V50",
+      "variant": 1,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343497101,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 1,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 1,
+      "view": "Axonometric",
+      "relative_change": 0.001714238537354721,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 1,
+      "view": "EndOn",
+      "relative_change": 0.003948067107482309,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 2,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 2,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 2,
+      "view": "Axonometric",
+      "relative_change": 0.0015290705249216964,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 2,
+      "view": "EndOn",
+      "relative_change": 0.004260029684483946,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 3,
+      "view": "Elevation",
+      "relative_change": 0.0004949261412559912,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 3,
+      "view": "Plan",
+      "relative_change": 0.0005401022108254582,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 3,
+      "view": "Axonometric",
+      "relative_change": 0.0025223271293066027,
+      "analytic_error": null
+    },
+    {
+      "case": "V50",
+      "variant": 3,
+      "view": "EndOn",
+      "relative_change": 0.0061459929607119825,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 0,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343497101,
+      "analytic_error": 0.00023589461336082085
+    },
+    {
+      "case": "H30",
+      "variant": 0,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": 0.00023589461336070983
+    },
+    {
+      "case": "H30",
+      "variant": 0,
+      "view": "Axonometric",
+      "relative_change": 0.001899294743955551,
+      "analytic_error": 0.0006865495650283382
+    },
+    {
+      "case": "H30",
+      "variant": 0,
+      "view": "EndOn",
+      "relative_change": 0.004877368475330177,
+      "analytic_error": 0.0016467124451738924
+    },
+    {
+      "case": "H30",
+      "variant": 1,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 1,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 1,
+      "view": "Axonometric",
+      "relative_change": 0.0018547132629266338,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 1,
+      "view": "EndOn",
+      "relative_change": 0.004560553527225492,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 2,
+      "view": "Elevation",
+      "relative_change": 0.0005186181343498745,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 2,
+      "view": "Plan",
+      "relative_change": 0.0005186181343498197,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 2,
+      "view": "Axonometric",
+      "relative_change": 0.0019578346165335333,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 2,
+      "view": "EndOn",
+      "relative_change": 0.0047229709192154745,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 3,
+      "view": "Elevation",
+      "relative_change": 0.0004949261412556628,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 3,
+      "view": "Plan",
+      "relative_change": 0.0005401022108254582,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 3,
+      "view": "Axonometric",
+      "relative_change": 0.002229029442150879,
+      "analytic_error": null
+    },
+    {
+      "case": "H30",
+      "variant": 3,
+      "view": "EndOn",
+      "relative_change": 0.006683988201479753,
+      "analytic_error": null
+    }
+  ]
+}

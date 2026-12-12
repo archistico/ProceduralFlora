@@ -1,4 +1,4 @@
-# Audit — LE11C2
+# Audit — LE11D2 / LE11C2
 
 ## Perimetro e riscontri
 
@@ -37,4 +37,14 @@ La curvatura richiesta dall’utente deve interessare il volume 3D: i lobi affin
 
 ## Esito acquisito LE11C e intervento LE11C2
 
-Archivio Windows originale conservato: 36 coppie SVG/DXF, 72 hash ricalcolati, 21 coppie ricalcolate direttamente dai file (9 Legacy fissi, 12 storiche A/D), zero divergenze. Manifest di esecuzione uguale a LE11C R1. Quattro sorgenti e relativi hash verificati; D identico al sorgente originale. Otto risultati TRX: entrambi i Fact passano in A/C; Composition fallisce in B/D, il Fact dimensionale passa in tutte. Il test dimensionale non identifica l'algoritmo LE10. L'osservazione estetica resta limitata a un seed, tre viste: scaling accentua la separazione; traslazione non giustifica il mantenimento della complessità. L'utente ha approvato di continuare con il rollback mirato. Rimossi solo chiamata, metodo e Lerp privato usato esclusivamente da quel metodo. Il sorgente residuo coincide con A una volta eliminati metodo inutilizzato, helper e commento diagnostico. Tutti i test e gli altri sorgenti produttivi restano byte-identici. Label degli strumenti correnti aggiornate; il laboratorio storico mantiene il suo guard e richiede LE11C R1. Gate 575 e parità della nuova build da acquisire; nessun test .NET locale. Non usare il gate LE11C come sostituto del gate cumulativo.
+Archivio Windows originale conservato: 36 coppie SVG/DXF, 72 hash ricalcolati, 21 coppie ricalcolate direttamente dai file (9 Legacy fissi, 12 storiche A/D), zero divergenze. Manifest di esecuzione uguale a LE11C R1. Quattro sorgenti e relativi hash verificati; D identico al sorgente originale. Otto risultati TRX: entrambi i Fact passano in A/C; Composition fallisce in B/D, il Fact dimensionale passa in tutte. Il test dimensionale non identifica l'algoritmo LE10. L'osservazione estetica resta limitata a un seed, tre viste: scaling accentua la separazione; traslazione non giustifica il mantenimento della complessità. L'utente ha approvato di continuare con il rollback mirato. Rimossi solo chiamata, metodo e Lerp privato usato esclusivamente da quel metodo. Il sorgente residuo coincide con A una volta eliminati metodo inutilizzato, helper e commento diagnostico. Tutti i test e gli altri sorgenti produttivi restano byte-identici. Label degli strumenti correnti aggiornate; il laboratorio storico mantiene il suo guard e richiede LE11C R1. Gate 575 e parità 24/24 della nuova build riportati superati il 12/12/2026; nessun test .NET locale, TRX/log non acquisiti. Non usare il gate LE11C come sostituto del gate cumulativo.
+
+## LE11D1
+
+Nuovo tool isolato e script ASCII Windows PowerShell. Verifica matematica indipendente su 48 proiezioni: nessun vuoto di intervallo campionato, max delta area 0.6684%, max errore area G0 0.1647%; non certifica il codice C#. G1 resta compatto, G3 mostra periodicità: ipotesi da valutare, non nuova baseline. Nessuna modifica src/tests. Vedere CURVED_MASS_LAB e evidence/le11d1-independent-math.json.
+
+LE11D1: utente riporta esecuzione e pagina OK, 12/12/2026; report non acquisito, nessuna preferenza estetica specifica.
+
+## LE11D2
+
+Secondo tool isolato e script ASCII; proiezione condivisa tramite overload senza modifica alla logica D1. Verifica numerica indipendente 60/60 proiezioni, max delta .5012%, errore S0 .1647%, 30480 normali campionate, 15 margini positivi (min .85116). Nessun runtime .NET/PowerShell locale. S3 ancora compatta nella tavola indipendente; il raccordo fra più lobi va studiato separatamente. Nessuna affermazione di prestazioni o accettazione estetica.

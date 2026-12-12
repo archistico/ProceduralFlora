@@ -14,10 +14,11 @@
 | LE11A–B | Audit e acquisizione LE10 completati; evidenze di un esemplare, tre viste. |
 | LE11C | Laboratorio A/B/C/D acquisito; 21/21 parità, A/C passano Composition, B/D falliscono. |
 | LE11C R1 | Compatibilità codifica Windows PowerShell 5.1: BOM UTF-8 sui quattro script non ASCII. Nessun avanzamento estetico; laboratorio poi eseguito con successo. |
-| LE11C2 | Rollback mirato approvato: chiamata, metodo e helper esclusivo rimossi; gate 575 e parità LE09 della nuova build da acquisire. |
-| LE11D1 | Studio isolato della deformazione non affine di un ellissoide con asse curvo 3D e spessore variabile. |
-| LE11D2 | Studio isolato di sezioni ellittiche lungo spline 3D; verificare proiezione, normali, auto-intersezioni e ingombro. |
-| LE11D3–D4 | Raccordo dei lobi e confronto tra geometria isolata e chioma, stessa camera e scala. Nessuna integrazione prima del confronto. |
+| LE11C2 | Rollback mirato approvato: chiamata, metodo e helper esclusivo rimossi; gate 575 superato e parità 24/24 riportati dall’utente (TRX non acquisito). Concluso. |
+| LE11D1 | Laboratorio G0–G3 implementato; verifica matematica indipendente 48/48; esecuzione e apertura pagina riportate OK; preferenza estetica non acquisita. |
+| LE11D2 | Laboratorio spline cubica S0/D/S1/S2/S3 implementato; 60/60 proiezioni e controlli indipendenti, esecuzione .NET e review visiva da acquisire. Prossimo: raccordo lobi isolato. |
+| LE11D3 | Raccordo implicito di lobi curvi O0–O3, 48 proiezioni indipendenti; esecuzione .NET e review visiva da acquisire. |
+| LE11D4 | Confronto tra geometria isolata e chioma, stessa camera e scala; da fare. Nessuna integrazione produttiva prima del confronto. |
 | LE11E–F | Isolare illuminazione, contorni, dettaglio botanico e tratteggio sulla medesima geometria. |
 | LE11G | Consolidare evidenze e decidere eventuale rollback o nuova baseline estetica. |
 | LE12+ | Review ampia e decisione estetica; niente promozione automatica. Continuità della chioma solo se giustificata dall'analisi. |

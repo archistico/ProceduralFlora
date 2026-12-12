@@ -4,7 +4,10 @@ Major milestones only. Detailed historical changes and original reference files 
 
 | Release | Summary |
 |---|---|
-| LE11C2 | Remove only the rejected LE10 hierarchy and its unused helper; preserve all 575 test identities. Original Windows ablation acquired: 72/72 export hashes, 21/21 parity pairs, A passes both targeted tests. Full release gate and production parity pending. |
+| LE11D3 | Isolated implicit blend of three independently curved lobes, sampled vector contours retaining multiple loops; 48 projections independently checked. .NET execution pending; production and tests unchanged. |
+| LE11D2 | Isolated cubic 3D spline sweep with tangent-oriented sections, nonperiodic profile, conservative separation guard and numerical normal checks. 60 projections independently checked; .NET execution pending. Production/tests unchanged. |
+| LE11D1 | Isolated C# curved-volume lab G0–G3; 48 projections independently checked mathematically; Windows execution reported OK by user, original report not acquired. Production and tests unchanged. |
+| LE11C2 | Remove only the rejected LE10 hierarchy and its unused helper; preserve all 575 test identities. Original Windows ablation acquired: 72/72 export hashes, 21/21 parity pairs, A passes both targeted tests. Full release gate and 24/24 production parity reported passed by user on 2026-12-12. |
 | LE11C R1 | Windows PowerShell 5.1 encoding fix: UTF-8 BOM on four non-ASCII scripts; script logic, engine, tests and original evidence unchanged. Diagnostic execution still pending. |
 | LE11C | Isolated four-build hierarchy ablation tool; acquire original LE10 Windows evidence (574/575), prioritize aesthetics under 500 ms, plan curved-volume study. Production and test sources unchanged. Diagnostic execution pending. |
 | LE10 HANDOFF R1 | Documentation consolidation after negative aesthetic feedback; restore ProceduralFlora ZIP root, update validation count to 575 and report labels, preserve production and test files byte-for-byte, acquire original LE09 review. No runtime validation. |

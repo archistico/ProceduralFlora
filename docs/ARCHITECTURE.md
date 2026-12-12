@@ -19,6 +19,8 @@
 | Processing / PresetLibraryStore / PlateHistoryStore | Richieste, snapshot, dati persistiti, validazione e file temporanei |
 | ExportProfiles / SvgExporter / DxfExporter | Policy destinazione, scala fisica, penne/layer e serializzazione |
 | App / PlatePainter / MainViewModel | Avalonia, preview/PNG, pubblicazione dell'ultima richiesta, comandi |
+| CurvedMassLab (LE11D1) | Laboratorio isolato C# di deformazione non affine, proiezione campionata per unione di slab, nessuna integrazione produttiva. Vedere CURVED_MASS_LAB. |
+| SplineMassLab (LE11D2) | Laboratorio isolato di spline cubica, frame tangente e profilo non periodico; riusa il proiettore D1 via overload a delegati. Normali campionate e guardia di separazione specifica; nessuna integrazione produttiva. |
 | CLI / tools | CliParser pubblico, PlateHistoryStore come unica fonte degli intervalli, comandi isolati per laboratori, generazione batch, stderr e exit code, report/collaudo. |
 
 ## Invarianti

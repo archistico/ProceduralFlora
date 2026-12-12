@@ -1,0 +1,394 @@
+{
+  "method": "Independent NumPy sampling; triangle areas and skimage contours; not .NET execution",
+  "projections": 48,
+  "maxRelativeAreaChange": 0.002622267659306843,
+  "minOverlap": 1.6778128998549642,
+  "maxBound": 14.411574786134196,
+  "monotonicityChecks": 36,
+  "rows": [
+    {
+      "case": "Arch",
+      "view": "Elevation",
+      "variant": "O0",
+      "areaM2": 1.0734707636655072,
+      "relativeAreaChange": 0.0016182586914441632,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Elevation",
+      "variant": "O1",
+      "areaM2": 1.1054820726621055,
+      "relativeAreaChange": 0.0016534284226659146,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Elevation",
+      "variant": "O2",
+      "areaM2": 1.1132088675334497,
+      "relativeAreaChange": 0.0018028126599852756,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Elevation",
+      "variant": "O3",
+      "areaM2": 1.1511435866514548,
+      "relativeAreaChange": 0.0016607056301577439,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Plan",
+      "variant": "O0",
+      "areaM2": 0.8475976858214932,
+      "relativeAreaChange": 0.001283937002741875,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Plan",
+      "variant": "O1",
+      "areaM2": 0.8687227460244603,
+      "relativeAreaChange": 0.001731852794873201,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Plan",
+      "variant": "O2",
+      "areaM2": 0.8822938233040767,
+      "relativeAreaChange": 0.00123500261112941,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Plan",
+      "variant": "O3",
+      "areaM2": 0.9296897533701342,
+      "relativeAreaChange": 0.001171893453317585,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Axonometric",
+      "variant": "O0",
+      "areaM2": 0.9063385675715756,
+      "relativeAreaChange": 0.0013860467128608,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Axonometric",
+      "variant": "O1",
+      "areaM2": 0.9401224977076637,
+      "relativeAreaChange": 0.0018695115683576846,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Axonometric",
+      "variant": "O2",
+      "areaM2": 0.946249187287296,
+      "relativeAreaChange": 0.0015245729756580007,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "Axonometric",
+      "variant": "O3",
+      "areaM2": 0.9780310387128328,
+      "relativeAreaChange": 0.0012365641315059683,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "EndOn",
+      "variant": "O0",
+      "areaM2": 0.39896420159249524,
+      "relativeAreaChange": 0.0015013778756070018,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "EndOn",
+      "variant": "O1",
+      "areaM2": 0.4307216461617449,
+      "relativeAreaChange": 0.002024814406915265,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "EndOn",
+      "variant": "O2",
+      "areaM2": 0.4401028283410428,
+      "relativeAreaChange": 0.00143362219187948,
+      "loops": 1
+    },
+    {
+      "case": "Arch",
+      "view": "EndOn",
+      "variant": "O3",
+      "areaM2": 0.47821723161922414,
+      "relativeAreaChange": 0.0018620422252250135,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Elevation",
+      "variant": "O0",
+      "areaM2": 0.9064282593790094,
+      "relativeAreaChange": 0.0017623382658046305,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Elevation",
+      "variant": "O1",
+      "areaM2": 0.988710025701014,
+      "relativeAreaChange": 0.0018934552282305894,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Elevation",
+      "variant": "O2",
+      "areaM2": 0.995493223128125,
+      "relativeAreaChange": 0.0018685626754003648,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Elevation",
+      "variant": "O3",
+      "areaM2": 1.024222449144782,
+      "relativeAreaChange": 0.0015881023223456303,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Plan",
+      "variant": "O0",
+      "areaM2": 0.8193094231280508,
+      "relativeAreaChange": 0.0012877629180716443,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Plan",
+      "variant": "O1",
+      "areaM2": 0.8498994940418036,
+      "relativeAreaChange": 0.0018256990306162457,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Plan",
+      "variant": "O2",
+      "areaM2": 0.8621050557792931,
+      "relativeAreaChange": 0.0014520617605152664,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Plan",
+      "variant": "O3",
+      "areaM2": 0.9007745886022421,
+      "relativeAreaChange": 0.0015314764807169423,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Axonometric",
+      "variant": "O0",
+      "areaM2": 0.7073499108573725,
+      "relativeAreaChange": 0.0013573354623220846,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Axonometric",
+      "variant": "O1",
+      "areaM2": 0.8145961661584624,
+      "relativeAreaChange": 0.0021794084522893664,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Axonometric",
+      "variant": "O2",
+      "areaM2": 0.826114933820122,
+      "relativeAreaChange": 0.0019992671403226137,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "Axonometric",
+      "variant": "O3",
+      "areaM2": 0.8697129074569497,
+      "relativeAreaChange": 0.0017002700963444362,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "EndOn",
+      "variant": "O0",
+      "areaM2": 0.4645439060646707,
+      "relativeAreaChange": 0.0009285228288495873,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "EndOn",
+      "variant": "O1",
+      "areaM2": 0.5302328254394858,
+      "relativeAreaChange": 0.0014573587813450084,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "EndOn",
+      "variant": "O2",
+      "areaM2": 0.537970393108392,
+      "relativeAreaChange": 0.0013238607633376809,
+      "loops": 1
+    },
+    {
+      "case": "Asymmetric",
+      "view": "EndOn",
+      "variant": "O3",
+      "areaM2": 0.564726825175815,
+      "relativeAreaChange": 0.0018452720682099466,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Elevation",
+      "variant": "O0",
+      "areaM2": 0.8536898961127468,
+      "relativeAreaChange": 0.0015708327650401088,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Elevation",
+      "variant": "O1",
+      "areaM2": 1.0534073322650328,
+      "relativeAreaChange": 0.002622267659306843,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Elevation",
+      "variant": "O2",
+      "areaM2": 1.0557964129590516,
+      "relativeAreaChange": 0.0024576028821391427,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Elevation",
+      "variant": "O3",
+      "areaM2": 1.0717030655737956,
+      "relativeAreaChange": 0.002203786016457099,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Plan",
+      "variant": "O0",
+      "areaM2": 0.8014538522582487,
+      "relativeAreaChange": 0.0011771965390230399,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Plan",
+      "variant": "O1",
+      "areaM2": 0.8778481352496754,
+      "relativeAreaChange": 0.0010453966288148653,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Plan",
+      "variant": "O2",
+      "areaM2": 0.8788207193174321,
+      "relativeAreaChange": 0.0009842090180823826,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Plan",
+      "variant": "O3",
+      "areaM2": 0.8884647482981181,
+      "relativeAreaChange": 0.0009030652451625931,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Axonometric",
+      "variant": "O0",
+      "areaM2": 0.741671237946204,
+      "relativeAreaChange": 0.0014571862814484193,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Axonometric",
+      "variant": "O1",
+      "areaM2": 0.814979579926276,
+      "relativeAreaChange": 0.0012953030529360143,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Axonometric",
+      "variant": "O2",
+      "areaM2": 0.8154127416064247,
+      "relativeAreaChange": 0.0013284300918225966,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "Axonometric",
+      "variant": "O3",
+      "areaM2": 0.8238050380471474,
+      "relativeAreaChange": 0.000977808405812075,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "EndOn",
+      "variant": "O0",
+      "areaM2": 0.37488865331003024,
+      "relativeAreaChange": 0.0014029788787066622,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "EndOn",
+      "variant": "O1",
+      "areaM2": 0.5164925031949167,
+      "relativeAreaChange": 0.0015655703501765705,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "EndOn",
+      "variant": "O2",
+      "areaM2": 0.5192118219761033,
+      "relativeAreaChange": 0.0016722580639009221,
+      "loops": 1
+    },
+    {
+      "case": "Branching",
+      "view": "EndOn",
+      "variant": "O3",
+      "areaM2": 0.5363147726191059,
+      "relativeAreaChange": 0.0015648565813649595,
+      "loops": 1
+    }
+  ]
+}

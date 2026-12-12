@@ -1,4 +1,4 @@
-# Collaudo e criteri di accettazione — LE11C2
+# Collaudo e criteri di accettazione — LE11D3 / produzione LE11C2
 
 .NET 10 SDK, NuGet e PowerShell su Windows. Test LE10 invariati; rimossa la sola gerarchia in LE11C2. Eseguire dalla cartella ProceduralFlora:
 
@@ -6,7 +6,7 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate.ps1 -XmlDocumentation
 ```
 
-575 attesi (574 LE09 + 1 Fact LE10), identità esatte in tests/reference/audit/le10-expected-tests.txt, zero errori e warning. Gate Windows LE10 acquisito: 574/575, fallimento CompositionAppliesEnhancedOnlyToBroadleafTree. A supera il Fact mirato. Gate LE11C2 non compilato né eseguito qui, attesi 575/575. Il nuovo Fact LE10 verifica solo gerarchia dei raggi e determinismo. Se il gate fallisce, conservare TRX e log, non cambiare aspettative per farlo passare.
+575 attesi (574 LE09 + 1 Fact LE10), identità esatte in tests/reference/audit/le10-expected-tests.txt, zero errori e warning. Gate Windows LE10 acquisito: 574/575, fallimento CompositionAppliesEnhancedOnlyToBroadleafTree. A supera il Fact mirato. Gate LE11C2 superato secondo console utente 12/12/2026, 575 attesi e zero warning XML; TRX/log non acquisiti, nessuna esecuzione locale. Il nuovo Fact LE10 verifica solo gerarchia dei raggi e determinismo. Se il gate fallisce, conservare TRX e log, non cambiare aspettative per farlo passare.
 
 ## Compatibilità PowerShell su Windows
 
@@ -20,7 +20,7 @@ Da eseguire esclusivamente sul pacchetto LE11C R1 originale, non su LE11C2: il g
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11c-hierarchy.ps1
 ```
 
-Aprire `artifacts/le11c-hierarchy-review/index.html`. Inviare l’intera directory ZIP. Attesi 36 coppie SVG/DXF (24 a scala fissa, 12 storiche), 8 esiti di test mirati, 21 confronti di parità, `run-info.json` Complete, log, TRX, sorgenti e hash delle build. Nessun obbligo di 8/8 passati: A/C possono intenzionalmente non rispettare il Fact LE10; il test Composition resta invariato. Il gate cumulativo originale conserva 575 attesi e resta aperto. Non rieseguire benchmark per ogni esperimento; generazione sotto 500 ms e qualità estetica prioritaria. Scala predefinita 1:100 A4; se non entra, usare `-Scale 150` con nuova directory per tutte le varianti. Nessun test automatico misura la qualità estetica.
+Aprire `artifacts/le11c-hierarchy-review/index.html`. Inviare l’intera directory ZIP. Attesi 36 coppie SVG/DXF (24 a scala fissa, 12 storiche), 8 esiti di test mirati, 21 confronti di parità, `run-info.json` Complete, log, TRX, sorgenti e hash delle build. Nessun obbligo di 8/8 passati: A/C possono intenzionalmente non rispettare il Fact LE10; il test Composition resta invariato. Il gate cumulativo originale conserva 575 attesi; LE11C2 riportato superato. Non rieseguire benchmark per ogni esperimento; generazione sotto 500 ms e qualità estetica prioritaria. Scala predefinita 1:100 A4; se non entra, usare `-Scale 150` con nuova directory per tutte le varianti. Nessun test automatico misura la qualità estetica.
 
 ## Review produttiva corrente (LE11C2)
 
@@ -66,4 +66,16 @@ R34B: 13 nuovi Fact (41 da R33). Verificare apici e sinus terminali, incisioni c
 
 ## Gate di parità mirato LE11C2
 
-Dopo il gate cumulativo eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11c2-rollback.ps1`. Genera i sei SVG e sei DXF storici, confronto esatto contro LE09 e A storico LE11C (12/12 file per ciascun riferimento). Qualunque divergenza blocca la dichiarazione di parità. Inviare la directory `artifacts/le11c2-production-review` e il riepilogo/TRX del gate. Nessun benchmark o matrice necessario per questo incremento. Il laboratorio geometrico LE11D1 è il prossimo passo, separato dal motore.
+Dopo il gate cumulativo eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11c2-rollback.ps1`. Genera i sei SVG e sei DXF storici, confronto esatto contro LE09 e A storico LE11C (12/12 file per ciascun riferimento). Qualunque divergenza blocca la dichiarazione di parità. Parità 24/24 riportata dall’utente il 12/12/2026 insieme al gate completo. Log/TRX non acquisiti; non richiedere nuovamente il gate per il laboratorio. Nessun benchmark o matrice necessario.
+
+## LE11D1 — laboratorio di curvatura
+
+Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11d1-curvature.ps1`. 48 SVG, manifest output 50/50 attesi; aprire index.html. Contratto e limiti in [CURVED_MASS_LAB](CURVED_MASS_LAB.md). Il tool non è incluso nella solution produttiva; compila separatamente con -warnaserror e XML attivo. Nessuna necessità di ripetere gate 575 per questo incremento.
+
+## LE11D2 — laboratorio spline
+
+LE11D1 eseguito e pagina aperta con esito OK riportato dall’utente (12/12/2026); report originale non acquisito. Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11d2-spline.ps1`. 60 SVG, manifest output 62/62, 1935 frame/scale, 30480 normali, 15 margini e 12 riferimenti analitici attesi. Contratto e limiti in [CURVED_MASS_LAB](CURVED_MASS_LAB.md). Compilazione separata con -warnaserror; nessun gate produttivo o benchmark richiesto.
+
+## LE11D3 — laboratorio raccordo implicito
+
+Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11d3-organic.ps1`. Attesi 48 SVG, manifest output 50/50, 6 overlap, 9 bound, 36 monotonicità. Compilazione separata con -warnaserror e XML; controllo convergenza di area e anelli chiusi. Vedere CURVED_MASS_LAB. Non ripetere il gate 575 per questo incremento. LE11D2 e LE11D3 esecuzioni Windows non acquisite.

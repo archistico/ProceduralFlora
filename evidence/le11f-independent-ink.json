@@ -1,0 +1,50 @@
+{
+  "scope": "Independent reproduction of sampled even-odd edge selection on synthetic squares and depth arithmetic only; not C# execution, not a projection of actual trees",
+  "edgeCases": [
+    {
+      "case": "exposed",
+      "total": 40.00000000000003,
+      "covered": 0,
+      "omitted": 0,
+      "keptSegments": 92,
+      "droppedSegments": 0
+    },
+    {
+      "case": "covered",
+      "total": 40.00000000000003,
+      "covered": 40.00000000000003,
+      "omitted": 15.65217391304348,
+      "keptSegments": 56,
+      "droppedSegments": 36
+    },
+    {
+      "case": "partial",
+      "total": 40.00000000000003,
+      "covered": 19.56521739130435,
+      "omitted": 11.304347826086957,
+      "keptSegments": 66,
+      "droppedSegments": 26
+    },
+    {
+      "case": "hole",
+      "total": 40.00000000000003,
+      "covered": 0,
+      "omitted": 0,
+      "keptSegments": 92,
+      "droppedSegments": 0
+    }
+  ],
+  "depthExample": {
+    "centres": [
+      0,
+      1
+    ],
+    "estimatedFrontDepth": [
+      3,
+      1.2
+    ],
+    "painterIndex": 1,
+    "frontIndex": 0,
+    "gap": 1.8
+  }
+}

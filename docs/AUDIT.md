@@ -1,4 +1,4 @@
-# Audit — LE11D2 / LE11C2
+# Audit — LE11G / LE11C2
 
 ## Perimetro e riscontri
 
@@ -48,3 +48,27 @@ LE11D1: utente riporta esecuzione e pagina OK, 12/12/2026; report non acquisito,
 ## LE11D2
 
 Secondo tool isolato e script ASCII; proiezione condivisa tramite overload senza modifica alla logica D1. Verifica numerica indipendente 60/60 proiezioni, max delta .5012%, errore S0 .1647%, 30480 normali campionate, 15 margini positivi (min .85116). Nessun runtime .NET/PowerShell locale. S3 ancora compatta nella tavola indipendente; il raccordo fra più lobi va studiato separatamente. Nessuna affermazione di prestazioni o accettazione estetica.
+
+## LE11D3–D4
+
+D3: 48 proiezioni indipendenti; feedback positivo generale utente, nessun report originale. D4: snapshot in sola lettura di due factory reali e confronto a centri/raggi grezzi comuni, 60 tavole attese. 96 controlli numerici indipendenti dei template, max delta .6841%; non verificano il runtime C# o lo scheletro reale. Scelte sperimentali: rotazioni a quadranti, template ciclici, calibrazione su tre aree ortogonali, ordine painter per centro. Non rappresentano occlusione reale, fit ai terminali o fusione fra masse diverse. Nessuna modifica produttiva; vedere CURVED_MASS_LAB.
+
+## LE11E
+
+D4: test riportati passati dall’utente, senza report originale o scelta esplicita di una variante. E usa O2 come candidato diagnostico, non approvato. Mantiene identici template, calibrazione, centri, yaw, camere e painter order D4. 48 mappe indipendenti (3×4×4), 28.009 intersezioni/normali; residuo campo massimo 8.90e-8, minimo prodotto normale/vista 0.01296. Non è compilazione C# né verifica sugli alberi effettivi. Strisce vettoriali campionate e tagliate dal contorno; fallback tono uniforme sui raggi senza hit. Non ombre portate, non vera occlusione fra masse. I coefficienti tonali sono ipotesi e non parametri approvati. Nessuna modifica src/tests.
+
+## LE11F
+
+LE11E ha ricevuto riscontro positivo generale utente (report originale e preferenza tonale non acquisiti). F mantiene O2/Crown come riferimento sperimentale. Otto combinazioni fattoriali, più due riferimenti fisici neutri; stesso painter, centro, scala e tono. Copia isolata del calcolo E con aggiunta della sola profondità del root nella struttura Sample; i sorgenti E restano immutati. Audit campionato dei disaccordi di profondità, non occlusione corretta. Contorni selettivi basati su tre campioni per tratto; classificazione non esatta. Segni Arc da Shapes.Mark, distribuzione 2D nuova ispirata ai mezzitoni Legacy; tratteggio sperimentale non equivalente a Shading.Hatch. Le misure di lunghezze e candidati precedono clipping e painter. Verifica indipendente sintetica in evidence/le11f-independent-ink.json; nessun export reale o test C# locale. Vedere CURVED_MASS_LAB.
+
+## LE11F1 — orientamento a quadranti
+
+L’archivio Windows LE11E ricevuto successivamente è conservato senza ricompressione in `evidence/le11e-light-review-original.zip`, 74/74 hash verificati. Il report contiene 80 masse (22/18/21/19 per yaw 0/90/180/270). La scelta a quadranti era dichiaratamente sperimentale in D4 ed è ripetuta in E/F; l’utente ne ha identificato l’effetto visivo. La ricostruzione su centri E produce 80 yaw distinti non cardinali e riproduce esattamente il vecchio arrotondamento; deviazione massima 44,68394°. Il nuovo tool separa rigidamente yaw, pitch e roll, conserva la calibrazione O1 a quadranti di F e usa O2 in tutte le varianti. Campo implicito, tre lobi e relativi frame ruotati insieme, luce fissa in coordinate mondo. 384 verifiche indipendenti di campo, errore max 5,33e-15, 48 proiezioni sintetiche 64/96, variazione max 0,4838%; non sono test del codice .NET né del pitch reale. Vedere `evidence/le11f1-independent-orientation.json`. Proiezioni e luce F1 sono campionate con griglia 64 (luce: 128 passi profondità), uguali in tutte le colonne; calibrazione storica a 96 e convergenza di un esemplare per caso/vista/variante. Non esigere hash SVG F: risoluzioni diverse. Il nearest terminal non prova appartenenza al ramo, roll è rotazione rigida non twist differenziale. L'allineamento radiale può produrre effetto rosetta. Audit painter campionato, nessuna correzione di profondità. Nessuna promozione estetica.
+
+## LE11G
+
+Manifest F1 257/257 e CRC verificati, originali E 74/74 ricontrollati; 132/132 file src/tests identici a LE11C2. F1 test OK riportati dall’utente, non report acquisito. Audit profondità ancora da acquisire: non inferire assenza di errori dalla riuscita dei test. Piano di innesto e strumento di consolidamento in LE11G_CONSOLIDAMENTO. Nessuna modifica produttiva.
+
+## LE11G R1 — evidenza acquisita
+
+Originale Windows acquisito e conservato in `evidence/le11g-consolidation-original.zip` senza modificarne i bytes. Verifiche indipendenti in `evidence/le11g-acquired-audit.json`: 125/125 esterni, 122/122 interni, 120/120 hash del report, 48/48 audit riconciliati. Rapporto significativo 3.808/44.119 (8,63%), soglia >0,05 m; non percentuale di inchiostro errato. Pitch al limite 33/80; yaw distinto 80/80. Rotazioni rigide complete non risolvono radialità né occlusione. F assente, una sola seed per tre portamenti, nessuna preferenza definitiva. Nessuna variazione al codice produttivo/test/tool. LE12A–C da affrontare con contratto e gate aggiornati.

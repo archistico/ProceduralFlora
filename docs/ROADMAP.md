@@ -17,11 +17,14 @@
 | LE11C2 | Rollback mirato approvato: chiamata, metodo e helper esclusivo rimossi; gate 575 superato e parità 24/24 riportati dall’utente (TRX non acquisito). Concluso. |
 | LE11D1 | Laboratorio G0–G3 implementato; verifica matematica indipendente 48/48; esecuzione e apertura pagina riportate OK; preferenza estetica non acquisita. |
 | LE11D2 | Laboratorio spline cubica S0/D/S1/S2/S3 implementato; 60/60 proiezioni e controlli indipendenti, esecuzione .NET e review visiva da acquisire. Prossimo: raccordo lobi isolato. |
-| LE11D3 | Raccordo implicito di lobi curvi O0–O3, 48 proiezioni indipendenti; esecuzione .NET e review visiva da acquisire. |
-| LE11D4 | Confronto tra geometria isolata e chioma, stessa camera e scala; da fare. Nessuna integrazione produttiva prima del confronto. |
-| LE11E–F | Isolare illuminazione, contorni, dettaglio botanico e tratteggio sulla medesima geometria. |
-| LE11G | Consolidare evidenze e decidere eventuale rollback o nuova baseline estetica. |
-| LE12+ | Review ampia e decisione estetica; niente promozione automatica. Continuità della chioma solo se giustificata dall'analisi. |
+| LE11D3 | Raccordo implicito di lobi curvi O0–O3, 48 proiezioni indipendenti; riscontro utente positivo, report Windows non acquisito. |
+| LE11D4 | Laboratorio su tre chiome effettive, confronto Skeleton/Legacy/Enhanced/O1/O2, frame comune; implementato, 60 SVG attesi. Test riportati superati dall’utente; tavole/report non acquisiti, scelta estetica ancora aperta. Nessuna integrazione produttiva. |
+| LE11E | Laboratorio luce fissa su O2, confronto Flat/Direct/Wrap/Crown, 72 SVG attesi, 48 mappe indipendenti; riscontro positivo generale utente, report originale acquisito in LE11F1, preferenza di variante non acquisita. |
+| LE11F | Implementato confronto fattoriale 2×2×2 di contorni, archi Legacy e tratteggio sulla medesima O2/Crown. 120 SVG attesi e audit campionato della profondità locale (senza cambiare painter). Da collaudare e valutare. |
+| LE11F1 | Correggere il vincolo a quadranti dei laboratori D4/E/F: confronto Quadrant/Yaw/YawPitch/YawPitchRoll, centri e scale fissi, 120 SVG attesi. Evidenza E acquisita 74/74; 80/80 yaw continui non cardinali ricostruiti. Test OK riportati; tavole e report acquisiti in G R1, preferenza specifica non acquisita. |
+| LE11G | Strumento di consolidamento e piano LE12 implementati; acquisizione F1/F e selezione visiva aperte. Vedere LE11G_CONSOLIDAMENTO. Nessuna integrazione automatica. |
+| LE11G R1 | Evidenza F1 originale acquisita e verificata; 80 yaw distinti, 33 pitch saturi, 8,63% di disaccordi significativi nei campioni sovrapposti. F assente; selezione estetica ancora aperta. Produzione invariata. |
+| LE12A–E (proposto) | Contratto volume, proiezione/hit, visibilità locale, segno, integrazione Enhanced con review ampia; gate separati in LE11G_CONSOLIDAMENTO. Nessuna promozione automatica. |
 | R35–R38 | Backlog differito |
 
 Criteri di ripresa: distinguere la morfologia isolata dalla lettura di insieme; non creare nuovi ciuffi, non togliere indiscriminatamente i bordi, non accumulare parametri per compensare difetti non identificati. Priorità qualità estetica: generazione sotto 500 ms, aumenti ragionevoli ammessi; non applicare il precedente guardrail arbitrario ±10% come requisito. Benchmark LE10 ricevuto, mediane Full Enhanced 104–143 ms; CLI a freddo e latenza GUI non equivalenti. Nessun altro intervento prestazionale finché non necessario.

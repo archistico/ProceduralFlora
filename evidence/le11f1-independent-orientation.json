@@ -1,0 +1,1056 @@
+{
+  "method": "Independent reconstruction of LE11E real-centre yaw; synthetic pitch/roll geometry only, not C# or Windows execution",
+  "LE11EManifest": 74,
+  "actualMasses": 80,
+  "nonCardinalYaw": 80,
+  "distinctYaw": 80,
+  "maxQuadrantError": 44.683940580491026,
+  "fieldChecks": 384,
+  "maxFieldError": 5.329070518200751e-15,
+  "projectionChecks": 48,
+  "maxAreaChange": 0.0048379137024721075,
+  "angles": [
+    {
+      "case": "Round",
+      "index": 0,
+      "oldYaw": 180.0,
+      "newYaw": 148.79332023571504,
+      "error": 31.206679764284956
+    },
+    {
+      "case": "Round",
+      "index": 1,
+      "oldYaw": 270.0,
+      "newYaw": 264.7167064761933,
+      "error": 5.283293523806719
+    },
+    {
+      "case": "Round",
+      "index": 2,
+      "oldYaw": 180.0,
+      "newYaw": 191.54954111856782,
+      "error": 11.549541118567817
+    },
+    {
+      "case": "Round",
+      "index": 3,
+      "oldYaw": 180.0,
+      "newYaw": 196.04615938657662,
+      "error": 16.04615938657662
+    },
+    {
+      "case": "Round",
+      "index": 4,
+      "oldYaw": 0.0,
+      "newYaw": 28.733273749358837,
+      "error": 28.73327374935883
+    },
+    {
+      "case": "Round",
+      "index": 5,
+      "oldYaw": 0.0,
+      "newYaw": 319.23511172439333,
+      "error": 40.764888275606666
+    },
+    {
+      "case": "Round",
+      "index": 6,
+      "oldYaw": 90.0,
+      "newYaw": 45.94011834920853,
+      "error": 44.05988165079145
+    },
+    {
+      "case": "Round",
+      "index": 7,
+      "oldYaw": 90.0,
+      "newYaw": 120.2855889082776,
+      "error": 30.28558890827759
+    },
+    {
+      "case": "Round",
+      "index": 8,
+      "oldYaw": 270.0,
+      "newYaw": 259.71741167973755,
+      "error": 10.282588320262448
+    },
+    {
+      "case": "Round",
+      "index": 9,
+      "oldYaw": 0.0,
+      "newYaw": 315.316059419509,
+      "error": 44.683940580491026
+    },
+    {
+      "case": "Round",
+      "index": 10,
+      "oldYaw": 270.0,
+      "newYaw": 253.5813173427478,
+      "error": 16.41868265725219
+    },
+    {
+      "case": "Round",
+      "index": 11,
+      "oldYaw": 270.0,
+      "newYaw": 298.769598360783,
+      "error": 28.769598360782993
+    },
+    {
+      "case": "Round",
+      "index": 12,
+      "oldYaw": 270.0,
+      "newYaw": 288.1620842271195,
+      "error": 18.16208422711952
+    },
+    {
+      "case": "Round",
+      "index": 13,
+      "oldYaw": 90.0,
+      "newYaw": 119.73368993351882,
+      "error": 29.733689933518804
+    },
+    {
+      "case": "Round",
+      "index": 14,
+      "oldYaw": 90.0,
+      "newYaw": 101.83868873871094,
+      "error": 11.838688738710943
+    },
+    {
+      "case": "Round",
+      "index": 15,
+      "oldYaw": 0.0,
+      "newYaw": 326.6443954289486,
+      "error": 33.3556045710514
+    },
+    {
+      "case": "Round",
+      "index": 16,
+      "oldYaw": 180.0,
+      "newYaw": 221.75143116259272,
+      "error": 41.75143116259272
+    },
+    {
+      "case": "Round",
+      "index": 17,
+      "oldYaw": 90.0,
+      "newYaw": 124.58944316618286,
+      "error": 34.58944316618286
+    },
+    {
+      "case": "Round",
+      "index": 18,
+      "oldYaw": 180.0,
+      "newYaw": 151.09293242616127,
+      "error": 28.90706757383873
+    },
+    {
+      "case": "Round",
+      "index": 19,
+      "oldYaw": 0.0,
+      "newYaw": 11.014888007439206,
+      "error": 11.014888007439197
+    },
+    {
+      "case": "Round",
+      "index": 20,
+      "oldYaw": 180.0,
+      "newYaw": 172.25133460404683,
+      "error": 7.748665395953168
+    },
+    {
+      "case": "Round",
+      "index": 21,
+      "oldYaw": 0.0,
+      "newYaw": 24.217147477736784,
+      "error": 24.217147477736773
+    },
+    {
+      "case": "Round",
+      "index": 22,
+      "oldYaw": 180.0,
+      "newYaw": 191.10633054286177,
+      "error": 11.10633054286177
+    },
+    {
+      "case": "Round",
+      "index": 23,
+      "oldYaw": 0.0,
+      "newYaw": 17.962757635876873,
+      "error": 17.96275763587687
+    },
+    {
+      "case": "Round",
+      "index": 24,
+      "oldYaw": 270.0,
+      "newYaw": 299.4062019696445,
+      "error": 29.406201969644485
+    },
+    {
+      "case": "Round",
+      "index": 25,
+      "oldYaw": 0.0,
+      "newYaw": 346.5328010856376,
+      "error": 13.467198914362427
+    },
+    {
+      "case": "Round",
+      "index": 26,
+      "oldYaw": 90.0,
+      "newYaw": 84.06032372883253,
+      "error": 5.939676271167457
+    },
+    {
+      "case": "Round",
+      "index": 27,
+      "oldYaw": 90.0,
+      "newYaw": 58.89213522110021,
+      "error": 31.107864778899796
+    },
+    {
+      "case": "Spreading",
+      "index": 0,
+      "oldYaw": 180.0,
+      "newYaw": 224.53515945870808,
+      "error": 44.53515945870808
+    },
+    {
+      "case": "Spreading",
+      "index": 1,
+      "oldYaw": 270.0,
+      "newYaw": 268.1690478431909,
+      "error": 1.8309521568090759
+    },
+    {
+      "case": "Spreading",
+      "index": 2,
+      "oldYaw": 90.0,
+      "newYaw": 133.71353523729613,
+      "error": 43.71353523729613
+    },
+    {
+      "case": "Spreading",
+      "index": 3,
+      "oldYaw": 0.0,
+      "newYaw": 14.754223737386024,
+      "error": 14.754223737386013
+    },
+    {
+      "case": "Spreading",
+      "index": 4,
+      "oldYaw": 0.0,
+      "newYaw": 321.12915746728123,
+      "error": 38.87084253271877
+    },
+    {
+      "case": "Spreading",
+      "index": 5,
+      "oldYaw": 0.0,
+      "newYaw": 39.15125981774949,
+      "error": 39.15125981774949
+    },
+    {
+      "case": "Spreading",
+      "index": 6,
+      "oldYaw": 180.0,
+      "newYaw": 179.9985945179617,
+      "error": 0.0014054820383080369
+    },
+    {
+      "case": "Spreading",
+      "index": 7,
+      "oldYaw": 270.0,
+      "newYaw": 247.28706984804813,
+      "error": 22.712930151951866
+    },
+    {
+      "case": "Spreading",
+      "index": 8,
+      "oldYaw": 0.0,
+      "newYaw": 333.4159886782155,
+      "error": 26.584011321784487
+    },
+    {
+      "case": "Spreading",
+      "index": 9,
+      "oldYaw": 90.0,
+      "newYaw": 50.87422366873048,
+      "error": 39.12577633126952
+    },
+    {
+      "case": "Spreading",
+      "index": 10,
+      "oldYaw": 180.0,
+      "newYaw": 173.13590010861168,
+      "error": 6.864099891388321
+    },
+    {
+      "case": "Spreading",
+      "index": 11,
+      "oldYaw": 180.0,
+      "newYaw": 157.0644916026648,
+      "error": 22.935508397335212
+    },
+    {
+      "case": "Spreading",
+      "index": 12,
+      "oldYaw": 0.0,
+      "newYaw": 38.07174530734828,
+      "error": 38.071745307348294
+    },
+    {
+      "case": "Spreading",
+      "index": 13,
+      "oldYaw": 270.0,
+      "newYaw": 297.3762275031435,
+      "error": 27.376227503143525
+    },
+    {
+      "case": "Spreading",
+      "index": 14,
+      "oldYaw": 0.0,
+      "newYaw": 346.11236514627575,
+      "error": 13.88763485372425
+    },
+    {
+      "case": "Spreading",
+      "index": 15,
+      "oldYaw": 180.0,
+      "newYaw": 136.81570415162176,
+      "error": 43.18429584837824
+    },
+    {
+      "case": "Spreading",
+      "index": 16,
+      "oldYaw": 0.0,
+      "newYaw": 39.34120950748852,
+      "error": 39.341209507488514
+    },
+    {
+      "case": "Spreading",
+      "index": 17,
+      "oldYaw": 90.0,
+      "newYaw": 116.23398799770654,
+      "error": 26.23398799770655
+    },
+    {
+      "case": "Spreading",
+      "index": 18,
+      "oldYaw": 270.0,
+      "newYaw": 251.74331768630657,
+      "error": 18.25668231369343
+    },
+    {
+      "case": "Spreading",
+      "index": 19,
+      "oldYaw": 90.0,
+      "newYaw": 102.59673668704247,
+      "error": 12.596736687042466
+    },
+    {
+      "case": "Spreading",
+      "index": 20,
+      "oldYaw": 180.0,
+      "newYaw": 203.98301507622404,
+      "error": 23.983015076224035
+    },
+    {
+      "case": "Spreading",
+      "index": 21,
+      "oldYaw": 270.0,
+      "newYaw": 301.89852525362426,
+      "error": 31.898525253624257
+    },
+    {
+      "case": "Spreading",
+      "index": 22,
+      "oldYaw": 180.0,
+      "newYaw": 200.8293615813259,
+      "error": 20.829361581325912
+    },
+    {
+      "case": "Spreading",
+      "index": 23,
+      "oldYaw": 90.0,
+      "newYaw": 73.36041031025053,
+      "error": 16.63958968974947
+    },
+    {
+      "case": "Spreading",
+      "index": 24,
+      "oldYaw": 270.0,
+      "newYaw": 255.09094751968328,
+      "error": 14.909052480316717
+    },
+    {
+      "case": "Spreading",
+      "index": 25,
+      "oldYaw": 180.0,
+      "newYaw": 148.148180190565,
+      "error": 31.851819809435
+    },
+    {
+      "case": "Spreading",
+      "index": 26,
+      "oldYaw": 90.0,
+      "newYaw": 90.76574815923318,
+      "error": 0.7657481592331692
+    },
+    {
+      "case": "Spreading",
+      "index": 27,
+      "oldYaw": 270.0,
+      "newYaw": 230.89439422451358,
+      "error": 39.105605775486424
+    },
+    {
+      "case": "Irregular",
+      "index": 0,
+      "oldYaw": 90.0,
+      "newYaw": 112.75517918073088,
+      "error": 22.755179180730863
+    },
+    {
+      "case": "Irregular",
+      "index": 1,
+      "oldYaw": 270.0,
+      "newYaw": 239.70953290572425,
+      "error": 30.290467094275755
+    },
+    {
+      "case": "Irregular",
+      "index": 2,
+      "oldYaw": 90.0,
+      "newYaw": 51.80907991580777,
+      "error": 38.190920084192214
+    },
+    {
+      "case": "Irregular",
+      "index": 3,
+      "oldYaw": 0.0,
+      "newYaw": 349.43342306463563,
+      "error": 10.566576935364367
+    },
+    {
+      "case": "Irregular",
+      "index": 4,
+      "oldYaw": 90.0,
+      "newYaw": 125.581002856071,
+      "error": 35.581002856070995
+    },
+    {
+      "case": "Irregular",
+      "index": 5,
+      "oldYaw": 270.0,
+      "newYaw": 289.5754459399532,
+      "error": 19.575445939953227
+    },
+    {
+      "case": "Irregular",
+      "index": 6,
+      "oldYaw": 180.0,
+      "newYaw": 151.40040723144892,
+      "error": 28.599592768551076
+    },
+    {
+      "case": "Irregular",
+      "index": 7,
+      "oldYaw": 0.0,
+      "newYaw": 21.934307213677155,
+      "error": 21.934307213677158
+    },
+    {
+      "case": "Irregular",
+      "index": 8,
+      "oldYaw": 180.0,
+      "newYaw": 154.86125071968632,
+      "error": 25.138749280313675
+    },
+    {
+      "case": "Irregular",
+      "index": 9,
+      "oldYaw": 270.0,
+      "newYaw": 253.40477039634456,
+      "error": 16.59522960365544
+    },
+    {
+      "case": "Irregular",
+      "index": 10,
+      "oldYaw": 90.0,
+      "newYaw": 114.52328946914781,
+      "error": 24.523289469147812
+    },
+    {
+      "case": "Irregular",
+      "index": 11,
+      "oldYaw": 270.0,
+      "newYaw": 226.90556456877107,
+      "error": 43.09443543122893
+    },
+    {
+      "case": "Irregular",
+      "index": 12,
+      "oldYaw": 0.0,
+      "newYaw": 0.6236808025913009,
+      "error": 0.6236808025913092
+    },
+    {
+      "case": "Irregular",
+      "index": 13,
+      "oldYaw": 90.0,
+      "newYaw": 74.95214012667488,
+      "error": 15.047859873325137
+    },
+    {
+      "case": "Irregular",
+      "index": 14,
+      "oldYaw": 180.0,
+      "newYaw": 194.10314729819183,
+      "error": 14.103147298191828
+    },
+    {
+      "case": "Irregular",
+      "index": 15,
+      "oldYaw": 0.0,
+      "newYaw": 326.01831718130154,
+      "error": 33.98168281869846
+    },
+    {
+      "case": "Irregular",
+      "index": 16,
+      "oldYaw": 0.0,
+      "newYaw": 42.3452302803439,
+      "error": 42.34523028034391
+    },
+    {
+      "case": "Irregular",
+      "index": 17,
+      "oldYaw": 0.0,
+      "newYaw": 11.93494226323412,
+      "error": 11.93494226323412
+    },
+    {
+      "case": "Irregular",
+      "index": 18,
+      "oldYaw": 180.0,
+      "newYaw": 189.04563267672557,
+      "error": 9.045632676725575
+    },
+    {
+      "case": "Irregular",
+      "index": 19,
+      "oldYaw": 270.0,
+      "newYaw": 269.939006629572,
+      "error": 0.0609933704279797
+    },
+    {
+      "case": "Irregular",
+      "index": 20,
+      "oldYaw": 180.0,
+      "newYaw": 141.43179867948592,
+      "error": 38.56820132051408
+    },
+    {
+      "case": "Irregular",
+      "index": 21,
+      "oldYaw": 270.0,
+      "newYaw": 238.8005542340905,
+      "error": 31.199445765909502
+    },
+    {
+      "case": "Irregular",
+      "index": 22,
+      "oldYaw": 180.0,
+      "newYaw": 180.66963506065355,
+      "error": 0.6696350606535475
+    },
+    {
+      "case": "Irregular",
+      "index": 23,
+      "oldYaw": 0.0,
+      "newYaw": 328.97257549344,
+      "error": 31.02742450656001
+    }
+  ],
+  "syntheticChecks": [
+    {
+      "template": 0,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0027309584596459935
+    },
+    {
+      "template": 0,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.003881008885526893
+    },
+    {
+      "template": 0,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.002145546223967232
+    },
+    {
+      "template": 0,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.002892817022650429
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.003396366671164608
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.0033643224990028697
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0027470184499786
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.002970258283732763
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0019617857992808574
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.0029218374845031425
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.003139482447918951
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.003099529112475685
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0025498934831177378
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.00268096491317249
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0019153716243491825
+    },
+    {
+      "template": 0,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.003944224818314024
+    },
+    {
+      "template": 1,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0032991972620295407
+    },
+    {
+      "template": 1,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.0036422167118942417
+    },
+    {
+      "template": 1,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.002949135470447617
+    },
+    {
+      "template": 1,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.00243029596079547
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.002703367029068371
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.003736314323224299
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0032716534852919033
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.0031751096001944035
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.002841141739648445
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 6.218410083280723e-05
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0029811843360799672
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.0033995193174298777
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.003509848739734145
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.0031719322052392585
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0039210555534493485
+    },
+    {
+      "template": 1,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.004252957111077982
+    },
+    {
+      "template": 2,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0026539803956487917
+    },
+    {
+      "template": 2,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.003931836728702787
+    },
+    {
+      "template": 2,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0022604524067481035
+    },
+    {
+      "template": 2,
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.002600839921402809
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.004149572870576046
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.0030154120120379213
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0019671340025304573
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        0,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.0020402176501340685
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.003563572595149611
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.003050451341191862
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0030981598257856513
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        0
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.0035400629061065336
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Elevation",
+      "relativeAreaChange": 0.0048379137024721075
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Side",
+      "relativeAreaChange": 0.003552905674100826
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Plan",
+      "relativeAreaChange": 0.0037990879088226626
+    },
+    {
+      "template": 2,
+      "angles": [
+        37,
+        29,
+        -24
+      ],
+      "view": "Axonometric",
+      "relativeAreaChange": 0.0036773130256585462
+    }
+  ]
+}

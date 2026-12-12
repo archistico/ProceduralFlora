@@ -1,0 +1,442 @@
+{
+  "method": "Independent numerical reimplementation, not C# execution or real crown render",
+  "maps": 48,
+  "normalSamples": 28009,
+  "maxResidual": 8.89832916017852e-08,
+  "minFacing": 0.012962772628980738,
+  "maxUnitError": 4.440892098500626e-16,
+  "rows": [
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Elevation",
+      "hits": 791,
+      "maxResidual": 8.345742624760177e-08,
+      "minFacing": 0.088023582289668,
+      "maxUnitError": 3.3306690738754696e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Side",
+      "hits": 312,
+      "maxResidual": 5.4485027489725724e-08,
+      "minFacing": 0.03836541290870058,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 6.785249882790279e-08,
+      "minFacing": 0.01736118012306966,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Axonometric",
+      "hits": 670,
+      "maxResidual": 7.661609675857495e-08,
+      "minFacing": 0.05382432456283852,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Elevation",
+      "hits": 312,
+      "maxResidual": 4.470082104468531e-08,
+      "minFacing": 0.048036758197260956,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Side",
+      "hits": 791,
+      "maxResidual": 8.345742624760177e-08,
+      "minFacing": 0.088023582289668,
+      "maxUnitError": 3.3306690738754696e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 6.785249882790279e-08,
+      "minFacing": 0.017361180123080338,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Axonometric",
+      "hits": 567,
+      "maxResidual": 5.114201762079773e-08,
+      "minFacing": 0.012962772628980738,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Elevation",
+      "hits": 791,
+      "maxResidual": 8.834447040584337e-08,
+      "minFacing": 0.08827234633326868,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Side",
+      "hits": 312,
+      "maxResidual": 4.470082104468531e-08,
+      "minFacing": 0.048036758197260956,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 6.785249882790279e-08,
+      "minFacing": 0.017361180123239565,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Axonometric",
+      "hits": 651,
+      "maxResidual": 7.156564325871972e-08,
+      "minFacing": 0.06666054677137798,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Elevation",
+      "hits": 312,
+      "maxResidual": 5.4485027156658816e-08,
+      "minFacing": 0.038365412908816315,
+      "maxUnitError": 3.3306690738754696e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Side",
+      "hits": 791,
+      "maxResidual": 8.834447040584337e-08,
+      "minFacing": 0.08827234633326868,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 6.785249866136933e-08,
+      "minFacing": 0.017361180123069427,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Axonometric",
+      "hits": 553,
+      "maxResidual": 5.68069804529614e-08,
+      "minFacing": 0.07107408080945274,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Elevation",
+      "hits": 705,
+      "maxResidual": 8.824548245467413e-08,
+      "minFacing": 0.05822404175424308,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Side",
+      "hits": 381,
+      "maxResidual": 6.34575146096772e-08,
+      "minFacing": 0.03788956257818026,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Plan",
+      "hits": 616,
+      "maxResidual": 7.834640298742812e-08,
+      "minFacing": 0.02246399014966987,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Axonometric",
+      "hits": 585,
+      "maxResidual": 7.710439018371319e-08,
+      "minFacing": 0.06354623956634144,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Elevation",
+      "hits": 381,
+      "maxResidual": 5.49919663805909e-08,
+      "minFacing": 0.03371383989435719,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Side",
+      "hits": 705,
+      "maxResidual": 8.824548245467413e-08,
+      "minFacing": 0.05822404175424308,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Plan",
+      "hits": 616,
+      "maxResidual": 7.834640298742812e-08,
+      "minFacing": 0.022463990149674425,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Axonometric",
+      "hits": 627,
+      "maxResidual": 6.984402933785105e-08,
+      "minFacing": 0.028804518008860493,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Elevation",
+      "hits": 705,
+      "maxResidual": 7.497154740077061e-08,
+      "minFacing": 0.05867224952097608,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Side",
+      "hits": 381,
+      "maxResidual": 5.49919663805909e-08,
+      "minFacing": 0.03371383989435719,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Plan",
+      "hits": 616,
+      "maxResidual": 7.834640298742812e-08,
+      "minFacing": 0.022463990149512347,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Axonometric",
+      "hits": 587,
+      "maxResidual": 6.09475482971078e-08,
+      "minFacing": 0.024414798892400072,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Elevation",
+      "hits": 381,
+      "maxResidual": 6.345751437653036e-08,
+      "minFacing": 0.0378895625781883,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Side",
+      "hits": 705,
+      "maxResidual": 7.497154740077061e-08,
+      "minFacing": 0.05867224952097608,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Plan",
+      "hits": 616,
+      "maxResidual": 7.834640229908984e-08,
+      "minFacing": 0.022463990149513325,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Axonometric",
+      "hits": 563,
+      "maxResidual": 8.89832916017852e-08,
+      "minFacing": 0.07178974537399105,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Elevation",
+      "hits": 754,
+      "maxResidual": 8.375465938570415e-08,
+      "minFacing": 0.047747013183712245,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Side",
+      "hits": 368,
+      "maxResidual": 7.06259344340765e-08,
+      "minFacing": 0.04380828323916632,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 8.374323889545621e-08,
+      "minFacing": 0.04942700376755142,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Axonometric",
+      "hits": 580,
+      "maxResidual": 7.652818208875463e-08,
+      "minFacing": 0.05265365384366036,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Elevation",
+      "hits": 368,
+      "maxResidual": 4.886472693144128e-08,
+      "minFacing": 0.022675353218614278,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Side",
+      "hits": 754,
+      "maxResidual": 8.375465938570415e-08,
+      "minFacing": 0.047747013183712245,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 8.374323889545621e-08,
+      "minFacing": 0.04942700376755165,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Axonometric",
+      "hits": 524,
+      "maxResidual": 6.808862273999239e-08,
+      "minFacing": 0.04999281023876894,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Elevation",
+      "hits": 754,
+      "maxResidual": 8.35624149431169e-08,
+      "minFacing": 0.048812108051775494,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Side",
+      "hits": 368,
+      "maxResidual": 4.886472693144128e-08,
+      "minFacing": 0.022675353218614278,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 8.374323889545621e-08,
+      "minFacing": 0.049427003767480576,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Axonometric",
+      "hits": 736,
+      "maxResidual": 7.784170676927716e-08,
+      "minFacing": 0.11515526272411997,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Elevation",
+      "hits": 368,
+      "maxResidual": 7.062593487816571e-08,
+      "minFacing": 0.04380828323917193,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Side",
+      "hits": 754,
+      "maxResidual": 8.35624149431169e-08,
+      "minFacing": 0.048812108051775494,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Plan",
+      "hits": 630,
+      "maxResidual": 8.374323889545621e-08,
+      "minFacing": 0.049427003767537205,
+      "maxUnitError": 4.440892098500626e-16
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Axonometric",
+      "hits": 618,
+      "maxResidual": 6.496460080995803e-08,
+      "minFacing": 0.036310189892858356,
+      "maxUnitError": 3.3306690738754696e-16
+    }
+  ]
+}

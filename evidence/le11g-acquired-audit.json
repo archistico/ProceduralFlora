@@ -1,0 +1,135 @@
+{
+  "Release": "LE11G R1",
+  "SourceArchiveSha256": "55a15b915b973c1b6f0e00c7d67cfa9bf1b3a9be0b2abd6b2cff6cebc602f40a",
+  "InputPackageManifest": 260,
+  "OuterManifest": 125,
+  "InnerManifest": 122,
+  "ReportedViewHashesVerified": 120,
+  "ReportDepthRowsReconciled": 48,
+  "FixedCentreScalePairs": 80,
+  "ReportedControls": {
+    "LayoutChecks": 3,
+    "CalibrationChecks": 80,
+    "RotationChecks": 320,
+    "FieldChecks": 4800,
+    "MaxFieldError": 1.4155343563970746e-15,
+    "NeutralInkChecks": 48,
+    "NormalMaps": 1008,
+    "NormalSamples": 268238,
+    "MaxResidual": 1.347427935893819e-07,
+    "MinFacing": 0.007379981741735942
+  },
+  "Orientation": {
+    "Quadrant": {
+      "Count": 80,
+      "DistinctYaw": 4,
+      "MinPitch": 0,
+      "MaxPitch": 0,
+      "MinRoll": 0,
+      "MaxRoll": 0,
+      "MaxRadialError": 44.683940580491026
+    },
+    "Yaw": {
+      "Count": 80,
+      "DistinctYaw": 80,
+      "MinPitch": 0,
+      "MaxPitch": 0,
+      "MinRoll": 0,
+      "MaxRoll": 0,
+      "MaxRadialError": 0
+    },
+    "YawPitch": {
+      "Count": 80,
+      "DistinctYaw": 80,
+      "MinPitch": -35,
+      "MaxPitch": 35,
+      "MinRoll": 0,
+      "MaxRoll": 0,
+      "MaxRadialError": 0
+    },
+    "YawPitchRoll": {
+      "Count": 80,
+      "DistinctYaw": 80,
+      "MinPitch": -35,
+      "MaxPitch": 35,
+      "MinRoll": -26.752161900512874,
+      "MaxRoll": 29.583380590192974,
+      "MaxRadialError": 0
+    }
+  },
+  "PitchAtLimit": 33,
+  "PitchAtLimitPercent": 41.25,
+  "DepthByVariant": [
+    {
+      "Variant": "Quadrant",
+      "Overlaps": 11128,
+      "Disagreements": 1041,
+      "Significant": 966,
+      "Percent": 8.68080517613228,
+      "MaxGapMetres": 3.3371001083652643
+    },
+    {
+      "Variant": "Yaw",
+      "Overlaps": 11006,
+      "Disagreements": 1054,
+      "Significant": 983,
+      "Percent": 8.931491913501727,
+      "MaxGapMetres": 3.363876944769374
+    },
+    {
+      "Variant": "YawPitch",
+      "Overlaps": 11002,
+      "Disagreements": 1007,
+      "Significant": 942,
+      "Percent": 8.56207962188693,
+      "MaxGapMetres": 2.9844599656655086
+    },
+    {
+      "Variant": "YawPitchRoll",
+      "Overlaps": 10983,
+      "Disagreements": 992,
+      "Significant": 917,
+      "Percent": 8.349267049075845,
+      "MaxGapMetres": 3.5946412770559037
+    }
+  ],
+  "DepthTotal": {
+    "Overlaps": 44119,
+    "Disagreements": 4094,
+    "Significant": 3808,
+    "ThresholdMetres": 0.05
+  },
+  "WorstPercentage": {
+    "Case": "Round",
+    "View": "Axonometric",
+    "Variant": "Quadrant",
+    "Overlaps": 852,
+    "Disagreements": 177,
+    "Significant": 171,
+    "SignificantPercent": 20.070422535211268,
+    "MaxGapWorldUnits": 16.422770031843008,
+    "MaxGapMetres": 1.6422770031843008
+  },
+  "WorstGap": {
+    "Case": "Round",
+    "View": "Side",
+    "Variant": "YawPitchRoll",
+    "Overlaps": 823,
+    "Disagreements": 87,
+    "Significant": 80,
+    "SignificantPercent": 9.720534629404618,
+    "MaxGapWorldUnits": 35.946412770559036,
+    "MaxGapMetres": 3.5946412770559037
+  },
+  "MaxReportedConvergence": {
+    "Case": "Spreading",
+    "View": "Plan",
+    "Variant": "YawPitchRoll",
+    "Index": 0,
+    "RelativeAreaChange": 0.004752634278168744
+  },
+  "OriginalFIncluded": false,
+  "ProductionFilesUnchanged": 132,
+  "VisualSelection": "Open; independent qualitative review only",
+  "NewDotnetTestsExecuted": false
+}

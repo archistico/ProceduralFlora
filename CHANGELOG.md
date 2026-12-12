@@ -4,6 +4,12 @@ Major milestones only. Detailed historical changes and original reference files 
 
 | Release | Summary |
 |---|---|
+| LE11G R1 | Acquired the original Windows F1 evidence (125/125 outer, 122/122 inner, 120/120 SVG report hashes); verified 48 depth rows, 33/80 pitch clamps and residual radial arrangement. Updated LE12A–C gates, no code, test or tool changes. |
+| LE11G | Evidence consolidation without regeneration; F1 reported passed, original outputs still to acquire. Depth audit aggregation and staged LE12 integration contract; production, tests and previous labs unchanged. |
+| LE11F1 | Continuous radial yaw, incremental terminal-based pitch and seeded axial roll in an isolated rigid-rotation lab; frozen mass centres/scales, neutral/ink comparisons, real LE11E evidence acquired. No production/test changes; Windows execution reported passed subsequently, original F1 evidence pending. |
+| LE11F | Isolated 2×2×2 ink ablation on the unchanged O2/Crown geometry; sampled selective edges, Legacy Arc marks, separate hatch, sampled depth-order audit and SVG layer invariance checks. LE11E received positive general user feedback. No production/test changes; .NET execution pending. |
+| LE11E | Isolated fixed-world-light comparison on D4 O2 crowns (Flat/Direct/Wrap/Crown); local front-ray roots, numerical normals, vector tonal bands and 12 geometry invariance checks. 48 independent normal maps verified; .NET execution pending. D4 gate reported passed by user. Production/tests unchanged. |
+| LE11D4 | Isolated real-crown comparison of skeleton, Legacy, Enhanced and O1/O2 with shared centres, orthogonal-area calibration and fixed scale. 96 independent template checks; .NET execution pending. Production/tests unchanged. |
 | LE11D3 | Isolated implicit blend of three independently curved lobes, sampled vector contours retaining multiple loops; 48 projections independently checked. .NET execution pending; production and tests unchanged. |
 | LE11D2 | Isolated cubic 3D spline sweep with tangent-oriented sections, nonperiodic profile, conservative separation guard and numerical normal checks. 60 projections independently checked; .NET execution pending. Production/tests unchanged. |
 | LE11D1 | Isolated C# curved-volume lab G0–G3; 48 projections independently checked mathematically; Windows execution reported OK by user, original report not acquired. Production and tests unchanged. |

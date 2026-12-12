@@ -1,4 +1,4 @@
-# Stato corrente — LE11D3 (laboratori isolati; produzione LE11C2)
+# Stato corrente — LE11G R1 (laboratori isolati; produzione LE11C2)
 
 **Stop allo sviluppo estetico.** L'utente l'11/12/2026 ha segnalato un peggioramento dopo LE10 e ha richiesto il passaggio a nuova chat. Non ha approvato la resa Enhanced. La gerarchia dimensionale non va estesa automaticamente. LE11C2 rimuove esclusivamente la gerarchia LE10 dopo il laboratorio acquisito; nessuna nuova geometria o modifica ai test.
 
@@ -25,4 +25,16 @@
 
 **LE11D2:** implementato laboratorio spline 3D S0/D/S1/S2/S3, verifica indipendente 60/60 proiezioni, frame e normali campionate, margini positivi; esecuzione .NET da acquisire. Vedere [CURVED_MASS_LAB](CURVED_MASS_LAB.md). Nessuna integrazione o nuova accettazione estetica.
 
-**LE11D3:** laboratorio isolato di fusione implicita di lobi curvi O0–O3, 48 proiezioni indipendenti, .NET e review estetica da acquisire. LE11D2 ancora senza esito Windows documentato. Produzione/test invariati. Vedere CURVED_MASS_LAB.
+**LE11D3:** laboratorio isolato di fusione implicita di lobi curvi O0–O3, 48 proiezioni indipendenti; riscontro positivo dell’utente, senza report Windows o preferenza specifica. LE11D2 ancora senza esito Windows documentato.
+
+**LE11D4:** laboratorio chioma con snapshot reali Legacy/Enhanced e O1/O2, 60 SVG attesi, 96 verifiche numeriche indipendenti dei template. Esecuzione/test riportati superati dall’utente; report e tavole originali non acquisiti, preferenza estetica specifica non dichiarata. Produzione/test invariati. Vedere CURVED_MASS_LAB.
+
+**LE11E:** laboratorio isolato sulla stessa geometria O2 con luce fisica fissa e quattro modelli tonali; 72 SVG attesi, 12 verifiche invarianti geometriche. 48 mappe indipendenti e 28.009 normali campionate; riscontro positivo generale utente, report Windows acquisito in LE11F1, scelta di variante non acquisita. Nessuna modifica produttiva.
+
+**LE11F:** laboratorio isolato 2×2×2 su O2 e Crown; contorno completo/selettivo, archi Legacy, tratteggio sperimentale indipendente. 120 SVG attesi, 12 controlli geometrici, 12 gruppi di isolamento dei livelli effettivi e 12 audit di profondità. Verifica indipendente dei quattro casi sintetici del contorno, non esecuzione .NET. Produzione/test e precedenti laboratori invariati. Vedere CURVED_MASS_LAB.
+
+**LE11F1:** l’utente segnala orientamenti solo 0°/90° in pianta. Evidenza originale LE11E acquisita: 74/74 hash, 80 masse, quattro yaw cardinali; ricostruzione radiale continua: 80/80 non cardinali, 80 valori distinti, deviazione precedente max 44,68394°. Laboratorio nuovo con quattro rotazioni rigide incrementali, scala e centri fissi, 120 SVG attesi; pitch da terminale più vicino (proxy), roll assiale deterministico. Verifica matematica indipendente 384 campioni campo e 48 proiezioni; build/esecuzione Windows non effettuate qui. Nessuna variazione produttiva o ai test. L’esito Windows di F non è documentato. F1 esito OK riportato il 12/12/2026; report e SVG originali acquisiti e verificati in LE11G R1.
+
+**LE11G:** consolidamento documentale, strumento di raccolta output F1/F esistenti senza rigenerazione, piano LE12 a gate separati. Scelte visive e profondità ancora aperte. Vedere [LE11G_CONSOLIDAMENTO](LE11G_CONSOLIDAMENTO.md). Produzione LE11C2 e test invariati; nessuna integrazione.
+
+**LE11G R1:** acquisito archivio originale Windows F1, CRC OK, manifest 125/125 e 122/122, 120/120 SVG verificati anche contro report, 48/48 audit profondità riconciliati. Yaw continuo effettivo 80/80, pitch al limite ±35° in 33/80 casi. Disaccordi significativi (>0,05 m) 3.808/44.119 campioni sovrapposti (8,63%); max locale 20,07%, gap massimo 3,59 m. F originale assente. Esame visivo: ortogonalità eliminata, radialità eccessiva e alcune forme troppo allungate; nessuna selezione utente definitiva. LE12A candidato prossimo, non ancora implementato. Produzione LE11C2 e test invariati; non ripetere gate o benchmark per il solo checkpoint.

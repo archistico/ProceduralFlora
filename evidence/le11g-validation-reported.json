@@ -1,0 +1,14 @@
+{
+  "release": "LE11F1",
+  "reportedBy": "user",
+  "reportedOn": "2026-12-12",
+  "verbatim": "test ok, continuiamo",
+  "scope": "orientation laboratory; exact counters not received",
+  "originalReportAcquired": false,
+  "originalSvgAcquired": false,
+  "visualVariantSelected": false,
+  "productionBaseline": "LE11C2",
+  "productionAndTestFilesIdenticalToC2": 132,
+  "inputPackageManifestVerified": 257,
+  "originalEManifestVerified": 74
+}

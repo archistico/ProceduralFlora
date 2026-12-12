@@ -1,4 +1,4 @@
-# Collaudo e criteri di accettazione — LE11D3 / produzione LE11C2
+# Collaudo e criteri di accettazione — LE11F1 / produzione LE11C2
 
 .NET 10 SDK, NuGet e PowerShell su Windows. Test LE10 invariati; rimossa la sola gerarchia in LE11C2. Eseguire dalla cartella ProceduralFlora:
 
@@ -79,3 +79,27 @@ LE11D1 eseguito e pagina aperta con esito OK riportato dall’utente (12/12/2026
 ## LE11D3 — laboratorio raccordo implicito
 
 Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11d3-organic.ps1`. Attesi 48 SVG, manifest output 50/50, 6 overlap, 9 bound, 36 monotonicità. Compilazione separata con -warnaserror e XML; controllo convergenza di area e anelli chiusi. Vedere CURVED_MASS_LAB. Non ripetere il gate 575 per questo incremento. LE11D2 e LE11D3 esecuzioni Windows non acquisite.
+
+## LE11D4 — laboratorio chioma
+
+Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11d4-crown.ps1`. Attesi 60 SVG, manifest output 62/62, 3 confronti layout Legacy/Enhanced, una calibrazione per massa e verifiche template. Compilazione separata con -warnaserror; nessun gate produttivo o benchmark. Il giudizio positivo su D3 non sostituisce un report Windows. Vedere CURVED_MASS_LAB per contratto e limiti.
+
+## LE11E — laboratorio illuminazione
+
+D4 test riportati passati dall’utente, report originale non acquisito. Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11e-light.ps1`; attesi 72 SVG, manifest output 74/74, tre confronti layout, 12 invarianti O2 e mappe di normali non vuote. Aprire `artifacts/le11e-light-review/index.html`. Compilazione separata con -warnaserror; nessun gate produttivo o benchmark. Inviare output se utile per confronto; vedere CURVED_MASS_LAB.
+
+## LE11F — laboratorio segno grafico
+
+LE11E: riscontro positivo generale utente; report acquisito successivamente in LE11F1. Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11f-ink.ps1`; aprire `artifacts/le11f-ink-review/index.html`. Attesi 120 SVG, report e index, manifest output 122/122. Tre layout, 12 invarianti O2, 12 gruppi di controlli sulle effettive sequenze XML di base, definizioni tonali e livelli di segno; 12 audit ink e 12 depth. Autocontrollo preliminare con quadrati sintetici, sovrapposizioni e foro. Build separata con -warnaserror, XML attivo. Nessun gate produttivo o benchmark da ripetere. Inviare output se utile per LE11G.
+
+## LE11F1 — orientamento
+
+Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11f1-orientation.ps1` e aprire `artifacts/le11f1-orientation-review/index.html`. Attesi 120 SVG, manifest output 122/122, 3 parità layout, 80 calibrazioni (per gli esemplari E), 320 rotazioni rigide, 4.800 campioni campo/asse, 48 convergenze rappresentative 64/96 e 48 confronti dei supporti SVG Neutral/Ink. Lo script valida anche invarianza di centro/scala e isolamento delle tre rotazioni; usa conteggi dinamici per massa. Build con `-warnaserror`, script ASCII. L’output registra audit profondità, residui e normali campionate, non occlusione risolta. Per output già presente scegliere `-OutDirectory` nuovo. Non ripetere gate 575 né benchmark. F1 non è stato compilato/eseguito localmente; report F resta da acquisire per consolidamento.
+
+## LE11G — consolidamento senza rigenerazione
+
+F1 test OK riportati dall’utente il 12/12/2026; contatori reali e report acquisiti in LE11G R1. Raccolta già completata per F1; non ripeterla per riprendere LE12A. Eseguire `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\review-le11g-consolidation.ps1` su output esistenti. F1 necessario, F facoltativo; `-OrientationDirectory`, `-InkDirectory` e `-OutDirectory` configurabili. Verifica 122 hash per laboratorio, 120 SVG, 48 audit F1 e 12 F se presente; copia bytes originali, produce index/summary/manifest e ZIP di evidenza verificato (126 file con F1, 249 con F). Nessuna compilazione o rigenerazione, nessun gate produttivo o benchmark. Il tool è nuovo e verificato staticamente, non eseguito PowerShell qui. Vedere LE11G_CONSOLIDAMENTO.
+
+## LE11G R1 — acquisizione conclusiva
+
+Verificati 125/125 hash esterni, 122/122 interni, 120/120 hash SVG nel report, 48/48 righe depth e 80/80 centri/scale invarianti tra le quattro configurazioni. I contatori di esecuzione del laboratorio sono riportati dal report originale, non rieseguiti. Nessun nuovo gate .NET. F originale facoltativo assente, non dedurre isolamento dei livelli dal confronto Ink. Per LE12A aggiungere controlli di distribuzione dell’orientamento, saturazione, ingombro per vista, proporzioni, terminali e terreno; per LE12B/C controllare front-hit e inversioni di precedenza locali, inclusi fill e fori. Vedere LE11G_CONSOLIDAMENTO.

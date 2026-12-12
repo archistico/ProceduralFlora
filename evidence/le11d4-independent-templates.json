@@ -1,0 +1,871 @@
+{
+  "method": "Independent numpy evaluation of template projection fields and triangle areas; not .NET, no production tree snapshots",
+  "checks": 96,
+  "maxRelativeAreaChange": 0.006840562949050888,
+  "rows": [
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 110.00689403888812,
+      "fine": 110.36542371824184,
+      "relativeAreaChange": 0.0032485688658164813
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 110.81673140994667,
+      "fine": 111.12019604938526,
+      "relativeAreaChange": 0.0027309584596459935
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 42.81650989764348,
+      "fine": 42.984951476722635,
+      "relativeAreaChange": 0.003918617406614366
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 43.77662928606184,
+      "fine": 43.947188715962426,
+      "relativeAreaChange": 0.003881008885527115
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 86.65063913906926,
+      "fine": 86.72182461087915,
+      "relativeAreaChange": 0.0008208484096051682
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.93135238101299,
+      "fine": 88.12041881285165,
+      "relativeAreaChange": 0.0021455462239711176
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 93.47959676235433,
+      "fine": 93.83649278225258,
+      "relativeAreaChange": 0.0038033819180179895
+    },
+    {
+      "template": "Arch",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 94.20734088443398,
+      "fine": 94.48065613481194,
+      "relativeAreaChange": 0.002892817022650429
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 42.94029429151296,
+      "fine": 43.03710737018965,
+      "relativeAreaChange": 0.0022495256905613603
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 43.879216328279206,
+      "fine": 43.98068957336149,
+      "relativeAreaChange": 0.002307222694019395
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 110.00689403888812,
+      "fine": 110.36542371824184,
+      "relativeAreaChange": 0.0032485688658164813
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 110.81673140994667,
+      "fine": 111.12019604938526,
+      "relativeAreaChange": 0.0027309584596459935
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 86.57061827671563,
+      "fine": 86.71718703092925,
+      "relativeAreaChange": 0.0016901926738160933
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.91402570331232,
+      "fine": 88.11712040022903,
+      "relativeAreaChange": 0.00230482675777699
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 77.55150548716894,
+      "fine": 77.9501816660518,
+      "relativeAreaChange": 0.005114499676098783
+    },
+    {
+      "template": "Arch",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 79.21567645091473,
+      "fine": 79.46453832973867,
+      "relativeAreaChange": 0.003131735036215666
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 110.10773984032906,
+      "fine": 110.36326979986704,
+      "relativeAreaChange": 0.0023153532873877447
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 110.91253388681366,
+      "fine": 111.14080119669578,
+      "relativeAreaChange": 0.0020538569762343917
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 42.94029429151296,
+      "fine": 43.03710737018965,
+      "relativeAreaChange": 0.0022495256905613603
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 43.879216328279206,
+      "fine": 43.98068957336149,
+      "relativeAreaChange": 0.002307222694019395
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 86.65063913906926,
+      "fine": 86.72182461087917,
+      "relativeAreaChange": 0.0008208484096052793
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.93135238101296,
+      "fine": 88.12041881285165,
+      "relativeAreaChange": 0.0021455462239714507
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 90.42945643783885,
+      "fine": 90.60466564298842,
+      "relativeAreaChange": 0.0019337768525072851
+    },
+    {
+      "template": "Arch",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 91.32739793825885,
+      "fine": 91.50658101609528,
+      "relativeAreaChange": 0.001958144166755771
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 42.81650989764348,
+      "fine": 42.984951476722635,
+      "relativeAreaChange": 0.003918617406614366
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 43.77662928606184,
+      "fine": 43.94718871596243,
+      "relativeAreaChange": 0.0038810088855272262
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 110.10773984032906,
+      "fine": 110.36326979986704,
+      "relativeAreaChange": 0.0023153532873877447
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 110.91253388681366,
+      "fine": 111.14080119669578,
+      "relativeAreaChange": 0.0020538569762343917
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 86.57061827671563,
+      "fine": 86.71718703092927,
+      "relativeAreaChange": 0.0016901926738163153
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.91402570331232,
+      "fine": 88.11712040022903,
+      "relativeAreaChange": 0.00230482675777699
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 76.1023075303449,
+      "fine": 76.34075490961683,
+      "relativeAreaChange": 0.0031234611126683687
+    },
+    {
+      "template": "Arch",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 77.22352129734193,
+      "fine": 77.47972072511607,
+      "relativeAreaChange": 0.003306664316500063
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 98.39955028395387,
+      "fine": 98.68379475336464,
+      "relativeAreaChange": 0.0028803560921137894
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 99.03548901053395,
+      "fine": 99.36330816477738,
+      "relativeAreaChange": 0.0032991972620295407
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 52.74176794634942,
+      "fine": 52.94600859751742,
+      "relativeAreaChange": 0.0038575268764938775
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 53.53013844359111,
+      "fine": 53.72581952131184,
+      "relativeAreaChange": 0.0036422167118941307
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 84.58340380619444,
+      "fine": 84.83478333594103,
+      "relativeAreaChange": 0.002963165813144597
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 85.83144532106202,
+      "fine": 86.08532259942491,
+      "relativeAreaChange": 0.002949135470447617
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 81.06127724783222,
+      "fine": 81.28208283887342,
+      "relativeAreaChange": 0.0027165346079885966
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 82.24596195281984,
+      "fine": 82.44633093788056,
+      "relativeAreaChange": 0.002430295960795248
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 52.771358934743795,
+      "fine": 52.96626445744642,
+      "relativeAreaChange": 0.0036798049607447147
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 53.53814793604109,
+      "fine": 53.72939339401906,
+      "relativeAreaChange": 0.003559419637878536
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 98.39955028395387,
+      "fine": 98.68379475336464,
+      "relativeAreaChange": 0.0028803560921137894
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 99.03548901053395,
+      "fine": 99.36330816477738,
+      "relativeAreaChange": 0.0032991972620295407
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 84.4652336351659,
+      "fine": 84.77475043514838,
+      "relativeAreaChange": 0.0036510493796056975
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 85.68336251534937,
+      "fine": 86.01704595184097,
+      "relativeAreaChange": 0.003879271053767841
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 85.78341137927526,
+      "fine": 86.24659189480033,
+      "relativeAreaChange": 0.00537042108388508
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 87.07599392804325,
+      "fine": 87.45411869476294,
+      "relativeAreaChange": 0.004323693067440848
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 98.33477721104555,
+      "fine": 98.68805335688678,
+      "relativeAreaChange": 0.003579725547566359
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 99.01595833206328,
+      "fine": 99.36584817518312,
+      "relativeAreaChange": 0.003521228365131801
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 52.771358934743795,
+      "fine": 52.96626445744642,
+      "relativeAreaChange": 0.0036798049607447147
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 53.53814793604109,
+      "fine": 53.72939339401906,
+      "relativeAreaChange": 0.003559419637878536
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 84.58340380619443,
+      "fine": 84.83478333594103,
+      "relativeAreaChange": 0.002963165813144708
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 85.83144532106202,
+      "fine": 86.08532259942491,
+      "relativeAreaChange": 0.002949135470447617
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 81.33973179408694,
+      "fine": 81.58470224925078,
+      "relativeAreaChange": 0.003002651825772751
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 81.68972986403199,
+      "fine": 81.9361171870743,
+      "relativeAreaChange": 0.003007066132750369
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 52.74176794634943,
+      "fine": 52.94600859751743,
+      "relativeAreaChange": 0.0038575268764938775
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 53.53013844359111,
+      "fine": 53.725819521311855,
+      "relativeAreaChange": 0.0036422167118943527
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 98.33477721104555,
+      "fine": 98.68805335688678,
+      "relativeAreaChange": 0.003579725547566359
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 99.01595833206328,
+      "fine": 99.36584817518312,
+      "relativeAreaChange": 0.003521228365131801
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 84.46523363516587,
+      "fine": 84.77475043514838,
+      "relativeAreaChange": 0.0036510493796060306
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 85.68336251534936,
+      "fine": 86.01704595184097,
+      "relativeAreaChange": 0.003879271053768063
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 78.6784648915545,
+      "fine": 78.95204127564577,
+      "relativeAreaChange": 0.003465095767899551
+    },
+    {
+      "template": "Asymmetric",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 78.87599783630931,
+      "fine": 79.15891786905821,
+      "relativeAreaChange": 0.003574076558460537
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 104.80987144306916,
+      "fine": 105.06450162855576,
+      "relativeAreaChange": 0.0024235605893494494
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 105.04065080278815,
+      "fine": 105.32016846516112,
+      "relativeAreaChange": 0.0026539803956487917
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 51.36078170632691,
+      "fine": 51.56838978458261,
+      "relativeAreaChange": 0.0040258786268669855
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 51.63055235497535,
+      "fine": 51.834356581993106,
+      "relativeAreaChange": 0.003931836728702787
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 87.49530704921911,
+      "fine": 87.6930435768474,
+      "relativeAreaChange": 0.002254871305213735
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.5971198793234,
+      "fine": 87.79557760402022,
+      "relativeAreaChange": 0.0022604524067477705
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 81.16874282541879,
+      "fine": 81.3923934388317,
+      "relativeAreaChange": 0.002747807306846095
+    },
+    {
+      "template": "Branching",
+      "yaw": 0,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 81.22115820511874,
+      "fine": 81.4329522783219,
+      "relativeAreaChange": 0.002600839921403031
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 51.124027373128015,
+      "fine": 51.47568172137423,
+      "relativeAreaChange": 0.006831465586985996
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 51.397124439251016,
+      "fine": 51.751131310666224,
+      "relativeAreaChange": 0.006840562949050888
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 104.80987144306916,
+      "fine": 105.06450162855576,
+      "relativeAreaChange": 0.0024235605893494494
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 105.04065080278815,
+      "fine": 105.32016846516112,
+      "relativeAreaChange": 0.0026539803956487917
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 87.45357184542358,
+      "fine": 87.65785057930549,
+      "relativeAreaChange": 0.0023304100263911165
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.54416810927685,
+      "fine": 87.75965583046562,
+      "relativeAreaChange": 0.002455430335837283
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 72.72225977341989,
+      "fine": 73.00353743063954,
+      "relativeAreaChange": 0.003852931886853983
+    },
+    {
+      "template": "Branching",
+      "yaw": 90,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 72.87380893907986,
+      "fine": 73.14753002398217,
+      "relativeAreaChange": 0.003742041389675932
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 104.86554928835409,
+      "fine": 105.09379372170504,
+      "relativeAreaChange": 0.0021718164819071184
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 105.09746075465347,
+      "fine": 105.3518447486844,
+      "relativeAreaChange": 0.0024146135707234784
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 51.124027373128015,
+      "fine": 51.47568172137423,
+      "relativeAreaChange": 0.006831465586985996
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 51.397124439251016,
+      "fine": 51.751131310666224,
+      "relativeAreaChange": 0.006840562949050888
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 87.49530704921911,
+      "fine": 87.6930435768474,
+      "relativeAreaChange": 0.002254871305213735
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.59711987932339,
+      "fine": 87.79557760402024,
+      "relativeAreaChange": 0.0022604524067481035
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 102.73190777490136,
+      "fine": 102.99796457704738,
+      "relativeAreaChange": 0.0025831267951611503
+    },
+    {
+      "template": "Branching",
+      "yaw": 180,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 103.3900418979133,
+      "fine": 103.65866445996772,
+      "relativeAreaChange": 0.0025914144606614675
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O1",
+      "coarse": 51.36078170632691,
+      "fine": 51.56838978458261,
+      "relativeAreaChange": 0.0040258786268669855
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Elevation",
+      "variant": "O2",
+      "coarse": 51.63055235497535,
+      "fine": 51.834356581993106,
+      "relativeAreaChange": 0.003931836728702787
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O1",
+      "coarse": 104.86554928835409,
+      "fine": 105.09379372170504,
+      "relativeAreaChange": 0.0021718164819071184
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Side",
+      "variant": "O2",
+      "coarse": 105.09746075465347,
+      "fine": 105.3518447486844,
+      "relativeAreaChange": 0.0024146135707234784
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O1",
+      "coarse": 87.45357184542358,
+      "fine": 87.6578505793055,
+      "relativeAreaChange": 0.0023304100263912275
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Plan",
+      "variant": "O2",
+      "coarse": 87.54416810927685,
+      "fine": 87.75965583046562,
+      "relativeAreaChange": 0.002455430335837283
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O1",
+      "coarse": 86.55143582972234,
+      "fine": 86.82926759154792,
+      "relativeAreaChange": 0.003199747844615297
+    },
+    {
+      "template": "Branching",
+      "yaw": 270,
+      "view": "Axonometric",
+      "variant": "O2",
+      "coarse": 86.90740586789738,
+      "fine": 87.20703421189714,
+      "relativeAreaChange": 0.0034358277025189343
+    }
+  ]
+}
